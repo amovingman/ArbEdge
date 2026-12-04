@@ -6,6 +6,8 @@ from typing import Annotated, Literal, Self
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.odds import implied_probability, normalize_price
+
 Identifier = Annotated[str, Field(min_length=1, pattern=r"^\S+$")]
 
 
@@ -45,8 +47,14 @@ class Quote(Contract):
     def utc_timestamp(cls, value: datetime) -> datetime:
         return value.astimezone(UTC)
 
+    @property
+    def implied_probability(self) -> Decimal:
+        return implied_probability(self.decimal_odds)
+
     @model_validator(mode="after")
     def valid_quote(self) -> Self:
+        if self.decimal_odds != normalize_price(self.source_price, self.source_format):
+            raise ValueError("Normalized odds disagree with the source price")
         if self.outcome_id not in self.market.outcome_ids:
             raise ValueError("Quote outcome must belong to its market")
         if self.quoted_at > self.observed_at:

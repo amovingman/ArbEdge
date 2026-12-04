@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestone 0 is complete. The schema, synthetic replay smoke, fresh-environment verification, and hosted Quality CI pass. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestone 0 is complete. Milestone 1 normalization is verified, and adapters and ingestion state are in progress. The schema, synthetic replay smoke, fresh-environment verification, and hosted Quality CI pass. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -17,7 +17,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 1 · Odds ingestion and normalization
 
 - [ ] Add a recorded-snapshot adapter and an optional live polling adapter behind the same ingestion interface. Verify book and market coverage, quota, historical access, and redistribution terms before choosing a provider. [The Odds API v4 documentation](https://the-odds-api.com/liveapi/guides/v4/)
-- [ ] Convert American, decimal, and fractional odds to decimal odds and implied probabilities. Reject invalid or nonfinite values and preserve the source price and format. Use UTC and apply freshness rules against the replay or live clock.
+- [x] Convert American, decimal, and fractional odds to decimal odds and implied probabilities. Reject invalid or nonfinite values and preserve the source price and format. Use UTC and apply freshness rules against the replay or live clock.
 - [ ] Make snapshot ingestion idempotent. Reject out-of-order updates to current state, suppress stale or suspended quotes, and exercise timeout, quota, retry, and recovery paths with mocked responses.
 
 **Acceptance.** Equivalent prices across all three formats produce equivalent probabilities. Mismatched rules, lines, or periods cannot be paired. Replaying the same input twice yields the same normalized state and output.
@@ -82,14 +82,12 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Defined the latency target at p95 and specified the full benchmark workload. | The résumé claim needs a reproducible scan boundary, workload, and percentile. |
 | 2026-12-04 | Scoped bankroll sizing and stake allocation to paper simulation. | Accepted prices, aggregate limits, and execution risk must be explicit to interpret modeled allocations. |
 | 2026-12-04 | Installed five project-local skills from pinned GitHub revisions and verified their files. | Backend, dashboard, and coded video work have project-specific references. |
-
 | 2026-12-04 | Completed Milestone 0 repository skeleton with Python 3.12, a pinned requirements lock, FastAPI health endpoint, pytest, and GitHub Actions. | Local smoke, lint, and development benchmark checks passed. Each verified checklist item will be committed and pushed to amovingman/ArbEdge. |
-
 | 2026-12-04 | Completed Milestone 0 versioned market, quote, and snapshot contracts. | 20 functional tests passed, including invalid prices, timezone handling, market boundaries, and schema round trips. |
-
 | 2026-12-04 | Completed Milestone 0 synthetic replay corpus and smoke entry point. | Nine CC0 synthetic scenarios match the scalar reference. All 32 functional tests pass in the development environment and a fresh isolated environment. Lint passes. |
-
 | 2026-12-04 | Verified hosted CI for all three Milestone 0 item commits, 9437444, f682977, and 6851263. | All Quality runs passed. Milestone 1 is the next implementation step. |
+
+| 2026-12-04 | Completed Milestone 1 normalization before adapters so both sources share conversion and freshness rules. | 60 functional tests and lint passed. Decimal precision is fixed at 34 digits, original source values are preserved, and inconsistent normalized prices are rejected. |
 
 ## Evidence
 
@@ -98,6 +96,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted [Quality run 47449148748](https://github.com/amovingman/ArbEdge/actions/runs/47449148748) passed for skeleton commit 9437444. |
 | Milestone 0 schema | 20 functional tests and lint passed locally. Hosted [Quality run 47449268861](https://github.com/amovingman/ArbEdge/actions/runs/47449268861) passed for schema commit f682977. |
 | Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted [Quality run 47449480131](https://github.com/amovingman/ArbEdge/actions/runs/47449480131) passed for fixture commit 6851263, including smoke, lint, tests, and benchmark smoke. |
+| Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
