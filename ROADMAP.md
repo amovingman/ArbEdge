@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestone 0 is in progress. The application skeleton and local verification commands pass. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestone 0 local acceptance is complete. The schema, synthetic replay smoke, and fresh-environment verification pass. Hosted fixture CI is pending its push. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -10,7 +10,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 - [x] Set up the ArbEdge repository, dependency lock, `app/` package, pytest, and an initial GitHub Actions workflow. Define a local smoke command and a separate benchmark command.
 - [x] Define the canonical market key from event ID, market type, period and settlement rules, and line where applicable. Define outcome IDs, sportsbook IDs, UTC quote and observation timestamps, and suspension status. Establish a schema version for recorded fixtures.
-- [ ] Create a small, deterministic, shareable fixture with a two-way arb, a three-way arb, a non-arb, and stale, incomplete, and mismatched markets. Record the fixture provenance and license. Scope the first pass to pregame full-game two-outcome moneylines and regulation-time three-outcome moneylines.
+- [x] Create a small, deterministic, shareable fixture with a two-way arb, a three-way arb, a non-arb, and stale, incomplete, and mismatched markets. Record the fixture provenance and license. Scope the first pass to pregame full-game two-outcome moneylines and regulation-time three-outcome moneylines.
 
 **Acceptance.** A fresh checkout can run the fixture smoke test without credentials. Every fixture has an expected outcome checked by pytest.
 
@@ -87,15 +87,18 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 0 versioned market, quote, and snapshot contracts. | 20 functional tests passed, including invalid prices, timezone handling, market boundaries, and schema round trips. |
 
+| 2026-12-04 | Completed Milestone 0 synthetic replay corpus and smoke entry point. | Nine CC0 synthetic scenarios match the scalar reference. All 32 functional tests pass in the development environment and a fresh isolated environment. Lint passes. |
+
 ## Evidence
 
 | Evidence | Current result |
 | --- | --- |
 | Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted [Quality run 47449148748](https://github.com/amovingman/ArbEdge/actions/runs/47449148748) passed for skeleton commit 9437444. |
-| Milestone 0 schema | 20 functional tests and lint passed locally. |
+| Milestone 0 schema | 20 functional tests and lint passed locally. Hosted [Quality run 47449268861](https://github.com/amovingman/ArbEdge/actions/runs/47449268861) passed for schema commit f682977. |
+| Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted fixture CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Complete Milestone 0 quote schema and deterministic replay fixture, publishing each verified checklist item.
+**Next action.** Start Milestone 1 recorded-snapshot ingestion and odds normalization. Verify and publish each completed roadmap checklist item.

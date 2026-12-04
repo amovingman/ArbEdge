@@ -12,5 +12,6 @@ jobs:
           python-version: "3.12"
       - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements.lock
+      - run: make smoke
       - run: make test
       - run: make benchmark

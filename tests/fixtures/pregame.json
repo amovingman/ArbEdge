@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "provenance": "Original synthetic odds created for ArbEdge on 2026-12-04. Book and event IDs are fictional.",
+  "license": "CC0-1.0",
+  "max_age_seconds": 60,
+  "cases": [
+    {
+      "name": "two-way-arb",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "two-way-arb",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 1
+    },
+    {
+      "name": "three-way-arb",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "three-way-arb",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "regulation",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "draw",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-0",
+            "outcome_id": "home",
+            "decimal_odds": "3.30",
+            "source_price": "3.30",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "regulation",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "draw",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-1",
+            "outcome_id": "draw",
+            "decimal_odds": "3.30",
+            "source_price": "3.30",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "regulation",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "draw",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-2",
+            "outcome_id": "away",
+            "decimal_odds": "3.30",
+            "source_price": "3.30",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 1
+    },
+    {
+      "name": "no-arb",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "no-arb",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "1.90",
+            "source_price": "1.90",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "1.90",
+            "source_price": "1.90",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "break-even",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "break-even",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.00",
+            "source_price": "2.00",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.00",
+            "source_price": "2.00",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "stale",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "stale",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T16:58:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "incomplete",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "incomplete",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "regulation",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "draw",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-0",
+            "outcome_id": "home",
+            "decimal_odds": "3.30",
+            "source_price": "3.30",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "regulation",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "draw",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-1",
+            "outcome_id": "draw",
+            "decimal_odds": "3.30",
+            "source_price": "3.30",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "mismatched-rules",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "mismatched-rules",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "regulation_only",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "suspended",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "suspended",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": true
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    },
+    {
+      "name": "future-observation",
+      "snapshot": {
+        "schema_version": 1,
+        "snapshot_id": "future-observation",
+        "captured_at": "2026-12-04T17:00:00Z",
+        "quotes": [
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-a",
+            "outcome_id": "home",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:00Z",
+            "suspended": false
+          },
+          {
+            "market": {
+              "event_id": "synthetic-event",
+              "market_type": "moneyline",
+              "period": "full_game",
+              "settlement_rules": "includes_overtime",
+              "outcome_ids": [
+                "home",
+                "away"
+              ]
+            },
+            "sportsbook_id": "synthetic-book-b",
+            "outcome_id": "away",
+            "decimal_odds": "2.10",
+            "source_price": "2.10",
+            "source_format": "decimal",
+            "quoted_at": "2026-12-04T17:00:00Z",
+            "observed_at": "2026-12-04T17:00:01Z",
+            "suspended": false
+          }
+        ]
+      },
+      "expected_arbitrage_combinations": 0
+    }
+  ]
+}

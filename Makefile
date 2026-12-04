@@ -1,6 +1,7 @@
 PYTHON ?= .venv/bin/python
 .PHONY: smoke test benchmark
 smoke:
+	$(PYTHON) -m app.smoke tests/fixtures/pregame.json
 	$(PYTHON) -m pytest -m "not benchmark" -q
 test:
 	$(PYTHON) -m ruff check app tests
