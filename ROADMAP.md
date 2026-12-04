@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestone 0 local acceptance is complete. The schema, synthetic replay smoke, and fresh-environment verification pass. Hosted fixture CI is pending its push. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestone 0 is complete. The schema, synthetic replay smoke, fresh-environment verification, and hosted Quality CI pass. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -89,13 +89,15 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 0 synthetic replay corpus and smoke entry point. | Nine CC0 synthetic scenarios match the scalar reference. All 32 functional tests pass in the development environment and a fresh isolated environment. Lint passes. |
 
+| 2026-12-04 | Verified hosted CI for all three Milestone 0 item commits, 9437444, f682977, and 6851263. | All Quality runs passed. Milestone 1 is the next implementation step. |
+
 ## Evidence
 
 | Evidence | Current result |
 | --- | --- |
 | Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted [Quality run 47449148748](https://github.com/amovingman/ArbEdge/actions/runs/47449148748) passed for skeleton commit 9437444. |
 | Milestone 0 schema | 20 functional tests and lint passed locally. Hosted [Quality run 47449268861](https://github.com/amovingman/ArbEdge/actions/runs/47449268861) passed for schema commit f682977. |
-| Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted fixture CI pending push. |
+| Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted [Quality run 47449480131](https://github.com/amovingman/ArbEdge/actions/runs/47449480131) passed for fixture commit 6851263, including smoke, lint, tests, and benchmark smoke. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
