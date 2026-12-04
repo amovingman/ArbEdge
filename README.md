@@ -38,3 +38,27 @@ with provenance and its CC0 dedication in `tests/fixtures/README.md`.
 The scalar reference evaluator supports these small correctness fixtures.
 Milestone 2 adds the NumPy detector. Quote schema and round-trip tests also run
 through `make test`.
+
+## Ingestion sources
+
+`RecordedSource(paths)` reads version-1 snapshot JSON files in the supplied order.
+`OddsAPISource(config, api_key=..., client=...)` returns the same `Snapshot`
+contract. The caller owns the HTTP client. HTTP requests have a configurable
+timeout. API keys travel in a header.
+
+The optional provider implementation targets The Odds API's pregame `h2h`
+endpoint, including soccer's draw. It filters selected books, excludes started
+events, and requires explicit period, settlement rules, and outcome count for
+each configured book. Verify those rules for the selected sport and books.
+Actual coverage is determined by the returned quotes. The 15-book benchmark
+remains a target.
+
+Provider review on December 4, 2026 found quota headers and market/region-based
+credits. Historical snapshots require a paid plan and have five-minute cadence
+from September 2022. Raw data redistribution is restricted, while analytical
+applications and derived values are permitted. Public fixtures use original
+synthetic data. [API documentation](https://the-odds-api.com/liveapi/guides/v4/),
+[market coverage](https://the-odds-api.com/sports-odds-data/betting-markets.html),
+[provider terms](https://the-odds-api.com/terms-and-conditions.html)
+
+Both sources are verified with local files and mocked HTTP responses.

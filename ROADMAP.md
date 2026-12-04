@@ -16,7 +16,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 ## Milestone 1 · Odds ingestion and normalization
 
-- [ ] Add a recorded-snapshot adapter and an optional live polling adapter behind the same ingestion interface. Verify book and market coverage, quota, historical access, and redistribution terms before choosing a provider. [The Odds API v4 documentation](https://the-odds-api.com/liveapi/guides/v4/)
+- [x] Add a recorded-snapshot adapter and an optional live polling adapter behind the same ingestion interface. Verify book and market coverage, quota, historical access, and redistribution terms before choosing a provider. [The Odds API v4 documentation](https://the-odds-api.com/liveapi/guides/v4/)
 - [x] Convert American, decimal, and fractional odds to decimal odds and implied probabilities. Reject invalid or nonfinite values and preserve the source price and format. Use UTC and apply freshness rules against the replay or live clock.
 - [ ] Make snapshot ingestion idempotent. Reject out-of-order updates to current state, suppress stale or suspended quotes, and exercise timeout, quota, retry, and recovery paths with mocked responses.
 
@@ -89,6 +89,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 1 normalization before adapters so both sources share conversion and freshness rules. | 60 functional tests and lint passed. Decimal precision is fixed at 34 digits, original source values are preserved, and inconsistent normalized prices are rejected. |
 
+| 2026-12-04 | Completed Milestone 1 source adapters with a shared SnapshotSource interface. | 75 functional tests and lint passed. Reviewed The Odds API coverage, quota, historical access, and terms. HTTP responses are mocked and live access is optional. Book settlement rules are explicit configuration. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -96,7 +98,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted [Quality run 47449148748](https://github.com/amovingman/ArbEdge/actions/runs/47449148748) passed for skeleton commit 9437444. |
 | Milestone 0 schema | 20 functional tests and lint passed locally. Hosted [Quality run 47449268861](https://github.com/amovingman/ArbEdge/actions/runs/47449268861) passed for schema commit f682977. |
 | Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted [Quality run 47449480131](https://github.com/amovingman/ArbEdge/actions/runs/47449480131) passed for fixture commit 6851263, including smoke, lint, tests, and benchmark smoke. |
-| Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted CI pending push. |
+| Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted [Quality run 47450095866](https://github.com/amovingman/ArbEdge/actions/runs/47450095866) passed for dd55fd2. |
+| Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
