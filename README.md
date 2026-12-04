@@ -62,3 +62,46 @@ synthetic data. [API documentation](https://the-odds-api.com/liveapi/guides/v4/)
 [provider terms](https://the-odds-api.com/terms-and-conditions.html)
 
 Both sources are verified with local files and mocked HTTP responses.
+
+### Replay and polling commands
+
+```sh
+.venv/bin/python -m app.ingest replay snapshot-1.json snapshot-2.json
+.venv/bin/python -m app.ingest --max-age-seconds 30 replay snapshot-1.json
+.venv/bin/python -m app.ingest live live-config.json --polls 3 --interval-seconds 10
+```
+
+Live polling reads `ODDS_API_KEY` from the environment. A configuration has this
+shape. Replace the fictional sport/book values and confirm settlement rules
+before using live data.
+
+```json
+{
+  "sport_key": "soccer_test",
+  "books": {
+    "book-a": {
+      "period": "regulation",
+      "settlement_rules": "regulation_only",
+      "outcomes": 3
+    }
+  },
+  "timeout_seconds": 10
+}
+```
+
+Each output line includes a normalized `snapshot`, sportsbook and market counts,
+and implied probabilities in quote order. Save the `snapshot` field as a JSON
+file to replay it through the recorded source.
+
+Current state belongs to one configured source coverage. Every successful poll
+is a full snapshot, so missing legs are removed. A failed poll preserves the
+prior state, whose quotes still expire as the clock advances. Suspensions and
+quote versions prevent delayed older prices from becoming current again.
+Duplicate snapshot IDs are idempotent, and conflicting ID reuse fails atomically.
+State and version tracking are held in memory. Milestone 4 adds durable storage.
+
+Polling retries transport failures, 429s, and server errors up to three attempts
+by default. It respects numeric or HTTP-date `Retry-After` values within the
+configured delay budget. Longer waits return an error so the caller can
+reschedule. Exhausted credits and permanent HTTP errors stop retries. The CLI
+also stops after a successful response reports zero credits.

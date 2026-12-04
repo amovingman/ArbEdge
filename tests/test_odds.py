@@ -1,5 +1,5 @@
 from datetime import timedelta
-from decimal import Decimal, localcontext
+from decimal import ROUND_DOWN, Decimal, localcontext
 from pathlib import Path
 
 import pytest
@@ -74,3 +74,12 @@ def test_quote_eligibility_and_invalid_clock():
         eligible_quotes(snapshot.quotes, at=snapshot.captured_at.replace(tzinfo=None), max_age=timedelta())
     with pytest.raises(ValueError, match="nonnegative"):
         eligible_quotes(snapshot.quotes, at=snapshot.captured_at, max_age=timedelta(seconds=-1))
+
+
+def test_conversion_is_independent_of_ambient_rounding():
+    expected = normalize_price("-600", "american")
+    probability = implied_probability(expected)
+    with localcontext() as context:
+        context.rounding = ROUND_DOWN
+        assert normalize_price("-600", "american") == expected
+        assert implied_probability(expected) == probability

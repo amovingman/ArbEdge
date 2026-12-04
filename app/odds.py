@@ -3,7 +3,7 @@
 import re
 from collections.abc import Iterable
 from datetime import datetime, timedelta
-from decimal import Decimal, DecimalException, localcontext
+from decimal import Context, Decimal, DecimalException, localcontext
 from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
@@ -18,8 +18,7 @@ def normalize_price(price: str, odds_format: OddsFormat) -> Decimal:
         raise TypeError("Source price must be a string")
     value = price.strip()
     try:
-        with localcontext() as context:
-            context.prec = 34
+        with localcontext(Context(prec=34)):
             if odds_format == "decimal":
                 if not re.fullmatch(r"[+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?", value):
                     raise ValueError("Invalid decimal odds")
@@ -48,8 +47,7 @@ def normalize_price(price: str, odds_format: OddsFormat) -> Decimal:
 
 
 def implied_probability(decimal_odds: Decimal) -> Decimal:
-    with localcontext() as context:
-        context.prec = 34
+    with localcontext(Context(prec=34)):
         if not decimal_odds.is_finite() or decimal_odds <= 1:
             raise ValueError("Decimal odds must be finite and greater than one")
         return Decimal(1) / decimal_odds

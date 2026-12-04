@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestone 0 is complete. Milestone 1 normalization is verified, and adapters and ingestion state are in progress. The schema, synthetic replay smoke, fresh-environment verification, and hosted Quality CI pass. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestone 0 is complete. Milestone 1 local acceptance is complete, with 108 functional tests passing. Normalization and adapter commits passed hosted Quality CI. Final ingestion CI is pending push. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -18,7 +18,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 - [x] Add a recorded-snapshot adapter and an optional live polling adapter behind the same ingestion interface. Verify book and market coverage, quota, historical access, and redistribution terms before choosing a provider. [The Odds API v4 documentation](https://the-odds-api.com/liveapi/guides/v4/)
 - [x] Convert American, decimal, and fractional odds to decimal odds and implied probabilities. Reject invalid or nonfinite values and preserve the source price and format. Use UTC and apply freshness rules against the replay or live clock.
-- [ ] Make snapshot ingestion idempotent. Reject out-of-order updates to current state, suppress stale or suspended quotes, and exercise timeout, quota, retry, and recovery paths with mocked responses.
+- [x] Make snapshot ingestion idempotent. Reject out-of-order updates to current state, suppress stale or suspended quotes, and exercise timeout, quota, retry, and recovery paths with mocked responses.
 
 **Acceptance.** Equivalent prices across all three formats produce equivalent probabilities. Mismatched rules, lines, or periods cannot be paired. Replaying the same input twice yields the same normalized state and output.
 
@@ -91,6 +91,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 1 source adapters with a shared SnapshotSource interface. | 75 functional tests and lint passed. Reviewed The Odds API coverage, quota, historical access, and terms. HTTP responses are mocked and live access is optional. Book settlement rules are explicit configuration. |
 
+| 2026-12-04 | Completed Milestone 1 current state, bounded retries, and replay/live CLI entry points. | 108 functional tests, nine replay cases, lint, and benchmark smoke passed. Full snapshots remove missing legs. Quote high-water marks, suspension tombstones, duplicate detection, and atomic application protect current state. Live HTTP remains mock-verified. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -99,10 +101,11 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 0 schema | 20 functional tests and lint passed locally. Hosted [Quality run 47449268861](https://github.com/amovingman/ArbEdge/actions/runs/47449268861) passed for schema commit f682977. |
 | Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted [Quality run 47449480131](https://github.com/amovingman/ArbEdge/actions/runs/47449480131) passed for fixture commit 6851263, including smoke, lint, tests, and benchmark smoke. |
 | Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted [Quality run 47450095866](https://github.com/amovingman/ArbEdge/actions/runs/47450095866) passed for dd55fd2. |
-| Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted CI pending push. |
+| Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted [Quality run 47450350762](https://github.com/amovingman/ArbEdge/actions/runs/47450350762) passed for 59a0b67. |
+| Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Final hosted CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Start Milestone 1 recorded-snapshot ingestion and odds normalization. Verify and publish each completed roadmap checklist item.
+**Next action.** Start Milestone 2 vectorized two-way and three-way detection, using the existing scalar oracle and normalized current snapshots.
