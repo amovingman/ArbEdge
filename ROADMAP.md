@@ -9,7 +9,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 0 · Project skeleton and replay contract
 
 - [x] Set up the ArbEdge repository, dependency lock, `app/` package, pytest, and an initial GitHub Actions workflow. Define a local smoke command and a separate benchmark command.
-- [ ] Define the canonical market key from event ID, market type, period and settlement rules, and line where applicable. Define outcome IDs, sportsbook IDs, UTC quote and observation timestamps, and suspension status. Establish a schema version for recorded fixtures.
+- [x] Define the canonical market key from event ID, market type, period and settlement rules, and line where applicable. Define outcome IDs, sportsbook IDs, UTC quote and observation timestamps, and suspension status. Establish a schema version for recorded fixtures.
 - [ ] Create a small, deterministic, shareable fixture with a two-way arb, a three-way arb, a non-arb, and stale, incomplete, and mismatched markets. Record the fixture provenance and license. Scope the first pass to pregame full-game two-outcome moneylines and regulation-time three-outcome moneylines.
 
 **Acceptance.** A fresh checkout can run the fixture smoke test without credentials. Every fixture has an expected outcome checked by pytest.
@@ -85,11 +85,14 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 0 repository skeleton with Python 3.12, a pinned requirements lock, FastAPI health endpoint, pytest, and GitHub Actions. | Local smoke, lint, and development benchmark checks passed. Each verified checklist item will be committed and pushed to amovingman/ArbEdge. |
 
+| 2026-12-04 | Completed Milestone 0 versioned market, quote, and snapshot contracts. | 20 functional tests passed, including invalid prices, timezone handling, market boundaries, and schema round trips. |
+
 ## Evidence
 
 | Evidence | Current result |
 | --- | --- |
-| Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted CI pending initial push. |
+| Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted [Quality run 47449148748](https://github.com/amovingman/ArbEdge/actions/runs/47449148748) passed for skeleton commit 9437444. |
+| Milestone 0 schema | 20 functional tests and lint passed locally. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
