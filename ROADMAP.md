@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestone 0 is complete. Milestone 1 local acceptance is complete, with 108 functional tests passing. Normalization and adapter commits passed hosted Quality CI. Final ingestion CI is pending push. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0 and 1 are complete. All 108 functional tests pass locally and in hosted Quality CI. Recorded ingestion, optional live polling, normalization, and recovery are verified. Live HTTP tests use mocked responses. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -93,6 +93,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 1 current state, bounded retries, and replay/live CLI entry points. | 108 functional tests, nine replay cases, lint, and benchmark smoke passed. Full snapshots remove missing legs. Quote high-water marks, suspension tombstones, duplicate detection, and atomic application protect current state. Live HTTP remains mock-verified. |
 
+| 2026-12-04 | Verified hosted CI for Milestone 1 item commits dd55fd2, 59a0b67, and cc47102. | All three Quality runs passed. Milestone 1 acceptance is complete. Milestone 2 is next. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -102,7 +104,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 0 replay acceptance | Nine synthetic scenarios and 32 functional tests passed, including a fresh environment installed from requirements.lock. Two dependency deprecation warnings remain in FastAPI/Starlette. Hosted [Quality run 47449480131](https://github.com/amovingman/ArbEdge/actions/runs/47449480131) passed for fixture commit 6851263, including smoke, lint, tests, and benchmark smoke. |
 | Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted [Quality run 47450095866](https://github.com/amovingman/ArbEdge/actions/runs/47450095866) passed for dd55fd2. |
 | Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted [Quality run 47450350762](https://github.com/amovingman/ArbEdge/actions/runs/47450350762) passed for 59a0b67. |
-| Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Final hosted CI pending push. |
+| Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Hosted [Quality run 47450880121](https://github.com/amovingman/ArbEdge/actions/runs/47450880121) passed for cc47102, including all 108 functional tests and benchmark smoke. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |

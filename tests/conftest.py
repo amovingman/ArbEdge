@@ -33,5 +33,3 @@ def live_config():
             period="regulation", settlement_rules="regulation_only", outcomes=3,
         )},
     )
-
-
