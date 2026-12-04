@@ -1,0 +1,98 @@
+# ArbEdge roadmap
+
+ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
+
+**Status as of December 4, 2026.** Milestone 0 is in progress. The application skeleton and local verification commands pass. Detector and historical measurements are pending.
+
+**Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
+
+## Milestone 0 · Project skeleton and replay contract
+
+- [x] Set up the ArbEdge repository, dependency lock, `app/` package, pytest, and an initial GitHub Actions workflow. Define a local smoke command and a separate benchmark command.
+- [ ] Define the canonical market key from event ID, market type, period and settlement rules, and line where applicable. Define outcome IDs, sportsbook IDs, UTC quote and observation timestamps, and suspension status. Establish a schema version for recorded fixtures.
+- [ ] Create a small, deterministic, shareable fixture with a two-way arb, a three-way arb, a non-arb, and stale, incomplete, and mismatched markets. Record the fixture provenance and license. Scope the first pass to pregame full-game two-outcome moneylines and regulation-time three-outcome moneylines.
+
+**Acceptance.** A fresh checkout can run the fixture smoke test without credentials. Every fixture has an expected outcome checked by pytest.
+
+## Milestone 1 · Odds ingestion and normalization
+
+- [ ] Add a recorded-snapshot adapter and an optional live polling adapter behind the same ingestion interface. Verify book and market coverage, quota, historical access, and redistribution terms before choosing a provider. [The Odds API v4 documentation](https://the-odds-api.com/liveapi/guides/v4/)
+- [ ] Convert American, decimal, and fractional odds to decimal odds and implied probabilities. Reject invalid or nonfinite values and preserve the source price and format. Use UTC and apply freshness rules against the replay or live clock.
+- [ ] Make snapshot ingestion idempotent. Reject out-of-order updates to current state, suppress stale or suspended quotes, and exercise timeout, quota, retry, and recovery paths with mocked responses.
+
+**Acceptance.** Equivalent prices across all three formats produce equivalent probabilities. Mismatched rules, lines, or periods cannot be paired. Replaying the same input twice yields the same normalized state and output.
+
+## Milestone 2 · Vectorized two-way and three-way detector
+
+- [ ] Build a small scalar enumeration oracle. Group normalized quotes by market key, then use NumPy broadcasting in bounded batches to evaluate available book combinations. Mask missing quotes and define deterministic ranking and tie-breaking.
+- [ ] Flag candidates when `Σ(1 / decimal_odds) < 1`, apply a documented floating-point tolerance near the boundary, and calculate theoretical pre-cost return as `1 / Σ(1 / decimal_odds) − 1`. Retain the quoted price, sportsbook, and timestamp for each leg.
+- [ ] Compare detector results against the scalar oracle for both market shapes, including randomized small cases, shuffled book and outcome order, sparse quotes, exact break-even, and missing draws. Return ranked candidates so the staking stage can try a feasible alternative when the highest-return combination cannot be placed in the simulation.
+
+**Acceptance.** Candidate sets and ordering agree with the oracle across the test corpus. Every emitted candidate covers compatible, mutually exclusive and exhaustive outcomes.
+
+## Milestone 3 · Stake optimization and bankroll policy
+
+- [ ] Implement a SciPy `linprog` model that maximizes minimum net payout across all outcomes. Enforce the total stake budget, per-leg bounds, and aggregate sportsbook caps. Use fees and limits when supplied and record the assumptions used when replay inputs omit them.
+- [ ] Round to valid stake increments and recalculate every outcome's net profit. Surface infeasible allocations explicitly and require positive worst-case profit after rounding and modeled costs before labeling a candidate actionable in simulation.
+- [ ] Add a configurable fractional Kelly-style budget for paper allocation using explicit assumptions for execution failure and its payoff. Cap per-event and aggregate exposure. Compare to a fixed-fraction baseline and surface model assumptions with the output.
+
+**Acceptance.** Small cases match hand calculations or exhaustive grids. Every accepted allocation obeys caps, stake increments, and budget. Tests cover binding limits, rounding loss, missing limits, higher-ranked infeasible combinations, and zero exposure when the execution-risk model supplies insufficient inputs.
+
+## Milestone 4 · Persistence, API, and live dashboard
+
+- [ ] Store timestamped odds snapshots and replay checkpoints in PostgreSQL. Cache latest odds and opportunity state in Redis with freshness and expiry rules. Verify duplicate writes, restart recovery, and state rebuild.
+- [ ] Add FastAPI endpoints for current opportunities, history, and service health. Send an initial snapshot and sequenced deltas over WebSockets, including expirations. Verify reconnection, a missed-update resync, and independent recovery when Redis or a client disconnects.
+- [ ] Design an opportunity table with filters, an expandable stake breakdown, data-source and freshness indicators, and distinct connected, stale, reconnecting, and empty states. Validate desktop and mobile layouts, keyboard use, and readable numerical displays against real replay output.
+- [ ] Wire API, worker, PostgreSQL, and Redis through Docker Compose. Add pytest integration and Compose smoke jobs to GitHub Actions, including a replay-to-WebSocket test. Record the CI run for the release revision.
+
+**Acceptance.** One local Compose workflow brings up the stack and streams recorded opportunities into the dashboard. Reconnect and expiry behavior pass integration tests. Dashboard screenshots and hosted CI runs are captured for the release.
+
+## Milestone 5 · Benchmark and historical backtest
+
+- [ ] Freeze a seeded benchmark workload with 1,000 unique event-market groups, split evenly between two-way and three-way markets, and 15 distinct simulated sportsbooks represented per group. Include a second sparse-quote workload. Record fixture hashes, optimizer settings where relevant, revision, machine, Python and NumPy versions, warmup, and repetitions.
+- [ ] Time the normalized-input-to-ranked-output scan loop with a monotonic clock, including grouping, vectorized enumeration, filtering, and result materialization. Report p50, p95, p99, peak memory, sportsbook and market counts, quote counts, and evaluated combinations. Use at least 20 warmup and 200 timed iterations for the release run. Measure provider, persistence, optimization, and WebSocket latencies separately.
+- [ ] Replay a real historical dataset chronologically with a fixed scan cadence, freshness window, and execution assumptions. Use only quotes available at each replay time. Record dataset provenance and realized coverage, including per-market sportsbook coverage. Report raw detections, unique opportunity episodes, modeled feasible episodes, and duration and margin distributions. Deduplicate by market and leg sportsbooks over continuous observations, and report dataset cadence when interpreting episode duration.
+- [ ] Publish benchmark and replay commands, configurations, and machine-readable summaries. Label paper return and execution assumptions in the backtest. Leave the 15-book and below-200-ms portfolio claim pending until the measured evidence supports it, and identify the type of workload the claim describes.
+
+**Acceptance.** The documented full workload meets p95 <200 ms on the recorded reference machine. The historical run independently reports actual sportsbook and market counts and reproducible opportunity counts. Performance CI runs a correctness and benchmark smoke check on hosted runners. The release timing comes from the documented reference run.
+
+## Milestone 6 · Portfolio demo and release
+
+- [ ] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
+- [ ] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
+- [ ] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
+
+**Acceptance.** A reviewer can replay the sample, reproduce the benchmark, inspect the methodology and measured results, and watch a demo that matches the released software.
+
+## Project skills
+
+The GitHub skills below are installed for ArbEdge under `.agents/skills`. The source links point to the installed revisions.
+
+| Work | Installed skills | Source |
+| --- | --- | --- |
+| Backend and testing, Milestones 0–5 | `fastapi-templates`, `python-testing-patterns` | [FastAPI patterns](https://github.com/wshobson/agents/tree/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/api-scaffolding/skills/fastapi-templates), [pytest patterns](https://github.com/wshobson/agents/tree/e66c24f24d475dff3d34cc3042038b4003ced44e/plugins/python-development/skills/python-testing-patterns) |
+| Dashboard design and browser checks, Milestone 4 | `frontend-design`, `webapp-testing` | [Frontend design](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design), [Playwright workflow](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing) |
+| Code-based video editing, Milestone 6 | `remotion-best-practices` | [Remotion skills and references](https://github.com/remotion-dev/skills/tree/10b5cd071dbddba63e0cf14f651a0dea529eae53/skills/remotion-best-practices) |
+
+## Decision and work log
+
+| Date | Decision or work | Reason |
+| --- | --- | --- |
+| 2026-12-04 | Created the ArbEdge roadmap with a replay-first, pregame MVP. | Repeatable tests and demos can begin before live provider access or historical data acquisition. |
+| 2026-12-04 | Defined the latency target at p95 and specified the full benchmark workload. | The résumé claim needs a reproducible scan boundary, workload, and percentile. |
+| 2026-12-04 | Scoped bankroll sizing and stake allocation to paper simulation. | Accepted prices, aggregate limits, and execution risk must be explicit to interpret modeled allocations. |
+| 2026-12-04 | Installed five project-local skills from pinned GitHub revisions and verified their files. | Backend, dashboard, and coded video work have project-specific references. |
+
+| 2026-12-04 | Completed Milestone 0 repository skeleton with Python 3.12, a pinned requirements lock, FastAPI health endpoint, pytest, and GitHub Actions. | Local smoke, lint, and development benchmark checks passed. Each verified checklist item will be committed and pushed to amovingman/ArbEdge. |
+
+## Evidence
+
+| Evidence | Current result |
+| --- | --- |
+| Milestone 0 skeleton | Local smoke and lint passed. Health request development benchmark passed. Hosted CI pending initial push. |
+| Detector correctness and integration CI | Pending |
+| Scan latency on 15-book benchmark | Pending |
+| Historical data coverage and opportunity counts | Pending |
+| Dashboard acceptance and rendered video | Pending |
+
+**Next action.** Complete Milestone 0 quote schema and deterministic replay fixture, publishing each verified checklist item.
