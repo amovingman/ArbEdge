@@ -1,0 +1,47 @@
+{
+  "dataset": "US Sports Betting Odds: Free Sample Week",
+  "publisher": "The Odds Gap",
+  "source": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week",
+  "revision": "b9a4988c2d052dc3511368fdaae0ff4313af3a19",
+  "license": "CC-BY-NC-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "attribution": "Historical odds data from The Odds Gap (theoddsgap.com), sample week October 19\u201325, 2026.",
+  "files": [
+    {
+      "name": "README.md",
+      "bytes": 1753,
+      "sha256": "5c6cd802a1ef27a86e9da251de09648004b7dad8c8f18975be0a0bc228385af0",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/README.md"
+    },
+    {
+      "name": "data_dictionary.md",
+      "bytes": 36067,
+      "sha256": "14cd7b40a9a6e39ecdebb3f6f7820f9ebfa63f1064bff90dca00ddbe3afa967b",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/data_dictionary.md"
+    },
+    {
+      "name": "game_lines-part-0.parquet",
+      "bytes": 4534445,
+      "sha256": "521875b63aae8504570f92a69b1657a8e6bb01e8cdc80245dba81322461f08e3",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_lines-part-0.parquet"
+    },
+    {
+      "name": "game_lines-part-1.parquet",
+      "bytes": 4686640,
+      "sha256": "a0ceb42fc8c6550bc500219a808c09349dafab1edc9c09824276dadde97299f1",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_lines-part-1.parquet"
+    },
+    {
+      "name": "game_summary.parquet",
+      "bytes": 48600,
+      "sha256": "147845e504cd49b17f10dfa6c0ab10d00faf7a860f0277526d9eacf337882ca9",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_summary.parquet"
+    },
+    {
+      "name": "team_results.parquet",
+      "bytes": 20559,
+      "sha256": "38632dd33b5d4fc6f2f6c6d37df3537e27d666f7c45b86db8b4a67dd8af3f3c9",
+      "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/team_results.parquet"
+    }
+  ]
+}

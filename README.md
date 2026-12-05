@@ -130,6 +130,25 @@ execution assumptions. [Backtest result](artifacts/milestone-5/backtest.json) an
 and per-scan coverage. Static captures cannot establish real arb lifetimes or
 realized returns. Overlapping candidates are alternative paper allocations.
 
+## Larger historical research archive
+
+Milestone 7 adds a free, pinned [The Odds Gap sample week](data/historical/oddsgap/README.md)
+under **CC BY-NC 4.0**, for noncommercial research with attribution. It contains
+64,273 complete cross-book moneyline/half-point-total market snapshots across
+15 sportsbook IDs, 503 events and 1,874 source scan timestamps. These are separate
+units; quote rows and bookmaker boards do not inflate the snapshot count.
+Only 26,786 snapshots across 192 events have compatible score records.
+
+```sh
+make history-fetch  # immutable free files; no key, no payment
+make history-audit  # hashes, exclusions, distinct counts and outcome coverage
+```
+
+Raw downloads stay outside Git and Docker. [Audit JSON](artifacts/milestone-7/data-audit.json)
+records coverage and limitations. The ROI comparison is being implemented;
+no 18% improvement is currently established. The keyless viewer continues to use
+the small attributed SharpAPI archive independently.
+
 ## Replay smoke
 
 `make smoke` loads `tests/fixtures/pregame.json`, validates the versioned quote

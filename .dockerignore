@@ -10,3 +10,4 @@ __pycache__
 .env
 .env.*
 artifacts
+data/historical/oddsgap/raw

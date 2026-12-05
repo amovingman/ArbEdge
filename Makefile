@@ -28,3 +28,9 @@ backtest:
 	$(PYTHON) -m app.backtest --config data/historical/sharpapi/replay-config.json --output artifacts/milestone-5/backtest.json
 component-latencies:
 	$(PYTHON) -m app.latencies --output artifacts/milestone-5/component-latencies.json
+
+.PHONY: history-fetch history-audit
+history-fetch:
+	$(PYTHON) -m app.history_data fetch
+history-audit:
+	$(PYTHON) -m app.history_data audit

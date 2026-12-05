@@ -70,6 +70,14 @@ active deliverable.
 
 Optional future live activation needs a privately supplied provider key and separately measured returned event/book/quote coverage. It is not required for the user-selected historical viewer. Configured book counts and mocked tests are not observed live coverage.
 
+## Milestone 7 · Historical scale and ROI comparison
+
+- [x] Verify a free historical archive with at least 50,000 distinct usable market-board observations. Pin its revision, hashes and license; report quote rows, bookmaker-board snapshots, cross-book market snapshots and scan timestamps separately. Exclude prediction markets/exchanges and audit chronology, outcomes, duplicates and settlement assumptions before claiming coverage.
+- [ ] Build a reproducible paper portfolio comparison of fixed-fraction and fractional Kelly-style allocation using the same information, constraints and execution scenarios. Track cash, reserved capital, settlements, fees, ROI on turnover, bankroll return and drawdown. Verify accounting and no-lookahead behavior against hand-calculated cases.
+- [ ] Run the comparison on the audited archive with a frozen chronological evaluation split, report exclusions and sensitivity, and publish measured results and hosted CI. No 18% improvement is an acceptance target; report the result actually measured.
+
+**Status.** Data audit complete: The Odds Gap free sample week (October 19–25, 2026), pinned Hugging Face revision b9a4988c2d052dc3511368fdaae0ff4313af3a19. 2,267,666 raw quote rows → 1,293,266 accepted quotes → 556,293 complete bookmaker boards → **64,273 cross-book market snapshots** at 1,874 distinct scan timestamps, across 503 events and 15 source sportsbook IDs. Moneylines: 30,366 frames; half-point totals: 33,907. Score-matched subset: **26,786 frames / 192 events**. This is not 50,000 full-feed polls or 50,000 settled games. CC BY-NC 4.0 permits noncommercial research with attribution; raw files remain outside Git. Paper ROI implementation is next; no ROI improvement is measured.
+
 ## Project skills
 
 The GitHub skills below are installed for ArbEdge under `.agents/skills`. The source links point to the installed revisions.
@@ -136,6 +144,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Published and verified the keyless historical viewer on d91b8da. | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404) all passed, including 358 functional and eight browser checks. Final screenshots, golden scan counts and verification metadata are in artifacts/historical-viewer. The retired-demo follow-up and user-selected historical viewer are complete; optional current odds remain unverified without a key. |
 
+| 2026-12-04 | Completed Milestone 7 pinned free archive acquisition and audit. | Immutable public files pass SHA-256 validation; 13 new tests cover snapshot units, duplicate rejection, incomplete/soccer boards, total-line boundaries, pregame availability, schedule revisions, mirrored score validation and bounded/idempotent downloads. Audit verifies 64,273 cross-book snapshots; only 26,786 have compatible score records. Raw data is ignored and Docker-excluded. Larger counts do not establish 18% ROI or current odds. Hosted publishing verification is pending. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -164,4 +174,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Keyless historical viewer | Complete on d91b8da. Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404) passed. Thirteen historical ticks reproduce the frozen backtest; 358 functional/eight browser checks and real stream recovery pass. Attribution, explicit recording date, independent seeking and paper assumptions are visible. Evidence: artifacts/historical-viewer. |
 
-**Next action.** No required work remains for the requested keyless historical viewer. Optional current sportsbook activation would need a privately supplied provider key and separate live coverage verification.
+**Next action.** Publish the completed Milestone 7 acquisition/audit item and verify hosted CI while building the fixed-fraction/Kelly paper ROI comparison. The result-qualified subset is smaller than overall odds coverage.
