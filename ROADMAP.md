@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0 and 1 are complete. Milestone 2 local acceptance is complete, with 243 functional tests passing. Enumeration and candidate metrics passed hosted CI, and final differential acceptance CI is pending push. Release latency and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0–2 are complete. All 243 functional tests pass locally and in hosted Quality CI. The NumPy detector agrees with the scalar oracle across replay fixtures, seeded sparse markets, shuffled inputs, and numerical boundary cases. Live HTTP uses mocked responses. Release latency and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -90,12 +90,10 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Completed Milestone 1 source adapters with a shared SnapshotSource interface. | 75 functional tests and lint passed. Reviewed The Odds API coverage, quota, historical access, and terms. HTTP responses are mocked and live access is optional. Book settlement rules are explicit configuration. |
 | 2026-12-04 | Completed Milestone 1 current state, bounded retries, and replay/live CLI entry points. | 108 functional tests, nine replay cases, lint, and benchmark smoke passed. Full snapshots remove missing legs. Quote high-water marks, suspension tombstones, duplicate detection, and atomic application protect current state. Live HTTP remains mock-verified. |
 | 2026-12-04 | Verified hosted CI for Milestone 1 item commits dd55fd2, 59a0b67, and cc47102. | All three Quality runs passed. Milestone 1 acceptance is complete. Milestone 2 is next. |
-
 | 2026-12-04 | Completed Milestone 2 bounded NumPy enumeration and scalar candidate oracle. | 140 functional tests and lint passed. Nine recorded cases agree across batch sizes 1, 8, and 32768. Missing quotes use infinity masks and results retain every qualifying book combination. |
-
 | 2026-12-04 | Completed Milestone 2 candidate metrics, numerical boundary policy, and optional replay/live scan output. | 150 functional tests and lint passed. Probability sums must be below 1 minus 1e-12. A float64 shortlist is confirmed at 50-digit Decimal precision, and each candidate retains its original legs. |
-
 | 2026-12-04 | Completed Milestone 2 differential acceptance and detector smoke integration. | 243 functional tests pass. Eighty seeded market-shape cases match the independent scalar oracle at batch sizes 1, 7, and 64, with shuffled-input serialization checks. Golden ranking, broadcast bounds, sparse/future quotes, market boundaries, extreme finite prices, and CLI freshness also pass. |
+| 2026-12-04 | Verified hosted CI for all Milestone 2 item commits, 3dc7939, 8c0cf3f, and 76709c5. | All three Quality runs passed. Milestone 2 acceptance is complete and Milestone 3 is next. |
 
 ## Evidence
 
@@ -109,7 +107,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Hosted [Quality run 47450880121](https://github.com/amovingman/ArbEdge/actions/runs/47450880121) passed for cc47102, including all 108 functional tests and benchmark smoke. |
 | Milestone 2 enumeration | 140 functional tests and lint passed locally. Hosted [Quality run 47451748965](https://github.com/amovingman/ArbEdge/actions/runs/47451748965) passed for 3dc7939. |
 | Milestone 2 candidate metrics | 150 functional tests and lint passed locally, including near-boundary two-way/three-way cases and scan CLI output. Hosted [Quality run 47451954343](https://github.com/amovingman/ArbEdge/actions/runs/47451954343) passed for 8c0cf3f. |
-| Detector correctness and integration CI | Milestone 2 local acceptance passes with 243 functional tests and two development benchmark smoke checks. All nine replay fixtures compare vectorized results with the scalar oracle. Final hosted CI pending push. |
+| Detector correctness and integration CI | Milestone 2 local acceptance passes with 243 functional tests and two development benchmark smoke checks. All nine replay fixtures compare vectorized results with the scalar oracle. Hosted [Quality run 47452226455](https://github.com/amovingman/ArbEdge/actions/runs/47452226455) passed for 76709c5, including 243 functional tests, smoke, lint, and both development benchmarks. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
