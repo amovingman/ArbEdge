@@ -1,0 +1,13 @@
+{
+  "dataset": "Sports Betting Odds Sample Dataset (SharpAPI), World Cup capture",
+  "publisher": "SharpAPI (sharpapi.io)",
+  "attribution": "Odds data from SharpAPI (sharpapi.io), Sports Betting Odds Sample Dataset, 2026.",
+  "license": "CC-BY-4.0",
+  "upstream_revision": "2302a686a75ad7e1e65463d4920478c94104fd7a",
+  "source_url": "https://github.com/Sharp-API/SharpAPI-Sample-Data",
+  "raw_url": "https://raw.githubusercontent.com/Sharp-API/SharpAPI-Sample-Data/2302a686a75ad7e1e65463d4920478c94104fd7a/data/worldcup_2026_odds_snapshot.csv",
+  "sha256": "ed742facd1ecb9f533da7a6960fc78caea696c19849e2d33cc17bf74ce51815d",
+  "bytes": 1389597,
+  "accessed_date": "2026-12-04",
+  "description": "Publisher-described real odds, one capture per source, not a longitudinal feed. Authenticity and source settlement rules are not independently audited."
+}

@@ -51,3 +51,28 @@ Measured on Apple M3, 8 logical CPUs, 8 GiB RAM, macOS 15.6.1, Python 3.12.8, Nu
 | sparse | 54.498 | 83.498 | 96.459 | 396 | 4617210 |
 
 Separate local component probes used 20 warmups and 200 repetitions on the fictional 14-quote demo. Recorded-file provider p95 0.074 ms; PostgreSQL transactional publish p95 13.851 ms; one-candidate LP/MILP allocation p95 31.806 ms; local WebSocket connection-to-initial-snapshot p95 8.777 ms. The socket server was the Milestone 4 Compose image; PostgreSQL ran in the isolated local Colima VM. These are separate boundaries, not an end-to-end sum or live HTTP measurement.
+
+## Historical replay result
+
+The unchanged, attributed [SharpAPI static sample](../data/historical/sharpapi/README.md)
+is pinned by upstream revision and file hash. Replay configuration is in
+`data/historical/sharpapi/replay-config.json`; complete scans, observations,
+episodes, selections, assumptions and distributions are in
+`artifacts/milestone-5/backtest.json`.
+
+The run accepts 60 of 6,132 raw rows: two three-way markets, ten books per market,
+and eleven unique sportsbooks across the archive. At most nine books are
+simultaneously fresh at a scan. The 13 minute-grid scans yield **104 raw
+detections, 52 unique book-assignment episodes and 50 modeled feasible episodes**.
+Every emitted raw detection is stake-feasible under the illustrative costs;
+two episodes fail the additional binary execution expected-profit criterion.
+Raw theoretical return percent ranges from 0.409% to 8.208%, median 5.207%,
+p95 7.750%. These are candidate observations, not realized returns.
+
+All 52 episodes have a 60-second first-to-last **model scan** span. The source
+provides a single capture per book, not a recurring sampled feed. A carried
+price surviving two grid scans says nothing about its actual lifetime or
+acceptance. Quote update timestamps, real limits, settlement-rule verification,
+execution success rates and settled outcomes are unavailable. Explicit defaults
+and these limitations travel with the machine-readable result. No overlapping
+candidate profits are summed into a fictitious portfolio return.

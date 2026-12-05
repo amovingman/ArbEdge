@@ -1,0 +1,16 @@
+{
+  "cadence_seconds": 60,
+  "freshness_seconds": 120,
+  "execution_delay_seconds": 1,
+  "success_probability": "0.99",
+  "failure_loss_fraction": "1",
+  "budget": "100",
+  "terms": {
+    "min_stake": "1",
+    "max_stake": "100",
+    "max_total_stake": "100",
+    "stake_increment": "0.01",
+    "commission_rate": "0",
+    "stake_fee_rate": "0.001"
+  }
+}

@@ -1,0 +1,4123 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "dataset": "Sports Betting Odds Sample Dataset (SharpAPI), World Cup capture",
+    "publisher": "SharpAPI (sharpapi.io)",
+    "attribution": "Odds data from SharpAPI (sharpapi.io), Sports Betting Odds Sample Dataset, 2026.",
+    "license": "CC-BY-4.0",
+    "upstream_revision": "2302a686a75ad7e1e65463d4920478c94104fd7a",
+    "source_url": "https://github.com/Sharp-API/SharpAPI-Sample-Data",
+    "raw_url": "https://raw.githubusercontent.com/Sharp-API/SharpAPI-Sample-Data/2302a686a75ad7e1e65463d4920478c94104fd7a/data/worldcup_2026_odds_snapshot.csv",
+    "sha256": "ed742facd1ecb9f533da7a6960fc78caea696c19849e2d33cc17bf74ce51815d",
+    "bytes": 1389597,
+    "accessed_date": "2026-12-04",
+    "description": "Publisher-described real odds, one capture per source, not a longitudinal feed. Authenticity and source settlement rules are not independently audited."
+  },
+  "python_source_and_lock_sha256": "4c6eed7833dfc3b978e13e78be7f1afc08921258e4bbd8e02726637913b172a5",
+  "selection": {
+    "input_rows": 6132,
+    "moneyline_rows": 84,
+    "selected_rows_before_group_validation": 60,
+    "accepted_rows": 60,
+    "excluded_rows": 6072,
+    "excluded_groups": [],
+    "filters": "pregame soccer moneyline, blank line, explicit traditional-book allowlist; exact home/draw/away triples"
+  },
+  "config": {
+    "cadence_seconds": 60,
+    "freshness_seconds": 120,
+    "execution_delay_seconds": 1,
+    "success_probability": "0.99",
+    "failure_loss_fraction": "1",
+    "budget": "100",
+    "terms": {
+      "min_stake": "1",
+      "max_stake": "100",
+      "max_total_stake": "100",
+      "stake_increment": "0.01",
+      "commission_rate": "0",
+      "stake_fee_rate": "0.001"
+    }
+  },
+  "pandas": "2.3.3",
+  "scan_start": "2026-07-13T01:37:00+00:00",
+  "scan_end": "2026-07-13T01:49:00+00:00",
+  "accepted_source_coverage": {
+    "markets": 2,
+    "two_way_markets": 0,
+    "three_way_markets": 2,
+    "sportsbooks": 11,
+    "quotes": 60,
+    "available_combinations": 2000,
+    "per_market": [
+      {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "outcomes": 3,
+        "books": 10,
+        "quotes": 30,
+        "available_combinations": 1000
+      },
+      {
+        "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+        "outcomes": 3,
+        "books": 10,
+        "quotes": 30,
+        "available_combinations": 1000
+      }
+    ]
+  },
+  "scan_count": 13,
+  "raw_detections": 104,
+  "unique_episodes": 52,
+  "modeled_feasible_episodes": 50,
+  "modeled_feasible_observations": 100,
+  "sampled_model_span_seconds": {
+    "count": 52,
+    "min": 60.0,
+    "p50": 60.0,
+    "p95": 60.0,
+    "max": 60.0
+  },
+  "theoretical_return_percent": {
+    "count": 104,
+    "min": 0.40886097910281227,
+    "p50": 5.20702634880803,
+    "p95": 7.750329638062909,
+    "max": 8.208423196740954
+  },
+  "stake_status_counts": {
+    "actionable": 104
+  },
+  "episodes": [
+    {
+      "id": 0,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 1,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 2,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 3,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 4,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 5,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 6,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 7,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 8,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 9,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 10,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 11,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 12,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 13,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 14,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 15,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 16,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 17,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 18,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 19,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 20,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 21,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 22,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 23,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 24,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 25,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 26,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 27,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 28,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 29,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 30,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 31,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "betrivers",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 32,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "hardrock",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 33,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 34,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 35,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 36,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "pinnacle",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 37,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 38,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 39,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 40,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 41,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "bovada",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 42,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "thescorebet",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 43,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "bovada"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 44,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "sportzino"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 45,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 46,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "thescorebet"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 47,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "fanduel",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 48,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "sportzino",
+        "caesars",
+        "fanduel"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 49,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "caesars",
+        "caesars",
+        "pinnacle"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": true,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 50,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "caesars",
+        "caesars",
+        "hardrock"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": false,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    },
+    {
+      "id": 51,
+      "market": {
+        "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+        "market_type": "moneyline",
+        "period": "regulation",
+        "settlement_rules": "assumed_regulation_1x2",
+        "line": null,
+        "outcome_ids": [
+          "away",
+          "draw",
+          "home"
+        ]
+      },
+      "books_in_outcome_order": [
+        "caesars",
+        "caesars",
+        "betrivers"
+      ],
+      "first_at": "2026-07-13T01:46:00+00:00",
+      "last_at": "2026-07-13T01:47:00+00:00",
+      "observations": 2,
+      "modeled_feasible": false,
+      "sampled_model_span_seconds": 60,
+      "end_reason": "modeled_expiry_or_changed_observation_or_event_start",
+      "actual_quote_lifetime_known": false,
+      "first_absent_scan_at": "2026-07-13T01:48:00+00:00"
+    }
+  ],
+  "observations": [
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 0,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "8.208423196740953750299544692",
+      "implied_sum": "0.92414247473307441251456775633022646805612842324972",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.87",
+        "25.14",
+        "39.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "8.09710",
+      "binary_expected_profit": "7.0161300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 1,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "8.208423196740953750299544692",
+      "implied_sum": "0.92414247473307441251456775633022646805612842324972",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.87",
+        "25.14",
+        "39.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "8.09710",
+      "binary_expected_profit": "7.0161300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 2,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "7.840578530582961804079737865",
+      "implied_sum": "0.92729472859458539286551868624511561379533195377405",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.08",
+        "25.05",
+        "39.74"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "7.72553",
+      "binary_expected_profit": "6.6485760"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 3,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "7.238919247115968427443837280",
+      "implied_sum": "0.93249727526221177935993432320344237002646888137129",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.55",
+        "24.91",
+        "40.42"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "7.12512",
+      "binary_expected_profit": "6.0540700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 4,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "7.238919247115968427443837280",
+      "implied_sum": "0.93249727526221177935993432320344237002646888137129",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.55",
+        "24.91",
+        "40.42"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "7.12512",
+      "binary_expected_profit": "6.0540700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 5,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "6.963865006272374017073096105",
+      "implied_sum": "0.93489516290511742326725592837323722074430046626047",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.62",
+        "24.85",
+        "39.43"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.85510",
+      "binary_expected_profit": "5.7865500"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 6,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "6.963865006272374017073096105",
+      "implied_sum": "0.93489516290511742326725592837323722074430046626047",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.62",
+        "24.85",
+        "39.43"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.85510",
+      "binary_expected_profit": "5.7865500"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 7,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.909917052939741400341546719",
+      "implied_sum": "0.93536692157830332107741764338423008794023600957274",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.43",
+        "24.82",
+        "40.58"
+      ],
+      "total_cost": "99.92983",
+      "worst_profit": "6.79557",
+      "binary_expected_profit": "5.7283160"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 8,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.909917052939741400341546719",
+      "implied_sum": "0.93536692157830332107741764338423008794023600957274",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.43",
+        "24.82",
+        "40.58"
+      ],
+      "total_cost": "99.92983",
+      "worst_profit": "6.79557",
+      "binary_expected_profit": "5.7283160"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 9,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.877625528924736110474619251",
+      "implied_sum": "0.93564952912372275971088525311833151576567241189562",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.78",
+        "24.83",
+        "40.29"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.76860",
+      "binary_expected_profit": "5.7009150"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 10,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.550833075027390659861711694",
+      "implied_sum": "0.93851917543981430142836857329911923367943954009707",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.66",
+        "24.75",
+        "40.46"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "6.43633",
+      "binary_expected_profit": "5.3722680"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 11,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 12,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 13,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 14,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 15,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.055062880449896486728671631",
+      "implied_sum": "0.94290642317306963924644403396013122548991043802043",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.51",
+        "24.64",
+        "40.75"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.94580",
+      "binary_expected_profit": "4.8863430"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 16,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.055062880449896486728671631",
+      "implied_sum": "0.94290642317306963924644403396013122548991043802043",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.51",
+        "24.64",
+        "40.75"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.94580",
+      "binary_expected_profit": "4.8863430"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 17,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.016436656846022639168863390",
+      "implied_sum": "0.94324996343425479011262249524645312271464092438204",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.29",
+        "24.62",
+        "39.95"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "5.90614",
+      "binary_expected_profit": "4.8474800"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 18,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.016436656846022639168863390",
+      "implied_sum": "0.94324996343425479011262249524645312271464092438204",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.29",
+        "24.62",
+        "39.95"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "5.90614",
+      "binary_expected_profit": "4.8474800"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 19,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "5.694881460481634941898501511",
+      "implied_sum": "0.94611960975034633183010581542724084062840805258349",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.19",
+        "24.55",
+        "40.14"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.58512",
+      "binary_expected_profit": "4.5294700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 20,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "5.694881460481634941898501511",
+      "implied_sum": "0.94611960975034633183010581542724084062840805258349",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.19",
+        "24.55",
+        "40.14"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.58512",
+      "binary_expected_profit": "4.5294700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 21,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "5.664748921268213370020636608",
+      "implied_sum": "0.94638941577868064165806052607438664603165678809955",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.40",
+        "24.55",
+        "38.95"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.55460",
+      "binary_expected_profit": "4.4990550"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 22,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.563664596273291925465838509",
+      "implied_sum": "0.94729564744127208272656399393966138593471897386111",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.00",
+        "24.51",
+        "41.33"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.45166",
+      "binary_expected_profit": "4.3977450"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 23,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.563664596273291925465838509",
+      "implied_sum": "0.94729564744127208272656399393966138593471897386111",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.00",
+        "24.51",
+        "41.33"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.45166",
+      "binary_expected_profit": "4.3977450"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 24,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.213552329306599571801403366",
+      "implied_sum": "0.95044790130278306307751492385455053167392250438544",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.23",
+        "24.44",
+        "41.21"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.10562",
+      "binary_expected_profit": "4.0547650"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 25,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 26,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 27,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 28,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 29,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "5.129015570192040780276074394",
+      "implied_sum": "0.95121217922213374028357294469025353776061748257749",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.70",
+        "24.41",
+        "38.73"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.01846",
+      "binary_expected_profit": "3.9688770"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 30,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "4.740095087163232963549920761",
+      "implied_sum": "0.95474421630781800850342709294760254800199724622112",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.06",
+        "24.32",
+        "39.46"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.62916",
+      "binary_expected_profit": "3.5834700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 31,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.696826892868363179390512096",
+      "implied_sum": "0.95513878469617404351087771942985746436609152288072",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.72",
+        "24.31",
+        "41.81"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.58516",
+      "binary_expected_profit": "3.5399100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 32,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.696826892868363179390512096",
+      "implied_sum": "0.95513878469617404351087771942985746436609152288072",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.72",
+        "24.31",
+        "41.81"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.58516",
+      "binary_expected_profit": "3.5399100"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 33,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "4.426224288352544099853531172",
+      "implied_sum": "0.95761386262390955022091041312839026591576437442257",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.94",
+        "24.24",
+        "39.63"
+      ],
+      "total_cost": "99.90981",
+      "worst_profit": "4.31619",
+      "binary_expected_profit": "3.2739300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 34,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "4.378867206092336982389338410",
+      "implied_sum": "0.95804833561331509347925216598267213862289101687186",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.76",
+        "24.25",
+        "40.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.26960",
+      "binary_expected_profit": "3.2269050"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 35,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "4.378867206092336982389338410",
+      "implied_sum": "0.95804833561331509347925216598267213862289101687186",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.76",
+        "24.25",
+        "40.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.26960",
+      "binary_expected_profit": "3.2269050"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 36,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.352431543666603427559602858",
+      "implied_sum": "0.95829103855768502386182864934474661010529505340505",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.95",
+        "24.24",
+        "41.69"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "4.24512",
+      "binary_expected_profit": "3.2028700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 37,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "4.213673573804041954464057304",
+      "implied_sum": "0.95956697975127110712893951156346943973095794069906",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.40",
+        "24.21",
+        "39.29"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.10310",
+      "binary_expected_profit": "3.0620700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 38,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "3.949983969220904135941006733",
+      "implied_sum": "0.96200111035716488803898587378940225772623527234593",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.81",
+        "24.15",
+        "39.94"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.84410",
+      "binary_expected_profit": "2.8056600"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 39,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "3.949983969220904135941006733",
+      "implied_sum": "0.96200111035716488803898587378940225772623527234593",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.81",
+        "24.15",
+        "39.94"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.84410",
+      "binary_expected_profit": "2.8056600"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 40,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "3.902945182596181028500938038",
+      "implied_sum": "0.96243662606736264884642283174425715764472506890051",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.28",
+        "24.13",
+        "39.45"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "3.79364",
+      "binary_expected_profit": "2.7561050"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 41,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "3.531300160513643659711075441",
+      "implied_sum": "0.96589147286821705426356589147286821705426356589147",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.46",
+        "24.04",
+        "41.35"
+      ],
+      "total_cost": "99.94985",
+      "worst_profit": "3.42215",
+      "binary_expected_profit": "2.3884300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 42,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "3.531300160513643659711075441",
+      "implied_sum": "0.96589147286821705426356589147286821705426356589147",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.46",
+        "24.04",
+        "41.35"
+      ],
+      "total_cost": "99.94985",
+      "worst_profit": "3.42215",
+      "binary_expected_profit": "2.3884300"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 43,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "3.431455004205214465937762826",
+      "implied_sum": "0.96682387380061798666449829240526914945519596682387",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.13",
+        "24.03",
+        "39.74"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.32410",
+      "binary_expected_profit": "2.2908600"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 44,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "3.431455004205214465937762826",
+      "implied_sum": "0.96682387380061798666449829240526914945519596682387",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.13",
+        "24.03",
+        "39.74"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.32410",
+      "binary_expected_profit": "2.2908600"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 45,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "3.141420694129095037301329873",
+      "implied_sum": "0.96954258848687831187005676368382156391024733871094",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.48",
+        "23.93",
+        "40.35"
+      ],
+      "total_cost": "99.85976",
+      "worst_profit": "3.03224",
+      "binary_expected_profit": "2.0033200"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 46,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "2.630907186804555570100798534",
+      "implied_sum": "0.97436535193033141049556918229968845563920803318888",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.80",
+        "23.81",
+        "40.15"
+      ],
+      "total_cost": "99.85976",
+      "worst_profit": "2.52274",
+      "binary_expected_profit": "1.4989150"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 47,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "2.313751230718739744010502133",
+      "implied_sum": "0.97738572574178027265437048917401764234161988773055",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.23",
+        "23.76",
+        "40.87"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "2.20714",
+      "binary_expected_profit": "1.1854700"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 48,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "1.811378236969335717597191867",
+      "implied_sum": "0.98220848918523337127988290778988453407058058220849",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.56",
+        "23.65",
+        "40.68"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "1.70511",
+      "binary_expected_profit": "0.6881600"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 49,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "1.553402272522379637451542784",
+      "implied_sum": "0.98470359202389136962740918507821806365617786089649",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.83",
+        "23.57",
+        "37.40"
+      ],
+      "total_cost": "99.89980",
+      "worst_profit": "1.44650",
+      "binary_expected_profit": "0.4330370"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 50,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "0.6990130186730772486414193570",
+      "implied_sum": "0.99305839255302873647277575195143396562651831901806",
+      "stake_status": "actionable",
+      "modeled_feasible": false,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.42",
+        "23.32",
+        "37.84"
+      ],
+      "total_cost": "99.67958",
+      "worst_profit": "0.59642",
+      "binary_expected_profit": "-0.4063400"
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "episode_id": 51,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "0.4088609791028122586856168974",
+      "implied_sum": "0.99592803886912027819025907213222168354028544721951",
+      "stake_status": "actionable",
+      "modeled_feasible": false,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.42",
+        "23.32",
+        "38.13"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "0.30613",
+      "binary_expected_profit": "-0.6966300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 0,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "8.208423196740953750299544692",
+      "implied_sum": "0.92414247473307441251456775633022646805612842324972",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.87",
+        "25.14",
+        "39.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "8.09710",
+      "binary_expected_profit": "7.0161300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 1,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "8.208423196740953750299544692",
+      "implied_sum": "0.92414247473307441251456775633022646805612842324972",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.87",
+        "25.14",
+        "39.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "8.09710",
+      "binary_expected_profit": "7.0161300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 2,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "7.840578530582961804079737865",
+      "implied_sum": "0.92729472859458539286551868624511561379533195377405",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.08",
+        "25.05",
+        "39.74"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "7.72553",
+      "binary_expected_profit": "6.6485760"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 3,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "7.238919247115968427443837280",
+      "implied_sum": "0.93249727526221177935993432320344237002646888137129",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.55",
+        "24.91",
+        "40.42"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "7.12512",
+      "binary_expected_profit": "6.0540700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 4,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "7.238919247115968427443837280",
+      "implied_sum": "0.93249727526221177935993432320344237002646888137129",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.55",
+        "24.91",
+        "40.42"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "7.12512",
+      "binary_expected_profit": "6.0540700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 5,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "6.963865006272374017073096105",
+      "implied_sum": "0.93489516290511742326725592837323722074430046626047",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.62",
+        "24.85",
+        "39.43"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.85510",
+      "binary_expected_profit": "5.7865500"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 6,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "6.963865006272374017073096105",
+      "implied_sum": "0.93489516290511742326725592837323722074430046626047",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.62",
+        "24.85",
+        "39.43"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.85510",
+      "binary_expected_profit": "5.7865500"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 7,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.909917052939741400341546719",
+      "implied_sum": "0.93536692157830332107741764338423008794023600957274",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.43",
+        "24.82",
+        "40.58"
+      ],
+      "total_cost": "99.92983",
+      "worst_profit": "6.79557",
+      "binary_expected_profit": "5.7283160"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 8,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.909917052939741400341546719",
+      "implied_sum": "0.93536692157830332107741764338423008794023600957274",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.43",
+        "24.82",
+        "40.58"
+      ],
+      "total_cost": "99.92983",
+      "worst_profit": "6.79557",
+      "binary_expected_profit": "5.7283160"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 9,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.877625528924736110474619251",
+      "implied_sum": "0.93564952912372275971088525311833151576567241189562",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.78",
+        "24.83",
+        "40.29"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "6.76860",
+      "binary_expected_profit": "5.7009150"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 10,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "6.550833075027390659861711694",
+      "implied_sum": "0.93851917543981430142836857329911923367943954009707",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.66",
+        "24.75",
+        "40.46"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "6.43633",
+      "binary_expected_profit": "5.3722680"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 11,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 12,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 13,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 14,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.410807491556647221369358305",
+      "implied_sum": "0.93975416931155865889549310404524207975070690749610",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.29",
+        "24.72",
+        "40.88"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "6.29811",
+      "binary_expected_profit": "5.2352300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 15,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "6.055062880449896486728671631",
+      "implied_sum": "0.94290642317306963924644403396013122548991043802043",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.51",
+        "24.64",
+        "40.75"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.94580",
+      "binary_expected_profit": "4.8863430"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 16,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "6.055062880449896486728671631",
+      "implied_sum": "0.94290642317306963924644403396013122548991043802043",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.51",
+        "24.64",
+        "40.75"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.94580",
+      "binary_expected_profit": "4.8863430"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 17,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.016436656846022639168863390",
+      "implied_sum": "0.94324996343425479011262249524645312271464092438204",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.29",
+        "24.62",
+        "39.95"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "5.90614",
+      "binary_expected_profit": "4.8474800"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 18,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "6.016436656846022639168863390",
+      "implied_sum": "0.94324996343425479011262249524645312271464092438204",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.29",
+        "24.62",
+        "39.95"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "5.90614",
+      "binary_expected_profit": "4.8474800"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 19,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "5.694881460481634941898501511",
+      "implied_sum": "0.94611960975034633183010581542724084062840805258349",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.19",
+        "24.55",
+        "40.14"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.58512",
+      "binary_expected_profit": "4.5294700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 20,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "5.694881460481634941898501511",
+      "implied_sum": "0.94611960975034633183010581542724084062840805258349",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.19",
+        "24.55",
+        "40.14"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.58512",
+      "binary_expected_profit": "4.5294700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 21,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "5.664748921268213370020636608",
+      "implied_sum": "0.94638941577868064165806052607438664603165678809955",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.40",
+        "24.55",
+        "38.95"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "5.55460",
+      "binary_expected_profit": "4.4990550"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 22,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.563664596273291925465838509",
+      "implied_sum": "0.94729564744127208272656399393966138593471897386111",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.00",
+        "24.51",
+        "41.33"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.45166",
+      "binary_expected_profit": "4.3977450"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 23,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.563664596273291925465838509",
+      "implied_sum": "0.94729564744127208272656399393966138593471897386111",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.00",
+        "24.51",
+        "41.33"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.45166",
+      "binary_expected_profit": "4.3977450"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 24,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "5.213552329306599571801403366",
+      "implied_sum": "0.95044790130278306307751492385455053167392250438544",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.23",
+        "24.44",
+        "41.21"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "5.10562",
+      "binary_expected_profit": "4.0547650"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 25,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 26,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 27,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 28,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "5.207026348808030112923462986",
+      "implied_sum": "0.95050685748360166964818127608825283243887895050685",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.03",
+        "24.44",
+        "40.42"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "5.10011",
+      "binary_expected_profit": "4.0492100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 29,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "5.129015570192040780276074394",
+      "implied_sum": "0.95121217922213374028357294469025353776061748257749",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.70",
+        "24.41",
+        "38.73"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "5.01846",
+      "binary_expected_profit": "3.9688770"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 30,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "4.740095087163232963549920761",
+      "implied_sum": "0.95474421630781800850342709294760254800199724622112",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.06",
+        "24.32",
+        "39.46"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.62916",
+      "binary_expected_profit": "3.5834700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 31,
+      "leg_observed_at": [
+        "2026-07-13T01:45:25.408428+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.696826892868363179390512096",
+      "implied_sum": "0.95513878469617404351087771942985746436609152288072",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.72",
+        "24.31",
+        "41.81"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.58516",
+      "binary_expected_profit": "3.5399100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 32,
+      "leg_observed_at": [
+        "2026-07-13T01:45:27.753482+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.696826892868363179390512096",
+      "implied_sum": "0.95513878469617404351087771942985746436609152288072",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.72",
+        "24.31",
+        "41.81"
+      ],
+      "total_cost": "99.93984",
+      "worst_profit": "4.58516",
+      "binary_expected_profit": "3.5399100"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 33,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "4.426224288352544099853531172",
+      "implied_sum": "0.95761386262390955022091041312839026591576437442257",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.94",
+        "24.24",
+        "39.63"
+      ],
+      "total_cost": "99.90981",
+      "worst_profit": "4.31619",
+      "binary_expected_profit": "3.2739300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 34,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "4.378867206092336982389338410",
+      "implied_sum": "0.95804833561331509347925216598267213862289101687186",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.76",
+        "24.25",
+        "40.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.26960",
+      "binary_expected_profit": "3.2269050"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 35,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "4.378867206092336982389338410",
+      "implied_sum": "0.95804833561331509347925216598267213862289101687186",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.76",
+        "24.25",
+        "40.89"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.26960",
+      "binary_expected_profit": "3.2269050"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 36,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.469090+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "4.352431543666603427559602858",
+      "implied_sum": "0.95829103855768502386182864934474661010529505340505",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "33.95",
+        "24.24",
+        "41.69"
+      ],
+      "total_cost": "99.97988",
+      "worst_profit": "4.24512",
+      "binary_expected_profit": "3.2028700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 37,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "4.213673573804041954464057304",
+      "implied_sum": "0.95956697975127110712893951156346943973095794069906",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.40",
+        "24.21",
+        "39.29"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "4.10310",
+      "binary_expected_profit": "3.0620700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 38,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "3.949983969220904135941006733",
+      "implied_sum": "0.96200111035716488803898587378940225772623527234593",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.81",
+        "24.15",
+        "39.94"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.84410",
+      "binary_expected_profit": "2.8056600"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 39,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "3.949983969220904135941006733",
+      "implied_sum": "0.96200111035716488803898587378940225772623527234593",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.81",
+        "24.15",
+        "39.94"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.84410",
+      "binary_expected_profit": "2.8056600"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 40,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "3.902945182596181028500938038",
+      "implied_sum": "0.96243662606736264884642283174425715764472506890051",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.28",
+        "24.13",
+        "39.45"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "3.79364",
+      "binary_expected_profit": "2.7561050"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 41,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.474784+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "3.531300160513643659711075441",
+      "implied_sum": "0.96589147286821705426356589147286821705426356589147",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.46",
+        "24.04",
+        "41.35"
+      ],
+      "total_cost": "99.94985",
+      "worst_profit": "3.42215",
+      "binary_expected_profit": "2.3884300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 42,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.042776+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "3.531300160513643659711075441",
+      "implied_sum": "0.96589147286821705426356589147286821705426356589147",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "34.46",
+        "24.04",
+        "41.35"
+      ],
+      "total_cost": "99.94985",
+      "worst_profit": "3.42215",
+      "binary_expected_profit": "2.3884300"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 43,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.474784+00:00"
+      ],
+      "theoretical_return_percent": "3.431455004205214465937762826",
+      "implied_sum": "0.96682387380061798666449829240526914945519596682387",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.13",
+        "24.03",
+        "39.74"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.32410",
+      "binary_expected_profit": "2.2908600"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 44,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:17.979121+00:00"
+      ],
+      "theoretical_return_percent": "3.431455004205214465937762826",
+      "implied_sum": "0.96682387380061798666449829240526914945519596682387",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "36.13",
+        "24.03",
+        "39.74"
+      ],
+      "total_cost": "99.99990",
+      "worst_profit": "3.32410",
+      "binary_expected_profit": "2.2908600"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 45,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "3.141420694129095037301329873",
+      "implied_sum": "0.96954258848687831187005676368382156391024733871094",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.48",
+        "23.93",
+        "40.35"
+      ],
+      "total_cost": "99.85976",
+      "worst_profit": "3.03224",
+      "binary_expected_profit": "2.0033200"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 46,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.042776+00:00"
+      ],
+      "theoretical_return_percent": "2.630907186804555570100798534",
+      "implied_sum": "0.97436535193033141049556918229968845563920803318888",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.80",
+        "23.81",
+        "40.15"
+      ],
+      "total_cost": "99.85976",
+      "worst_profit": "2.52274",
+      "binary_expected_profit": "1.4989150"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 47,
+      "leg_observed_at": [
+        "2026-07-13T01:45:33.468980+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "2.313751230718739744010502133",
+      "implied_sum": "0.97738572574178027265437048917401764234161988773055",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.23",
+        "23.76",
+        "40.87"
+      ],
+      "total_cost": "99.95986",
+      "worst_profit": "2.20714",
+      "binary_expected_profit": "1.1854700"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 48,
+      "leg_observed_at": [
+        "2026-07-13T01:45:17.979121+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.468980+00:00"
+      ],
+      "theoretical_return_percent": "1.811378236969335717597191867",
+      "implied_sum": "0.98220848918523337127988290778988453407058058220849",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "35.56",
+        "23.65",
+        "40.68"
+      ],
+      "total_cost": "99.98989",
+      "worst_profit": "1.70511",
+      "binary_expected_profit": "0.6881600"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 49,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:33.469090+00:00"
+      ],
+      "theoretical_return_percent": "1.553402272522379637451542784",
+      "implied_sum": "0.98470359202389136962740918507821806365617786089649",
+      "stake_status": "actionable",
+      "modeled_feasible": true,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.83",
+        "23.57",
+        "37.40"
+      ],
+      "total_cost": "99.89980",
+      "worst_profit": "1.44650",
+      "binary_expected_profit": "0.4330370"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 50,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:27.753482+00:00"
+      ],
+      "theoretical_return_percent": "0.6990130186730772486414193570",
+      "implied_sum": "0.99305839255302873647277575195143396562651831901806",
+      "stake_status": "actionable",
+      "modeled_feasible": false,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.42",
+        "23.32",
+        "37.84"
+      ],
+      "total_cost": "99.67958",
+      "worst_profit": "0.59642",
+      "binary_expected_profit": "-0.4063400"
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "episode_id": 51,
+      "leg_observed_at": [
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:22.819517+00:00",
+        "2026-07-13T01:45:25.408428+00:00"
+      ],
+      "theoretical_return_percent": "0.4088609791028122586856168974",
+      "implied_sum": "0.99592803886912027819025907213222168354028544721951",
+      "stake_status": "actionable",
+      "modeled_feasible": false,
+      "fresh_through_assumed_delay": true,
+      "stakes": [
+        "38.42",
+        "23.32",
+        "38.13"
+      ],
+      "total_cost": "99.96987",
+      "worst_profit": "0.30613",
+      "binary_expected_profit": "-0.6966300"
+    }
+  ],
+  "scans": [
+    {
+      "at": "2026-07-13T01:37:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:38:00+00:00",
+      "fresh_quotes": 6,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 1,
+        "quotes": 6,
+        "available_combinations": 2,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          }
+        ]
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:39:00+00:00",
+      "fresh_quotes": 6,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 1,
+        "quotes": 6,
+        "available_combinations": 2,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          }
+        ]
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:40:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:41:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:42:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:43:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:44:00+00:00",
+      "fresh_quotes": 6,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 1,
+        "quotes": 6,
+        "available_combinations": 2,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          }
+        ]
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:45:00+00:00",
+      "fresh_quotes": 6,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 1,
+        "quotes": 6,
+        "available_combinations": 2,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 1,
+            "quotes": 3,
+            "available_combinations": 1
+          }
+        ]
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "fresh_quotes": 48,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 9,
+        "quotes": 48,
+        "available_combinations": 1024,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 8,
+            "quotes": 24,
+            "available_combinations": 512
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 8,
+            "quotes": 24,
+            "available_combinations": 512
+          }
+        ]
+      },
+      "raw_detections": 52
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "fresh_quotes": 48,
+      "coverage": {
+        "markets": 2,
+        "two_way_markets": 0,
+        "three_way_markets": 2,
+        "sportsbooks": 9,
+        "quotes": 48,
+        "available_combinations": 1024,
+        "per_market": [
+          {
+            "event_id": "fifa_-_world_cup_argentina_england_2026-07-15_b3",
+            "outcomes": 3,
+            "books": 8,
+            "quotes": 24,
+            "available_combinations": 512
+          },
+          {
+            "event_id": "fifa_-_world_cup_france_spain_2026-07-14_b3",
+            "outcomes": 3,
+            "books": 8,
+            "quotes": 24,
+            "available_combinations": 512
+          }
+        ]
+      },
+      "raw_detections": 52
+    },
+    {
+      "at": "2026-07-13T01:48:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:49:00+00:00",
+      "fresh_quotes": 0,
+      "coverage": {
+        "markets": 0,
+        "two_way_markets": 0,
+        "three_way_markets": 0,
+        "sportsbooks": 0,
+        "quotes": 0,
+        "available_combinations": 0,
+        "per_market": []
+      },
+      "raw_detections": 0
+    }
+  ],
+  "assumptions": [
+    "Static board: one capture per source, no recurring source sampling cadence or price-change history.",
+    "Capture timestamp is observation availability; quote update time unavailable, assigned capture time for modeled freshness.",
+    "Explicit sportsbook home/draw/away triples assumed regulation 1X2; source settlement rules not independently verified.",
+    "Carry observed prices forward for configured freshness only; no evidence prices persisted or bets were accepted.",
+    "One-second execution delay assumes unchanged prices; binary success/failure probabilities and book terms are illustrative.",
+    "Each book assignment is evaluated independently with its own budget; episodes overlap and profits must not be summed into portfolio returns.",
+    "Sampled model spans are last-minus-first active scan, not measured real opportunity durations; all actual lifetimes are censored/unknown.",
+    "No realized returns, bankroll trajectory or win/loss outcomes are inferred from this dataset."
+  ]
+}
