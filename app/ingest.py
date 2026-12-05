@@ -14,6 +14,8 @@ from app.sources import LiveConfig, OddsAPISource, RecordedSource
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scan", action="store_true", help="Include ranked arbitrage candidates")
+    parser.add_argument("--batch-size", type=int, default=32768)
     parser.add_argument("--max-age-seconds", type=int, default=60)
     subparsers = parser.add_subparsers(dest="mode", required=True)
     replay = subparsers.add_parser("replay")
@@ -25,6 +27,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.max_age_seconds < 0:
         parser.error("Maximum age must be nonnegative")
+    if args.batch_size < 1:
+        parser.error("Batch size must be positive")
     state = CurrentOdds(max_age=timedelta(seconds=args.max_age_seconds))
     try:
         if args.mode == "replay":
@@ -32,7 +36,10 @@ def main() -> None:
             for _ in args.paths:
                 snapshot = source.fetch()
                 state.ingest(snapshot, at=snapshot.captured_at)
-                print(snapshot_summary(state.snapshot(at=snapshot.captured_at)), flush=True)
+                print(snapshot_summary(
+                    state.snapshot(at=snapshot.captured_at), include_candidates=args.scan,
+                    batch_size=args.batch_size, max_age=state.max_age,
+                ), flush=True)
         else:
             if args.polls < 1 or args.interval_seconds < 1:
                 parser.error("Poll count and interval must be positive")
@@ -41,7 +48,10 @@ def main() -> None:
             with httpx.Client() as client:
                 provider = OddsAPISource(config, api_key=api_key, client=client)
                 for index in range(args.polls):
-                    print(snapshot_summary(poll_once(provider, state)), flush=True)
+                    print(snapshot_summary(
+                        poll_once(provider, state), include_candidates=args.scan,
+                        batch_size=args.batch_size, max_age=state.max_age,
+                    ), flush=True)
                     if provider.quota.get("x-requests-remaining") == "0":
                         break
                     if index + 1 < args.polls:

@@ -105,3 +105,32 @@ by default. It respects numeric or HTTP-date `Retry-After` values within the
 configured delay budget. Longer waits return an error so the caller can
 reschedule. Exhausted credits and permanent HTTP errors stop retries. The CLI
 also stops after a successful response reports zero credits.
+
+## Arbitrage scanning
+
+```sh
+.venv/bin/python -m app.ingest --scan replay snapshot-1.json snapshot-2.json
+.venv/bin/python -m app.ingest --scan --batch-size 4096 live live-config.json
+```
+
+The optional `candidates` array is ranked by increasing implied-probability sum,
+which is equivalent to decreasing theoretical return. Ties use canonical market
+identity followed by sportsbook IDs in canonical outcome order. Every qualifying
+combination remains available for the stake allocator.
+
+A candidate requires `sum(1 / decimal_odds) < 1 - 1e-12`. The tolerance is
+absolute on the probability sum. Float64 broadcasting forms the shortlist with
+an eight-epsilon error allowance, and 50-digit Decimal arithmetic confirms each
+candidate. Theoretical pre-cost return is `1 / implied_sum - 1`. Original quotes,
+prices, sportsbooks, and timestamps remain attached to each leg.
+
+`--batch-size` bounds the number of combinations in each broadcast tensor.
+Output memory scales with the number of qualifying combinations. Missing legs,
+expired or suspended quotes, and observations unavailable at acquisition time
+are excluded. Duplicate quote identities are rejected. Market identity includes
+period, settlement rules, and line, so incompatible outcomes stay in separate
+groups. All book assignments are enumerated, including multiple legs at a
+single sportsbook. Milestone 3 applies aggregate sportsbook limits.
+
+The scanner also has a Python entry point, `app.detection.scan(snapshot, at=...)`.
+Its scalar counterpart is `app.reference.enumerate_arbitrage`.

@@ -1,6 +1,6 @@
 """Candidate contracts and deterministic ranking shared with the scalar oracle."""
 
-from decimal import Decimal
+from decimal import Context, Decimal, localcontext
 
 from app.schemas import Contract, MarketKey, Quote
 
@@ -11,6 +11,11 @@ class Candidate(Contract):
     market: MarketKey
     legs: tuple[Quote, ...]
     implied_sum: Decimal
+
+    @property
+    def theoretical_return(self) -> Decimal:
+        with localcontext(Context(prec=50)):
+            return Decimal(1) / self.implied_sum - 1
 
 
 def candidate_order(candidate: Candidate) -> tuple:

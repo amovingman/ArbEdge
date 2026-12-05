@@ -12,6 +12,7 @@ from threading import Lock
 import httpx
 from pydantic import Field
 
+from app.detection import scan
 from app.odds import eligible_quotes
 from app.schemas import Contract, MarketKey, Quote, Snapshot
 from app.sources import SnapshotSource
@@ -167,10 +168,22 @@ def poll_once(
     raise AssertionError("Retry policy must allow at least one attempt")
 
 
-def snapshot_summary(snapshot: Snapshot) -> str:
-    return json.dumps({
+def snapshot_summary(
+    snapshot: Snapshot, *, include_candidates: bool = False, batch_size: int = 32768,
+    max_age: timedelta = timedelta(seconds=60),
+) -> str:
+    summary = {
         "snapshot": snapshot.model_dump(mode="json"),
         "sportsbooks": len({quote.sportsbook_id for quote in snapshot.quotes}),
         "markets": len({quote.market for quote in snapshot.quotes}),
         "probabilities": [str(quote.implied_probability) for quote in snapshot.quotes],
-    })
+    }
+    if include_candidates:
+        summary["candidates"] = [
+            {**candidate.model_dump(mode="json"),
+             "theoretical_return": str(candidate.theoretical_return)}
+            for candidate in scan(
+                snapshot, at=snapshot.captured_at, max_age=max_age, batch_size=batch_size,
+            )
+        ]
+    return json.dumps(summary)

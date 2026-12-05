@@ -25,7 +25,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 2 · Vectorized two-way and three-way detector
 
 - [x] Build a small scalar enumeration oracle. Group normalized quotes by market key, then use NumPy broadcasting in bounded batches to evaluate available book combinations. Mask missing quotes and define deterministic ranking and tie-breaking.
-- [ ] Flag candidates when `Σ(1 / decimal_odds) < 1`, apply a documented floating-point tolerance near the boundary, and calculate theoretical pre-cost return as `1 / Σ(1 / decimal_odds) − 1`. Retain the quoted price, sportsbook, and timestamp for each leg.
+- [x] Flag candidates when `Σ(1 / decimal_odds) < 1`, apply a documented floating-point tolerance near the boundary, and calculate theoretical pre-cost return as `1 / Σ(1 / decimal_odds) − 1`. Retain the quoted price, sportsbook, and timestamp for each leg.
 - [ ] Compare detector results against the scalar oracle for both market shapes, including randomized small cases, shuffled book and outcome order, sparse quotes, exact break-even, and missing draws. Return ranked candidates so the staking stage can try a feasible alternative when the highest-return combination cannot be placed in the simulation.
 
 **Acceptance.** Candidate sets and ordering agree with the oracle across the test corpus. Every emitted candidate covers compatible, mutually exclusive and exhaustive outcomes.
@@ -93,6 +93,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 2 bounded NumPy enumeration and scalar candidate oracle. | 140 functional tests and lint passed. Nine recorded cases agree across batch sizes 1, 8, and 32768. Missing quotes use infinity masks and results retain every qualifying book combination. |
 
+| 2026-12-04 | Completed Milestone 2 candidate metrics, numerical boundary policy, and optional replay/live scan output. | 150 functional tests and lint passed. Probability sums must be below 1 minus 1e-12. A float64 shortlist is confirmed at 50-digit Decimal precision, and each candidate retains its original legs. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -103,7 +105,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted [Quality run 47450095866](https://github.com/amovingman/ArbEdge/actions/runs/47450095866) passed for dd55fd2. |
 | Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted [Quality run 47450350762](https://github.com/amovingman/ArbEdge/actions/runs/47450350762) passed for 59a0b67. |
 | Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Hosted [Quality run 47450880121](https://github.com/amovingman/ArbEdge/actions/runs/47450880121) passed for cc47102, including all 108 functional tests and benchmark smoke. |
-| Milestone 2 enumeration | 140 functional tests and lint passed locally. Hosted CI pending push. |
+| Milestone 2 enumeration | 140 functional tests and lint passed locally. Hosted [Quality run 47451748965](https://github.com/amovingman/ArbEdge/actions/runs/47451748965) passed for 3dc7939. |
+| Milestone 2 candidate metrics | 150 functional tests and lint passed locally, including near-boundary two-way/three-way cases and scan CLI output. Hosted CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
