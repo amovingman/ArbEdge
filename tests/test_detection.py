@@ -112,3 +112,174 @@ def test_scan_cli_preserves_leg_fields_and_return(tmp_path):
     assert {leg["sportsbook_id"] for leg in candidate["legs"]} == {"book-0", "book-1"}
     assert all(leg["quoted_at"] for leg in candidate["legs"])
     assert all(leg["source_price"] == "2.1" for leg in candidate["legs"])
+
+
+def random_snapshot(seed, dimensions):
+    import random
+    from datetime import timedelta
+    from decimal import Decimal
+
+    from app.schemas import MarketKey, Quote, Snapshot
+
+    rng = random.Random(seed)
+    base = FIXTURE.cases[0].snapshot
+    outcomes = ["home", "away"] if dimensions == 2 else ["home", "draw", "away"]
+    quotes = []
+    for event in ("event-a", "event-b"):
+        rng.shuffle(outcomes)
+        market = MarketKey(
+            event_id=event, market_type="moneyline", period="regulation",
+            settlement_rules="regulation_only", outcome_ids=outcomes,
+        )
+        for book in range(1 + seed % 6):
+            for outcome in outcomes:
+                if rng.random() < 0.3:
+                    continue
+                price = str(Decimal(rng.randint(105, 550)) / 100)
+                quoted_at = base.captured_at - timedelta(seconds=rng.choice([0, 1, 60, 61]))
+                observed_at = base.captured_at + timedelta(seconds=rng.choice([0, 0, 0, 1]))
+                quotes.append(Quote(
+                    market=market, sportsbook_id=f"book-{book}", outcome_id=outcome,
+                    decimal_odds=price, source_price=price, source_format="decimal",
+                    quoted_at=quoted_at, observed_at=observed_at,
+                    suspended=rng.random() < 0.1,
+                ))
+    rng.shuffle(quotes)
+    return Snapshot(
+        schema_version=1, snapshot_id=f"random-{seed}-{dimensions}",
+        captured_at=base.captured_at, quotes=quotes,
+    )
+
+
+@pytest.mark.parametrize("dimensions", [2, 3])
+@pytest.mark.parametrize("seed", range(40))
+def test_randomized_candidates_and_order_match_scalar(seed, dimensions):
+    import random
+
+    snapshot = random_snapshot(seed, dimensions)
+    expected = enumerate_arbitrage(
+        snapshot, replay_at=snapshot.captured_at, max_age=timedelta(seconds=60),
+    )
+    for batch_size in (1, 7, 64):
+        result = scan(snapshot, at=snapshot.captured_at, batch_size=batch_size)
+        assert result == expected
+    shuffled = list(snapshot.quotes)
+    random.Random(seed + 1000).shuffle(shuffled)
+    result = scan(snapshot.model_copy(update={"quotes": tuple(shuffled)}), at=snapshot.captured_at)
+    assert [candidate.model_dump_json() for candidate in result] == [
+        candidate.model_dump_json() for candidate in expected
+    ]
+
+
+@pytest.mark.parametrize("dimensions", [2, 3])
+def test_broadcast_tensors_obey_batch_bound_and_keep_all_ties(dimensions, monkeypatch):
+    from itertools import product
+
+    import numpy as np
+
+    snapshot = snapshot_with_prices(("3.3",) * dimensions)
+    quotes = tuple(
+        quote.model_copy(update={"sportsbook_id": f"book-{book}"})
+        for book in range(5) for quote in snapshot.quotes
+    )
+    snapshot = snapshot.model_copy(update={"quotes": quotes})
+    original = np.nonzero
+    sizes = []
+    def track(array):
+        sizes.append(array.size)
+        return original(array)
+    monkeypatch.setattr("app.detection.np.nonzero", track)
+    result = scan(snapshot, at=snapshot.captured_at, batch_size=7)
+    assert len(sizes) > 1
+    assert max(sizes) <= 7
+    assert len(result) == 5 ** dimensions
+    assert [tuple(leg.sportsbook_id for leg in candidate.legs) for candidate in result] == list(
+        product([f"book-{book}" for book in range(5)], repeat=dimensions)
+    )
+
+
+def test_ranked_candidates_keep_lower_return_alternatives():
+    from app.schemas import Quote
+
+    snapshot = snapshot_with_prices(("2.4", "2.4"))
+    quotes = []
+    for book, prices in (("book-a", ("2.4", "2.4")), ("book-b", ("2.1", "2.2"))):
+        for quote, price in zip(snapshot.quotes, prices):
+            quotes.append(Quote.model_validate({
+                **quote.model_dump(), "sportsbook_id": book,
+                "source_price": price, "decimal_odds": price,
+            }))
+    result = scan(snapshot.model_copy(update={"quotes": tuple(quotes)}), at=snapshot.captured_at)
+    assert len(result) == 4
+    assert [tuple(leg.sportsbook_id for leg in candidate.legs) for candidate in result] == [
+        ("book-a", "book-a"), ("book-b", "book-a"),
+        ("book-a", "book-b"), ("book-b", "book-b"),
+    ]
+    assert [candidate.theoretical_return for candidate in result] == sorted(
+        [candidate.theoretical_return for candidate in result], reverse=True,
+    )
+
+
+@pytest.mark.parametrize("field,value", [
+    ("event_id", "other-event"), ("period", "first_half"),
+    ("settlement_rules", "other-rules"), ("line", "0.5"), ("market_type", "spread"),
+])
+def test_mismatched_market_keys_never_form_candidates(field, value):
+    from app.schemas import Quote
+
+    snapshot = snapshot_with_prices(("2.4", "2.4"))
+    payload = snapshot.quotes[0].model_dump()
+    payload["market"][field] = value
+    quotes = (Quote.model_validate(payload), snapshot.quotes[1])
+    assert scan(snapshot.model_copy(update={"quotes": quotes}), at=snapshot.captured_at) == ()
+
+
+def test_scan_handles_empty_unavailable_and_naive_clock():
+    snapshot = FIXTURE.cases[0].snapshot
+    assert scan(snapshot.model_copy(update={"quotes": ()}), at=snapshot.captured_at) == ()
+    with pytest.raises(ValueError, match="unavailable"):
+        scan(snapshot, at=snapshot.captured_at - timedelta(seconds=1))
+    with pytest.raises(ValueError, match="timezone"):
+        scan(snapshot, at=snapshot.captured_at.replace(tzinfo=None))
+
+
+def test_scan_is_independent_of_ambient_decimal_context():
+    from decimal import ROUND_DOWN, localcontext
+
+    snapshot = snapshot_with_prices(("2", "2.000000000004001"))
+    expected = scan(snapshot, at=snapshot.captured_at)
+    with localcontext() as context:
+        context.prec = 3
+        context.rounding = ROUND_DOWN
+        actual = scan(snapshot, at=snapshot.captured_at)
+    assert actual == expected
+
+
+def test_extreme_finite_odds_do_not_overflow_float_conversion():
+    snapshot = snapshot_with_prices(("1e400", "1e400", "1e400"))
+    result = scan(snapshot, at=snapshot.captured_at)
+    assert result == enumerate_arbitrage(
+        snapshot, replay_at=snapshot.captured_at, max_age=timedelta(seconds=60),
+    )
+    assert len(result) == 1
+
+
+def test_scanner_never_reveals_future_observations_later():
+    snapshot = FIXTURE.cases[-1].snapshot
+    assert scan(snapshot, at=snapshot.captured_at + timedelta(seconds=1)) == ()
+
+
+def test_custom_freshness_window_reaches_scan_cli(tmp_path):
+    import json
+    import subprocess
+    import sys
+
+    snapshot = snapshot_with_prices(("2.1", "2.1"))
+    snapshot = snapshot.model_copy(update={"captured_at": snapshot.captured_at + timedelta(seconds=90)})
+    path = tmp_path / "snapshot.json"
+    path.write_text(snapshot.model_dump_json())
+    result = subprocess.run([
+        sys.executable, "-m", "app.ingest", "--scan", "--max-age-seconds", "120",
+        "replay", str(path),
+    ], capture_output=True, text=True, check=True)
+    assert len(json.loads(result.stdout)["candidates"]) == 1

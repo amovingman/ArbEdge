@@ -38,7 +38,9 @@ def scan(
     for quote in quotes:
         if quote.observed_at <= snapshot.captured_at:
             groups[quote.market].append(quote)
-    candidates = []
+    candidates: list[Candidate] = []
+    with localcontext(Context(prec=50)):
+        threshold = float(1 - ARB_TOLERANCE) + 8 * np.finfo(np.float64).eps
     for group in groups.values():
         # A stable representative also handles equivalent Decimal line encodings.
         group.sort(key=lambda quote: quote.model_dump_json())
@@ -56,8 +58,9 @@ def scan(
         if not np.all(np.any(np.isfinite(probabilities), axis=1)):
             continue
 
-        side = isqrt(batch_size) if dimensions == 2 else round(batch_size ** (1 / 3))
-        while side ** dimensions > batch_size:
+        budget = min(batch_size, len(books) ** dimensions)
+        side = isqrt(budget) if dimensions == 2 else round(budget ** (1 / 3))
+        while side ** dimensions > budget:
             side -= 1
         ranges = range(0, len(books), side)
         for offsets in product(ranges, repeat=dimensions):
@@ -70,9 +73,11 @@ def scan(
             if dimensions == 3:
                 sums = sums + blocks[2]
             # Include a float64 error band, then confirm using Decimal below.
-            threshold = float(Decimal("0.999999999999")) + 8 * np.finfo(np.float64).eps
             for indices in zip(*np.nonzero(sums < threshold)):
-                legs = tuple(lookup[(axis, int(index) + offsets[axis])] for axis, index in enumerate(indices))
+                legs = tuple(
+                    lookup[(axis, int(index) + offsets[axis])]
+                    for axis, index in enumerate(indices)
+                )
                 with localcontext(Context(prec=50)):
                     implied_sum = sum(Decimal(1) / leg.decimal_odds for leg in legs)
                     if implied_sum < 1 - ARB_TOLERANCE:

@@ -24,7 +24,7 @@ The lockfile pins application and development dependencies.
 make benchmark
 ```
 
-This initially measures the in-process health request baseline. Milestone 5
+This measures the in-process health request and a small three-way fixture scan. Milestone 5
 defines the detector workload and latency measurement required for the
 15-book, p95 below 200 ms target. Detector measurements are pending.
 
@@ -36,7 +36,8 @@ and runs the functional tests. The fixture uses fictional books and events,
 with provenance and its CC0 dedication in `tests/fixtures/README.md`.
 
 The scalar reference evaluator supports these small correctness fixtures.
-Milestone 2 adds the NumPy detector. Quote schema and round-trip tests also run
+The NumPy detector is checked against the scalar oracle in every fixture.
+Quote schema and round-trip tests also run
 through `make test`.
 
 ## Ingestion sources
