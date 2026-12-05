@@ -1,0 +1,8 @@
+{
+  "revision": "83976fb3e2dc2087694df7ab897e1256bf106010",
+  "quality": {"run_id": 47463320752, "conclusion": "success", "functional_tests": 347, "development_benchmarks": 2},
+  "compose": {"run_id": 47463320857, "conclusion": "success", "functional_tests": 347, "browser_tests": 4, "replay_websocket": "passed", "real_service_recovery": "passed", "artifact_id": 15908606889, "artifact_name": "milestone-4-acceptance"},
+  "performance_replay": {"run_id": 47463320754, "conclusion": "success", "correctness_tests": 148, "artifact_id": 15908396654, "artifact_name": "performance-and-replay-smoke", "timing_scope": "diagnostic hosted smoke; not a release latency gate"},
+  "reference": {"worktree_clean_at_measurement": true, "dense_p95_ms": 145.9703375, "sparse_p95_ms": 83.89697949999997, "warmup": 20, "repetitions": 200, "python_source_and_lock_sha256": "13abdc1c6721e9e4eba1ec6abcf9de9f369a859b33967d9e690b917eede91bf6"},
+  "historical": {"raw_detections": 104, "unique_episodes": 52, "modeled_feasible_episodes": 50, "actual_lifetimes_and_returns": "unknown"}
+}

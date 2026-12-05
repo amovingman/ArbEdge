@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–4 are complete. The release passes 331 functional tests, four desktop/tablet/mobile and recovery browser checks, and hosted Quality and Compose acceptance. Durable snapshots and paper checkpoints, Redis rebuild, sequenced WebSockets, the dark opportunity dashboard, and real service restart recovery are verified. Demo events/books are fictional and live-provider HTTP remains mock-verified. Release latency and historical measurements remain pending under Milestone 5.
+**Status as of December 4, 2026.** Milestones 0–5 are complete. The Milestone 5 release passes 347 functional tests, four hosted browser checks, real Compose recovery, and hosted performance/replay smoke. A clean Apple M3 reference run measured full-scan dense p95 145.970 ms and sparse p95 83.897 ms on 1,000 markets and 15 simulated books per market. The separate attributed historical static sample reports 11 books overall, 104 detections, 52 assignment episodes and 50 modeled feasible episodes. Actual historical arb lifetimes and realized returns are unknown. Milestone 6 demo work is in progress.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -112,6 +112,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Published Milestone 5 reproduction commands, complete protocol/results and hosted performance-smoke workflow. | Local performance smoke passes 148 correctness/replay tests plus a full-size short benchmark; nine original replay scenarios pass. Synthetic versus historical coverage and paper execution assumptions are explicit. Hosted Quality/Compose passed for timing item 1dd4f30; historical item b100ffe passed Quality with Compose acceptance being finalized. Final release workflows and clean-revision reference measurements remain to verify. |
 
+| 2026-12-04 | Verified all four Milestone 5 item commits, 8f06cb9, 1dd4f30, b100ffe and 83976fb. | Quality and Compose passed on each published implementation; release 83976fb also passed Performance and historical replay (148 correctness checks and uploaded short-run evidence). Clean-revision reference run: dense p95 145.970 ms, sparse p95 83.897 ms. All 347 functional and four hosted browser checks passed. Milestone 5 acceptance is complete; user requested Milestone 6 next. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -132,8 +134,9 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted [Quality run 47455563633](https://github.com/amovingman/ArbEdge/actions/runs/47455563633) passed for 595c1f4. |
 | Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted [Quality run 47457959937](https://github.com/amovingman/ArbEdge/actions/runs/47457959937) passed for 84c2d97. |
 | Milestone 4 Compose acceptance | Local release-container tests, four browser checks, replay-to-WebSocket, and service-recovery checks pass. Machine-readable evidence is in artifacts/milestone-4. Hosted [Quality run 47459247818](https://github.com/amovingman/ArbEdge/actions/runs/47459247818) and [Compose run 47459247902](https://github.com/amovingman/ArbEdge/actions/runs/47459247902) passed for release implementation 6dc73f8. The [hosted evidence artifact](https://github.com/amovingman/ArbEdge/actions/runs/47459247902/artifacts/15906483879) contains screenshots and acceptance results. |
-| Scan latency on 15-book benchmark | Reference Apple M3 release protocol passes: dense p95 153.862 ms, sparse p95 83.498 ms. Full raw timings, counts, memory and source hash: artifacts/milestone-5/benchmark.json. Separate recorded adapter/PostgreSQL/optimization/WebSocket probes: component-latencies.json. Live provider network unmeasured. |
+| Scan latency on 15-book benchmark | Reference Apple M3 release protocol passes: dense p95 145.970 ms, sparse p95 83.897 ms. Full raw timings, counts, memory and source hash: artifacts/milestone-5/benchmark.json. Separate recorded adapter/PostgreSQL/optimization/WebSocket probes: component-latencies.json. Live provider network unmeasured. |
 | Historical data coverage and opportunity counts | Pinned SharpAPI CC BY 4.0 sample: 2 three-way markets, 60 accepted quotes, 11 books overall/10 per market, maximum 9 simultaneously fresh. 104 detections → 52 episodes → 50 modeled feasible. Full provenance, exclusions, scan coverage and assumptions: data/historical/sharpapi and artifacts/milestone-5/backtest.json. Static capture cannot measure actual durations or returns. |
-| Dashboard acceptance and rendered video | Pending |
+| Milestone 5 release | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47463320752), [Compose acceptance](https://github.com/amovingman/ArbEdge/actions/runs/47463320857), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47463320754) passed on 83976fb. Reference timing uses that clean revision; short hosted timing is diagnostic, with no latency threshold. |
+| Dashboard acceptance and rendered video | Dashboard verified under Milestone 4; Milestone 6 video pending. |
 
-**Next action.** Verify hosted Milestone 5 release workflows and record a clean-revision reference benchmark before closing acceptance.
+**Next action.** Complete Milestone 6 replay footage/storyboard, Remotion 1080p demo, and portfolio release documentation.

@@ -13,7 +13,7 @@
     "accessed_date": "2026-12-04",
     "description": "Publisher-described real odds, one capture per source, not a longitudinal feed. Authenticity and source settlement rules are not independently audited."
   },
-  "python_source_and_lock_sha256": "4c6eed7833dfc3b978e13e78be7f1afc08921258e4bbd8e02726637913b172a5",
+  "python_source_and_lock_sha256": "13abdc1c6721e9e4eba1ec6abcf9de9f369a859b33967d9e690b917eede91bf6",
   "selection": {
     "input_rows": 6132,
     "moneyline_rows": 84,
