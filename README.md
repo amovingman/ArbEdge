@@ -135,3 +135,30 @@ single sportsbook. Milestone 3 applies aggregate sportsbook limits.
 
 The scanner also has a Python entry point, `app.detection.scan(snapshot, at=...)`.
 Its scalar counterpart is `app.reference.enumerate_arbitrage`.
+
+## Paper stake optimization
+
+`app.staking.optimize_continuous(candidate, request)` uses SciPy `linprog` to
+maximize the minimum net profit across the candidate's outcomes. Stake bounds,
+total cost budget, and aggregate sportsbook stake caps are enforced. Commission
+applies to the winning leg's profit. Stake fees apply to all stakes upfront.
+
+`app.staking.allocate(candidate, request)` refines that solution with integer
+stake units using SciPy `milp`. This can find a valid increment allocation when
+simple independent rounding would fail. Every outcome profit, increment, and
+limit is then checked with Decimal arithmetic. A plan becomes `actionable` in
+paper simulation only when all outcomes have positive modeled profit. Other
+results carry explicit `no_profit`, `infeasible`, or `solver_error` status.
+[LP reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html),
+[integer optimization reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html)
+
+Requests specify a cost budget, `books` keyed by sportsbook ID, and optional
+`legs` keyed by outcome ID. Book terms include `min_stake`, `max_stake`,
+`max_total_stake`, `stake_increment`, `commission_rate`, and `stake_fee_rate`.
+Defaults are zero minima and fees, a 0.01 increment, and caps bounded by the
+request budget. Every default assumption is listed in the plan along with the
+terms used. Amounts share one configured currency, and fees use the specified
+rates without an additional settlement-rounding model.
+
+`select_allocation(candidates, request)` tries ranked candidates until an
+actionable allocation is found and retains the attempt results.

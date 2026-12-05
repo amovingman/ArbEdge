@@ -1,14 +1,14 @@
 """Constrained paper stake allocation in a single configured currency."""
 
 from dataclasses import dataclass
-from decimal import Context, Decimal, localcontext
+from decimal import ROUND_CEILING, ROUND_FLOOR, Context, Decimal, localcontext
 from typing import Annotated, Literal, Self
 
 import numpy as np
 from pydantic import Field, model_validator
-from scipy.optimize import linprog
+from scipy.optimize import Bounds, LinearConstraint, linprog, milp
 
-from app.candidates import Candidate
+from app.candidates import Candidate, candidate_order
 from app.schemas import Contract, Identifier
 
 Money = Annotated[Decimal, Field(ge=0, allow_inf_nan=False)]
@@ -152,3 +152,96 @@ def optimize_continuous(candidate: Candidate, request: StakeRequest) -> StakePla
             candidate, problem, stakes, status="continuous_optimal",
             reason="Continuous maximin estimate before increment validation",
         )
+
+
+def _valid_stakes(
+    candidate: Candidate, request: StakeRequest, problem: _Problem, stakes: tuple[Decimal, ...],
+) -> bool:
+    if any(
+        stake < low or stake > high or stake % term.stake_increment != 0
+        for stake, low, high, term in zip(stakes, problem.minimums, problem.maximums, problem.terms)
+    ):
+        return False
+    if sum(stake * cost for stake, cost in zip(stakes, problem.costs)) > request.budget:
+        return False
+    for book, term in request.books.items():
+        if term.max_total_stake is not None:
+            total = sum(
+                stake for leg, stake in zip(candidate.legs, stakes) if leg.sportsbook_id == book
+            )
+            if total > term.max_total_stake:
+                return False
+    return True
+
+
+def allocate(candidate: Candidate, request: StakeRequest) -> StakePlan:
+    """Refine the LP onto legal stake increments and validate every outcome."""
+    continuous = optimize_continuous(candidate, request)
+    if continuous.status != "continuous_optimal":
+        return continuous
+    with localcontext(Context(prec=50)):
+        problem = _problem(candidate, request)
+        increments = tuple(term.stake_increment for term in problem.terms)
+        minimums = [
+            (low / step).to_integral_value(rounding=ROUND_CEILING)
+            for low, step in zip(problem.minimums, increments)
+        ]
+        maximums = [
+            (high / step).to_integral_value(rounding=ROUND_FLOOR)
+            for high, step in zip(problem.maximums, increments)
+        ]
+        if any(low > high for low, high in zip(minimums, maximums)):
+            return StakePlan(
+                candidate=candidate, status="infeasible", terms=problem.terms,
+                assumptions=problem.assumptions, reason="No valid stake increments within leg bounds",
+            )
+        scales = np.asarray([*increments, Decimal(1)], dtype=np.float64)
+        lower = np.asarray([*minimums, -np.inf], dtype=np.float64)
+        upper = np.asarray([*maximums, np.inf], dtype=np.float64)
+        if not np.all(np.isfinite(lower[:-1])) or not np.all(np.isfinite(upper[:-1])):
+            raise ValueError("Stake increments exceed the solver's finite numeric range")
+        result = milp(
+            [0.0] * len(candidate.legs) + [-1.0],
+            integrality=[1] * len(candidate.legs) + [0],
+            bounds=Bounds(lower, upper),
+            constraints=LinearConstraint(problem.matrix * scales, -np.inf, problem.upper),
+            options={"mip_rel_gap": 0.0, "time_limit": 10.0},
+        )
+        if not result.success:
+            return StakePlan(
+                candidate=candidate, status="infeasible" if result.status == 2 else "solver_error",
+                terms=problem.terms, assumptions=problem.assumptions, reason=str(result.message),
+            )
+        stakes = tuple(
+            Decimal(round(value)) * step for value, step in zip(result.x[:-1], increments)
+        )
+        if not _valid_stakes(candidate, request, problem, stakes):
+            return StakePlan(
+                candidate=candidate, status="solver_error", terms=problem.terms,
+                assumptions=problem.assumptions, reason="Increment solution violates exact constraints",
+            )
+        plan = _report(
+            candidate, problem, stakes, status="no_profit",
+            reason="Recalculated profit is nonpositive after increments and modeled costs",
+        )
+        if plan.worst_profit > 0:
+            return plan.model_copy(update={
+                "status": "actionable",
+                "reason": "Every outcome has positive profit after increments and modeled costs",
+            })
+        return plan
+
+
+class AllocationSelection(Contract):
+    chosen: StakePlan | None
+    attempts: tuple[StakePlan, ...]
+
+
+def select_allocation(candidates: tuple[Candidate, ...], request: StakeRequest) -> AllocationSelection:
+    attempts = []
+    for candidate in sorted(candidates, key=candidate_order):
+        plan = allocate(candidate, request)
+        attempts.append(plan)
+        if plan.status == "actionable":
+            return AllocationSelection(chosen=plan, attempts=tuple(attempts))
+    return AllocationSelection(chosen=None, attempts=tuple(attempts))

@@ -33,7 +33,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 3 · Stake optimization and bankroll policy
 
 - [x] Implement a SciPy `linprog` model that maximizes minimum net payout across all outcomes. Enforce the total stake budget, per-leg bounds, and aggregate sportsbook caps. Use fees and limits when supplied and record the assumptions used when replay inputs omit them.
-- [ ] Round to valid stake increments and recalculate every outcome's net profit. Surface infeasible allocations explicitly and require positive worst-case profit after rounding and modeled costs before labeling a candidate actionable in simulation.
+- [x] Round to valid stake increments and recalculate every outcome's net profit. Surface infeasible allocations explicitly and require positive worst-case profit after rounding and modeled costs before labeling a candidate actionable in simulation.
 - [ ] Add a configurable fractional Kelly-style budget for paper allocation using explicit assumptions for execution failure and its payoff. Cap per-event and aggregate exposure. Compare to a fixed-fraction baseline and surface model assumptions with the output.
 
 **Acceptance.** Small cases match hand calculations or exhaustive grids. Every accepted allocation obeys caps, stake increments, and budget. Tests cover binding limits, rounding loss, missing limits, higher-ranked infeasible combinations, and zero exposure when the execution-risk model supplies insufficient inputs.
@@ -97,6 +97,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 3 continuous maximin stake model with SciPy linprog. | 257 functional tests and lint passed. Hand calculations cover two-way/three-way splits, binding book caps, repeated-book aggregate caps, stake fees, commissions, and infeasible minima. Missing replay terms are recorded as explicit defaults. |
 
+| 2026-12-04 | Completed Milestone 3 increment refinement and exact post-solver validation. | 289 functional tests and lint passed, including 24 exhaustive grid comparisons. A mixed-integer refinement preserves valid increments, exact checks reject constraint violations, and ranked selection falls back when leading combinations cannot produce positive profit. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -110,7 +112,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 2 enumeration | 140 functional tests and lint passed locally. Hosted [Quality run 47451748965](https://github.com/amovingman/ArbEdge/actions/runs/47451748965) passed for 3dc7939. |
 | Milestone 2 candidate metrics | 150 functional tests and lint passed locally, including near-boundary two-way/three-way cases and scan CLI output. Hosted [Quality run 47451954343](https://github.com/amovingman/ArbEdge/actions/runs/47451954343) passed for 8c0cf3f. |
 | Detector correctness and integration CI | Milestone 2 local acceptance passes with 243 functional tests and two development benchmark smoke checks. All nine replay fixtures compare vectorized results with the scalar oracle. Hosted [Quality run 47452226455](https://github.com/amovingman/ArbEdge/actions/runs/47452226455) passed for 76709c5, including 243 functional tests, smoke, lint, and both development benchmarks. |
-| Milestone 3 continuous allocation | 257 functional tests and lint passed locally. Hosted CI pending push. |
+| Milestone 3 continuous allocation | 257 functional tests and lint passed locally. Hosted [Quality run 47452823249](https://github.com/amovingman/ArbEdge/actions/runs/47452823249) passed for ad084ad. |
+| Milestone 3 rounded allocation | 289 functional tests and lint passed locally, including rounding loss, shared-book limits, infeasible increments, fallback selection, and solver failure paths. Hosted CI pending push. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
