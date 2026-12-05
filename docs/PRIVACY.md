@@ -43,3 +43,7 @@ Verification on the cleaned release:
 
 The cleanup does not claim control over other clones, downloads, local tool
 snapshots, protected offline backups or GitHub's retained server objects.
+
+The owner subsequently declined a server-side purge. No Support request has
+been sent, and none is authorized. The repository remains private because the
+condition for the requested later public release is not yet satisfied.

@@ -29,3 +29,5 @@ ArbEdge detects two-way and three-way sportsbook arbitrage, models stake allocat
 - Use `fastapi-templates` for API architecture and `python-testing-patterns` for pytest work.
 - Use `frontend-design` for dashboard design and `webapp-testing` for browser checks.
 - Use `remotion-best-practices` for code-based editing, captions, and rendering of the portfolio demo. The [roadmap's project skills section](ROADMAP.md#project-skills) records the pinned GitHub sources.
+
+- The owner subsequently declined purging cached copies. Do not contact GitHub Support or request a server-side purge. Keep the repo private while the prior privacy condition remains unmet, unless the owner explicitly revises that condition.
