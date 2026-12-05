@@ -170,8 +170,17 @@ make mlb-history-audit    # causal replay and price-only opportunity cache
 make mlb-roi-comparison   # frozen development selection, validation and untouched test
 ```
 
-Entry-selection controls and untouched-game evaluation are in progress under a
-frozen protocol. No wider-sample ROI improvement has been established yet.
+The [frozen experiment](artifacts/milestone-8/README.md) is complete. No entry
+variant qualified, so the baseline was retained. Across five prescribed
+execution seeds, test Kelly turnover ROI averaged −7.084032% with only 2–3
+trades per seed; one modeled full-cost failure drives the negative mean. This
+does not establish an improvement or actual achievable returns. The complete
+report includes all variants and seed results. A compact attributed input
+reproduces it without downloading the raw archive:
+
+```sh
+.venv/bin/python -m pytest tests/test_mlb_evidence.py -q
+```
 
 ## Replay smoke
 

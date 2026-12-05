@@ -1,0 +1,4716 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "schema_version": 1,
+    "development_end": "2026-07-13T00:00:00Z",
+    "validation_end": "2026-07-24T00:00:00Z",
+    "replay_step_seconds": 60,
+    "entry_window_seconds": 3600,
+    "freshness_seconds": 120,
+    "execution_delay_seconds": 1,
+    "net_return_floors": [
+      "0",
+      "0.02",
+      "0.03",
+      "0.04"
+    ],
+    "confirmation_ticks": [
+      1,
+      2
+    ],
+    "minimum_development_trades": 20,
+    "minimum_retained_trade_fraction": "0.5",
+    "development_seeds": [
+      1729,
+      2718,
+      3141,
+      5772,
+      8119
+    ],
+    "test_seeds": [
+      101,
+      211,
+      307,
+      401,
+      503
+    ],
+    "bootstrap_repetitions": 2000,
+    "selection_metric": "Mean modeled turnover ROI across development seeds; validation cannot change the selected parameters. If no variant qualifies, retain baseline.",
+    "notes": [
+      "Use only regular-season games with uniquely matched official results.",
+      "The earlier Milestone 7 week is already inspected and is not an untouched test set.",
+      "Report trade counts, profit, turnover, drawdown and uncertainty; a higher conditional ROI with fewer trades is not automatically a better portfolio."
+    ],
+    "settlement_grace_seconds": 300,
+    "settlement_clock": "Official first pitch + game duration + reported delay duration + 300-second modeled grading grace. Exclude games lacking these official fields."
+  },
+  "experiment_plan": {
+    "schema_version": 1,
+    "minimum_validation_trades": 20,
+    "minimum_valid_bootstrap_fraction": "0.95",
+    "retention_rule": "Conservatively require the variant's minimum seed trade count to reach half the baseline's maximum seed trade count, guaranteeing the coverage floor for every paired seed.",
+    "validation_acceptance": "No retuning: promote the development-selected controls only if every seed has at least 20 validation trades, retains at least 50% of baseline trades, has higher mean turnover ROI, and the paired event/seed bootstrap 95% interval lower bound is strictly above zero. Otherwise test the unchanged baseline.",
+    "capture_gating": "Partition events by official first pitch; use only captures within the same chronological cohort. Reset bankroll and confirmation state for each cohort and seed.",
+    "uncertainty_method": "Each replicate selects one common execution seed uniformly and resamples matched events with replacement, including zero-trade events. Compute the paired turnover ROI difference. Report undefined differences and zero-turnover replicates; this is conditional on recorded prices and the modeled execution scenarios, not real fill uncertainty.",
+    "bootstrap_seed": 1729,
+    "test_lock": "Freeze controls after validation and before evaluating any test seed. Never choose parameters, fees, seeds or entry windows using test returns.",
+    "solver_floor": "Reject allocations below the net return floor after fees and stake rounding. Rejection of the allocator's leading plan does not retry a lower-ranked plan within the same frame; future frames can be reconsidered.",
+    "confirmation_scope": "Require the same market, sportsbook assignment and decimal prices on consecutive minute-grid slots. Quote refreshes do not change that signature. This is an entry filter, not an estimate of execution success."
+  },
+  "comparison_config": {
+    "bankroll": "10000",
+    "execution": {
+      "success_probability": "0.99",
+      "failure_loss_fraction": "1"
+    },
+    "kelly_fraction": "0.25",
+    "fixed_fraction": "0.01",
+    "per_event_fraction": "0.02",
+    "aggregate_fraction": "0.10",
+    "terms": {
+      "min_stake": "1",
+      "max_stake": "1000",
+      "max_total_stake": "2000",
+      "stake_increment": "0.01",
+      "commission_rate": "0",
+      "stake_fee_rate": "0.001"
+    },
+    "max_age_seconds": 120,
+    "execution_delay_seconds": 1,
+    "seed": 1729
+  },
+  "cohorts": {
+    "development": {
+      "matched_games": 178,
+      "candidate_event_frames": 7,
+      "candidate_events": 6,
+      "excluded_boundary_frames": 0
+    },
+    "validation": {
+      "matched_games": 93,
+      "candidate_event_frames": 0,
+      "candidate_events": 0,
+      "excluded_boundary_frames": 0
+    },
+    "test": {
+      "matched_games": 204,
+      "candidate_event_frames": 35,
+      "candidate_events": 24,
+      "excluded_boundary_frames": 0
+    }
+  },
+  "development": {
+    "baseline": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": "2.077389273622418424460568712",
+        "minimum_trade_count": 1,
+        "maximum_trade_count": 1,
+        "mean_profit": "4.1545664458",
+        "mean_turnover": "199.98979",
+        "worst_drawdown_percent": "0.001997900",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10004.1545664458",
+          "ending_equity": "10004.1545664458",
+          "profit": "4.1545664458",
+          "total_cost_turnover": "199.98979",
+          "stake_principal_turnover": "199.79",
+          "stake_fees": "0.19979",
+          "trade_count": 1,
+          "open_positions": 0,
+          "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+          "bankroll_return_percent": "0.04154566445800",
+          "max_drawdown_percent": "0.001997900",
+          "peak_reserved_principal": "199.79",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-824984",
+              "entered_at": "2026-07-01T01:26:00+00:00",
+              "settled_at": "2026-07-01T04:19:00+00:00",
+              "market": {
+                "event_id": "mlb-824984",
+                "market_type": "total",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": "11.5",
+                "outcome_ids": [
+                  "over",
+                  "under"
+                ]
+              },
+              "books": [
+                "draftkings",
+                "betonline"
+              ],
+              "source_observed_at": [
+                "2026-07-01T01:25:53.875000+00:00",
+                "2026-07-01T01:24:59.546000+00:00"
+              ],
+              "stakes": [
+                "102.58",
+                "97.21"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "over",
+              "payout": "204.1443564458",
+              "profit": "4.1545664458"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-01T01:26:00+00:00",
+              "cash": "9800.01021",
+              "reserved_principal": "199.79",
+              "equity": "9999.80021"
+            },
+            {
+              "at": "2026-07-01T04:19:00+00:00",
+              "cash": "10004.1545664458",
+              "reserved_principal": "0",
+              "equity": "10004.1545664458"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 1729
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10004.1545664458",
+          "ending_equity": "10004.1545664458",
+          "profit": "4.1545664458",
+          "total_cost_turnover": "199.98979",
+          "stake_principal_turnover": "199.79",
+          "stake_fees": "0.19979",
+          "trade_count": 1,
+          "open_positions": 0,
+          "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+          "bankroll_return_percent": "0.04154566445800",
+          "max_drawdown_percent": "0.001997900",
+          "peak_reserved_principal": "199.79",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-824984",
+              "entered_at": "2026-07-01T01:26:00+00:00",
+              "settled_at": "2026-07-01T04:19:00+00:00",
+              "market": {
+                "event_id": "mlb-824984",
+                "market_type": "total",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": "11.5",
+                "outcome_ids": [
+                  "over",
+                  "under"
+                ]
+              },
+              "books": [
+                "draftkings",
+                "betonline"
+              ],
+              "source_observed_at": [
+                "2026-07-01T01:25:53.875000+00:00",
+                "2026-07-01T01:24:59.546000+00:00"
+              ],
+              "stakes": [
+                "102.58",
+                "97.21"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "over",
+              "payout": "204.1443564458",
+              "profit": "4.1545664458"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-01T01:26:00+00:00",
+              "cash": "9800.01021",
+              "reserved_principal": "199.79",
+              "equity": "9999.80021"
+            },
+            {
+              "at": "2026-07-01T04:19:00+00:00",
+              "cash": "10004.1545664458",
+              "reserved_principal": "0",
+              "equity": "10004.1545664458"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 2718
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10004.1545664458",
+          "ending_equity": "10004.1545664458",
+          "profit": "4.1545664458",
+          "total_cost_turnover": "199.98979",
+          "stake_principal_turnover": "199.79",
+          "stake_fees": "0.19979",
+          "trade_count": 1,
+          "open_positions": 0,
+          "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+          "bankroll_return_percent": "0.04154566445800",
+          "max_drawdown_percent": "0.001997900",
+          "peak_reserved_principal": "199.79",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-824984",
+              "entered_at": "2026-07-01T01:26:00+00:00",
+              "settled_at": "2026-07-01T04:19:00+00:00",
+              "market": {
+                "event_id": "mlb-824984",
+                "market_type": "total",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": "11.5",
+                "outcome_ids": [
+                  "over",
+                  "under"
+                ]
+              },
+              "books": [
+                "draftkings",
+                "betonline"
+              ],
+              "source_observed_at": [
+                "2026-07-01T01:25:53.875000+00:00",
+                "2026-07-01T01:24:59.546000+00:00"
+              ],
+              "stakes": [
+                "102.58",
+                "97.21"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "over",
+              "payout": "204.1443564458",
+              "profit": "4.1545664458"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-01T01:26:00+00:00",
+              "cash": "9800.01021",
+              "reserved_principal": "199.79",
+              "equity": "9999.80021"
+            },
+            {
+              "at": "2026-07-01T04:19:00+00:00",
+              "cash": "10004.1545664458",
+              "reserved_principal": "0",
+              "equity": "10004.1545664458"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 3141
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10004.1545664458",
+          "ending_equity": "10004.1545664458",
+          "profit": "4.1545664458",
+          "total_cost_turnover": "199.98979",
+          "stake_principal_turnover": "199.79",
+          "stake_fees": "0.19979",
+          "trade_count": 1,
+          "open_positions": 0,
+          "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+          "bankroll_return_percent": "0.04154566445800",
+          "max_drawdown_percent": "0.001997900",
+          "peak_reserved_principal": "199.79",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-824984",
+              "entered_at": "2026-07-01T01:26:00+00:00",
+              "settled_at": "2026-07-01T04:19:00+00:00",
+              "market": {
+                "event_id": "mlb-824984",
+                "market_type": "total",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": "11.5",
+                "outcome_ids": [
+                  "over",
+                  "under"
+                ]
+              },
+              "books": [
+                "draftkings",
+                "betonline"
+              ],
+              "source_observed_at": [
+                "2026-07-01T01:25:53.875000+00:00",
+                "2026-07-01T01:24:59.546000+00:00"
+              ],
+              "stakes": [
+                "102.58",
+                "97.21"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "over",
+              "payout": "204.1443564458",
+              "profit": "4.1545664458"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-01T01:26:00+00:00",
+              "cash": "9800.01021",
+              "reserved_principal": "199.79",
+              "equity": "9999.80021"
+            },
+            {
+              "at": "2026-07-01T04:19:00+00:00",
+              "cash": "10004.1545664458",
+              "reserved_principal": "0",
+              "equity": "10004.1545664458"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 5772
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10004.1545664458",
+          "ending_equity": "10004.1545664458",
+          "profit": "4.1545664458",
+          "total_cost_turnover": "199.98979",
+          "stake_principal_turnover": "199.79",
+          "stake_fees": "0.19979",
+          "trade_count": 1,
+          "open_positions": 0,
+          "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+          "bankroll_return_percent": "0.04154566445800",
+          "max_drawdown_percent": "0.001997900",
+          "peak_reserved_principal": "199.79",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-824984",
+              "entered_at": "2026-07-01T01:26:00+00:00",
+              "settled_at": "2026-07-01T04:19:00+00:00",
+              "market": {
+                "event_id": "mlb-824984",
+                "market_type": "total",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": "11.5",
+                "outcome_ids": [
+                  "over",
+                  "under"
+                ]
+              },
+              "books": [
+                "draftkings",
+                "betonline"
+              ],
+              "source_observed_at": [
+                "2026-07-01T01:25:53.875000+00:00",
+                "2026-07-01T01:24:59.546000+00:00"
+              ],
+              "stakes": [
+                "102.58",
+                "97.21"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "over",
+              "payout": "204.1443564458",
+              "profit": "4.1545664458"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-01T01:26:00+00:00",
+              "cash": "9800.01021",
+              "reserved_principal": "199.79",
+              "equity": "9999.80021"
+            },
+            {
+              "at": "2026-07-01T04:19:00+00:00",
+              "cash": "10004.1545664458",
+              "reserved_principal": "0",
+              "equity": "10004.1545664458"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 8119
+        }
+      ]
+    },
+    "all_variants": [
+      {
+        "controls": {
+          "minimum_net_return": "0",
+          "confirmation_ticks": 1
+        },
+        "summary": {
+          "mean_roi_percent": "2.077389273622418424460568712",
+          "minimum_trade_count": 1,
+          "maximum_trade_count": 1,
+          "mean_profit": "4.1545664458",
+          "mean_turnover": "199.98979",
+          "worst_drawdown_percent": "0.001997900",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 1
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 1
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 1
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 1
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 1
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0",
+          "confirmation_ticks": 2
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 2
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 2
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 2
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 2
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0",
+              "confirmation_ticks": 2
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.02",
+          "confirmation_ticks": 1
+        },
+        "summary": {
+          "mean_roi_percent": "2.077389273622418424460568712",
+          "minimum_trade_count": 1,
+          "maximum_trade_count": 1,
+          "mean_profit": "4.1545664458",
+          "mean_turnover": "199.98979",
+          "worst_drawdown_percent": "0.001997900",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 1
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 1
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 1
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 1
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10004.1545664458",
+            "ending_equity": "10004.1545664458",
+            "profit": "4.1545664458",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "2.0773892736224184244605687120327492718503279592423",
+            "bankroll_return_percent": "0.04154566445800",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-824984",
+                "entered_at": "2026-07-01T01:26:00+00:00",
+                "settled_at": "2026-07-01T04:19:00+00:00",
+                "market": {
+                  "event_id": "mlb-824984",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                  "line": "11.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "betonline"
+                ],
+                "source_observed_at": [
+                  "2026-07-01T01:25:53.875000+00:00",
+                  "2026-07-01T01:24:59.546000+00:00"
+                ],
+                "stakes": [
+                  "102.58",
+                  "97.21"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "204.1443564458",
+                "profit": "4.1545664458"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-07-01T01:26:00+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-07-01T04:19:00+00:00",
+                "cash": "10004.1545664458",
+                "reserved_principal": "0",
+                "equity": "10004.1545664458"
+              }
+            ],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 1
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.02",
+          "confirmation_ticks": 2
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 2
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 2
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 2
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 2
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.02",
+              "confirmation_ticks": 2
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.03",
+          "confirmation_ticks": 1
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 1
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 1
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 1
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 1
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 1
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.03",
+          "confirmation_ticks": 2
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 2
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 2
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 2
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 2
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.03",
+              "confirmation_ticks": 2
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.04",
+          "confirmation_ticks": 1
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 1
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 1
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 1
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 1
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 1
+            },
+            "seed": 8119
+          }
+        ]
+      },
+      {
+        "controls": {
+          "minimum_net_return": "0.04",
+          "confirmation_ticks": 2
+        },
+        "summary": {
+          "mean_roi_percent": null,
+          "minimum_trade_count": 0,
+          "maximum_trade_count": 0,
+          "mean_profit": "0",
+          "mean_turnover": "0",
+          "worst_drawdown_percent": "0",
+          "seed_count": 5
+        },
+        "runs": [
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 2
+            },
+            "seed": 1729
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 2
+            },
+            "seed": 2718
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 2
+            },
+            "seed": 3141
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 2
+            },
+            "seed": 5772
+          },
+          {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": [],
+            "controls": {
+              "minimum_net_return": "0.04",
+              "confirmation_ticks": 2
+            },
+            "seed": 8119
+          }
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "baseline": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": null,
+        "minimum_trade_count": 0,
+        "maximum_trade_count": 0,
+        "mean_profit": "0",
+        "mean_turnover": "0",
+        "worst_drawdown_percent": "0",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 1729
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 2718
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 3141
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 5772
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 8119
+        }
+      ]
+    },
+    "proposed": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": null,
+        "minimum_trade_count": 0,
+        "maximum_trade_count": 0,
+        "mean_profit": "0",
+        "mean_turnover": "0",
+        "worst_drawdown_percent": "0",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 1729
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 2718
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 3141
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 5772
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10000",
+          "ending_equity": "10000",
+          "profit": "0",
+          "total_cost_turnover": "0",
+          "stake_principal_turnover": "0",
+          "stake_fees": "0",
+          "trade_count": 0,
+          "open_positions": 0,
+          "roi_percent": null,
+          "bankroll_return_percent": "0",
+          "max_drawdown_percent": "0",
+          "peak_reserved_principal": "0",
+          "rejected_allocations": 0,
+          "trades": [],
+          "equity_curve": [],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 8119
+        }
+      ]
+    },
+    "uncertainty": {
+      "event_count": 93,
+      "traded_event_count": 0,
+      "execution_seeds": [
+        1729,
+        2718,
+        3141,
+        5772,
+        8119
+      ],
+      "repetitions": 2000,
+      "valid_replicates": 0,
+      "undefined_replicates": 2000,
+      "roi_difference_percentage_points_95_interval": null,
+      "method": "Paired event bootstrap including zero-trade games, with one common modeled execution seed per replicate.",
+      "limitation": "Conditional on these recorded games, prices and assumed fills; does not estimate actual execution risk or rerun capital allocation in bootstrap portfolios."
+    }
+  },
+  "selection_lock": {
+    "controls": {
+      "minimum_net_return": "0",
+      "confirmation_ticks": 1
+    },
+    "promoted": false,
+    "validation_rejections": [
+      "No eligible development variant",
+      "Insufficient validation trades",
+      "No higher mean validation ROI",
+      "Validation interval does not exclude zero improvement",
+      "Too many undefined bootstrap replicates"
+    ],
+    "development_selection": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "promotable": false,
+      "reason": "No development variant met the frozen sample/retention/ROI requirements",
+      "diagnostics": [
+        {
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 2
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.02",
+            "confirmation_ticks": 1
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.02",
+            "confirmation_ticks": 2
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.03",
+            "confirmation_ticks": 1
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.03",
+            "confirmation_ticks": 2
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.04",
+            "confirmation_ticks": 1
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        },
+        {
+          "controls": {
+            "minimum_net_return": "0.04",
+            "confirmation_ticks": 2
+          },
+          "eligible": false,
+          "reasons": [
+            "Insufficient development trades",
+            "Insufficient retained trade coverage",
+            "No higher mean development ROI"
+          ]
+        }
+      ]
+    }
+  },
+  "selection_lock_sha256": "a59031574560ba7bd927a5f23cd62afca951c8dd9365882181c9c82271699923",
+  "test": {
+    "fixed_fraction": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": "-5.474694290041094891486544588",
+        "minimum_trade_count": 3,
+        "maximum_trade_count": 3,
+        "mean_profit": "-16.35132820",
+        "mean_turnover": "299.701402",
+        "worst_drawdown_percent": "1.000297200",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fixed_fraction",
+          "initial_bankroll": "10000",
+          "ending_cash": "10003.89361075",
+          "ending_equity": "10003.89361075",
+          "profit": "3.89361075",
+          "total_cost_turnover": "299.90961",
+          "stake_principal_turnover": "299.61",
+          "stake_fees": "0.29961",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "1.2982614161646904212239147655188508297550051830617",
+          "bankroll_return_percent": "0.038936107500",
+          "max_drawdown_percent": "0.001997200",
+          "peak_reserved_principal": "199.72",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "38.78",
+                "61.05"
+              ],
+              "cost": "99.92983",
+              "stake_principal": "99.83",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.21448975",
+              "profit": "1.28465975"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "51.53",
+                "48.36"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.55600",
+              "profit": "1.56611"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "62.47",
+                "37.42"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "101.032731",
+              "profit": "1.042841"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9900.01011",
+              "reserved_principal": "99.89",
+              "equity": "9999.90011"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "199.72",
+              "equity": "9999.80028"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9901.29476975",
+              "reserved_principal": "99.89",
+              "equity": "10001.18476975"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10002.85076975",
+              "reserved_principal": "0",
+              "equity": "10002.85076975"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9902.86087975",
+              "reserved_principal": "99.89",
+              "equity": "10002.75087975"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "10003.89361075",
+              "reserved_principal": "0",
+              "equity": "10003.89361075"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 101
+        },
+        {
+          "policy": "fixed_fraction",
+          "initial_bankroll": "10000",
+          "ending_cash": "10003.89361075",
+          "ending_equity": "10003.89361075",
+          "profit": "3.89361075",
+          "total_cost_turnover": "299.90961",
+          "stake_principal_turnover": "299.61",
+          "stake_fees": "0.29961",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "1.2982614161646904212239147655188508297550051830617",
+          "bankroll_return_percent": "0.038936107500",
+          "max_drawdown_percent": "0.001997200",
+          "peak_reserved_principal": "199.72",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "38.78",
+                "61.05"
+              ],
+              "cost": "99.92983",
+              "stake_principal": "99.83",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.21448975",
+              "profit": "1.28465975"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "51.53",
+                "48.36"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.55600",
+              "profit": "1.56611"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "62.47",
+                "37.42"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "101.032731",
+              "profit": "1.042841"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9900.01011",
+              "reserved_principal": "99.89",
+              "equity": "9999.90011"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "199.72",
+              "equity": "9999.80028"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9901.29476975",
+              "reserved_principal": "99.89",
+              "equity": "10001.18476975"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10002.85076975",
+              "reserved_principal": "0",
+              "equity": "10002.85076975"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9902.86087975",
+              "reserved_principal": "99.89",
+              "equity": "10002.75087975"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "10003.89361075",
+              "reserved_principal": "0",
+              "equity": "10003.89361075"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 211
+        },
+        {
+          "policy": "fixed_fraction",
+          "initial_bankroll": "10000",
+          "ending_cash": "10003.89361075",
+          "ending_equity": "10003.89361075",
+          "profit": "3.89361075",
+          "total_cost_turnover": "299.90961",
+          "stake_principal_turnover": "299.61",
+          "stake_fees": "0.29961",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "1.2982614161646904212239147655188508297550051830617",
+          "bankroll_return_percent": "0.038936107500",
+          "max_drawdown_percent": "0.001997200",
+          "peak_reserved_principal": "199.72",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "38.78",
+                "61.05"
+              ],
+              "cost": "99.92983",
+              "stake_principal": "99.83",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.21448975",
+              "profit": "1.28465975"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "51.53",
+                "48.36"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.55600",
+              "profit": "1.56611"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "62.47",
+                "37.42"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "101.032731",
+              "profit": "1.042841"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9900.01011",
+              "reserved_principal": "99.89",
+              "equity": "9999.90011"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "199.72",
+              "equity": "9999.80028"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9901.29476975",
+              "reserved_principal": "99.89",
+              "equity": "10001.18476975"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10002.85076975",
+              "reserved_principal": "0",
+              "equity": "10002.85076975"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9902.86087975",
+              "reserved_principal": "99.89",
+              "equity": "10002.75087975"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "10003.89361075",
+              "reserved_principal": "0",
+              "equity": "10003.89361075"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 307
+        },
+        {
+          "policy": "fixed_fraction",
+          "initial_bankroll": "10000",
+          "ending_cash": "9902.668916",
+          "ending_equity": "9902.668916",
+          "profit": "-97.331084",
+          "total_cost_turnover": "298.86857",
+          "stake_principal_turnover": "298.57",
+          "stake_fees": "0.29857",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "-32.566517114864236142328382004169926600177462621781",
+          "bankroll_return_percent": "-0.9733108400",
+          "max_drawdown_percent": "1.000297200",
+          "peak_reserved_principal": "199.72",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "38.78",
+                "61.05"
+              ],
+              "cost": "99.92983",
+              "stake_principal": "99.83",
+              "execution_success": false,
+              "winning_outcome": "home",
+              "payout": "0.00000",
+              "profit": "-99.92983"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "51.53",
+                "48.36"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.55600",
+              "profit": "1.56611"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "61.82",
+                "37.03"
+              ],
+              "cost": "98.94885",
+              "stake_principal": "98.85",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "99.981486",
+              "profit": "1.032636"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9900.01011",
+              "reserved_principal": "99.89",
+              "equity": "9999.90011"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "199.72",
+              "equity": "9999.80028"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "99.89",
+              "equity": "9899.97028"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "9901.63628",
+              "reserved_principal": "0",
+              "equity": "9901.63628"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9802.68743",
+              "reserved_principal": "98.85",
+              "equity": "9901.53743"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "9902.668916",
+              "reserved_principal": "0",
+              "equity": "9902.668916"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 401
+        },
+        {
+          "policy": "fixed_fraction",
+          "initial_bankroll": "10000",
+          "ending_cash": "10003.89361075",
+          "ending_equity": "10003.89361075",
+          "profit": "3.89361075",
+          "total_cost_turnover": "299.90961",
+          "stake_principal_turnover": "299.61",
+          "stake_fees": "0.29961",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "1.2982614161646904212239147655188508297550051830617",
+          "bankroll_return_percent": "0.038936107500",
+          "max_drawdown_percent": "0.001997200",
+          "peak_reserved_principal": "199.72",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "38.78",
+                "61.05"
+              ],
+              "cost": "99.92983",
+              "stake_principal": "99.83",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.21448975",
+              "profit": "1.28465975"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "51.53",
+                "48.36"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "101.55600",
+              "profit": "1.56611"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "62.47",
+                "37.42"
+              ],
+              "cost": "99.98989",
+              "stake_principal": "99.89",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "101.032731",
+              "profit": "1.042841"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9900.01011",
+              "reserved_principal": "99.89",
+              "equity": "9999.90011"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9800.08028",
+              "reserved_principal": "199.72",
+              "equity": "9999.80028"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9901.29476975",
+              "reserved_principal": "99.89",
+              "equity": "10001.18476975"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10002.85076975",
+              "reserved_principal": "0",
+              "equity": "10002.85076975"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9902.86087975",
+              "reserved_principal": "99.89",
+              "equity": "10002.75087975"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "10003.89361075",
+              "reserved_principal": "0",
+              "equity": "10003.89361075"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 503
+        }
+      ]
+    },
+    "baseline_kelly": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": "-7.084032433121993544105081844",
+        "minimum_trade_count": 2,
+        "maximum_trade_count": 3,
+        "mean_profit": "-34.64568732",
+        "mean_turnover": "415.17476",
+        "worst_drawdown_percent": "2.00189400",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 101
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 211
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 307
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "9803.946719",
+          "ending_equity": "9803.946719",
+          "profit": "-196.053281",
+          "total_cost_turnover": "476.67620",
+          "stake_principal_turnover": "476.20",
+          "stake_fees": "0.47620",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "-41.129236366321624616458719776653417980591437122307",
+          "bankroll_return_percent": "-1.9605328100",
+          "max_drawdown_percent": "2.00189400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": false,
+              "winning_outcome": "home",
+              "payout": "0.00000",
+              "profit": "-199.98979"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "48.03",
+                "28.77"
+              ],
+              "cost": "76.87680",
+              "stake_principal": "76.80",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "77.678919",
+              "profit": "0.802119"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "199.61",
+              "equity": "9799.81060"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "9803.14460",
+              "reserved_principal": "0",
+              "equity": "9803.14460"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9726.26780",
+              "reserved_principal": "76.80",
+              "equity": "9803.06780"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "9803.946719",
+              "reserved_principal": "0",
+              "equity": "9803.946719"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 401
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 503
+        }
+      ]
+    },
+    "selected_kelly": {
+      "controls": {
+        "minimum_net_return": "0",
+        "confirmation_ticks": 1
+      },
+      "summary": {
+        "mean_roi_percent": "-7.084032433121993544105081844",
+        "minimum_trade_count": 2,
+        "maximum_trade_count": 3,
+        "mean_profit": "-34.64568732",
+        "mean_turnover": "415.17476",
+        "worst_drawdown_percent": "2.00189400",
+        "seed_count": 5
+      },
+      "runs": [
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 101
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 211
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 307
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "9803.946719",
+          "ending_equity": "9803.946719",
+          "profit": "-196.053281",
+          "total_cost_turnover": "476.67620",
+          "stake_principal_turnover": "476.20",
+          "stake_fees": "0.47620",
+          "trade_count": 3,
+          "open_positions": 0,
+          "roi_percent": "-41.129236366321624616458719776653417980591437122307",
+          "bankroll_return_percent": "-1.9605328100",
+          "max_drawdown_percent": "2.00189400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 0,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": false,
+              "winning_outcome": "home",
+              "payout": "0.00000",
+              "profit": "-199.98979"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            },
+            {
+              "event_id": "mlb-823999",
+              "entered_at": "2026-08-01T01:37:00+00:00",
+              "settled_at": "2026-08-01T04:29:00+00:00",
+              "market": {
+                "event_id": "mlb-823999",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "caesars"
+              ],
+              "source_observed_at": [
+                "2026-08-01T01:36:57.308000+00:00",
+                "2026-08-01T01:36:12.164000+00:00"
+              ],
+              "stakes": [
+                "48.03",
+                "28.77"
+              ],
+              "cost": "76.87680",
+              "stake_principal": "76.80",
+              "execution_success": true,
+              "winning_outcome": "away",
+              "payout": "77.678919",
+              "profit": "0.802119"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "199.61",
+              "equity": "9799.81060"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "9803.14460",
+              "reserved_principal": "0",
+              "equity": "9803.14460"
+            },
+            {
+              "at": "2026-08-01T01:37:00+00:00",
+              "cash": "9726.26780",
+              "reserved_principal": "76.80",
+              "equity": "9803.06780"
+            },
+            {
+              "at": "2026-08-01T04:29:00+00:00",
+              "cash": "9803.946719",
+              "reserved_principal": "0",
+              "equity": "9803.946719"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 401
+        },
+        {
+          "policy": "fractional_kelly",
+          "initial_bankroll": "10000",
+          "ending_cash": "10005.70621110",
+          "ending_equity": "10005.70621110",
+          "profit": "5.70621110",
+          "total_cost_turnover": "399.79940",
+          "stake_principal_turnover": "399.40",
+          "stake_fees": "0.39940",
+          "trade_count": 2,
+          "open_positions": 0,
+          "roi_percent": "1.4272685501779142239833276388108636481195319452706",
+          "bankroll_return_percent": "0.05706211100",
+          "max_drawdown_percent": "0.00399400",
+          "peak_reserved_principal": "399.40",
+          "rejected_allocations": 1,
+          "trades": [
+            {
+              "event_id": "mlb-823273",
+              "entered_at": "2026-07-29T19:19:00+00:00",
+              "settled_at": "2026-07-29T22:49:00+00:00",
+              "market": {
+                "event_id": "mlb-823273",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "bovada"
+              ],
+              "source_observed_at": [
+                "2026-07-29T19:18:50.111000+00:00",
+                "2026-07-29T19:18:53.505000+00:00"
+              ],
+              "stakes": [
+                "77.61",
+                "122.18"
+              ],
+              "cost": "199.98979",
+              "stake_principal": "199.79",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.56161110",
+              "profit": "2.57182110"
+            },
+            {
+              "event_id": "mlb-823192",
+              "entered_at": "2026-07-29T18:47:00+00:00",
+              "settled_at": "2026-07-29T22:54:00+00:00",
+              "market": {
+                "event_id": "mlb-823192",
+                "market_type": "moneyline",
+                "period": "full_game",
+                "settlement_rules": "assumed_mlb_full_game_including_extra_innings",
+                "line": null,
+                "outcome_ids": [
+                  "away",
+                  "home"
+                ]
+              },
+              "books": [
+                "pinnacle",
+                "hard_rock"
+              ],
+              "source_observed_at": [
+                "2026-07-29T18:46:53.968000+00:00",
+                "2026-07-29T18:46:29.911000+00:00"
+              ],
+              "stakes": [
+                "102.97",
+                "96.64"
+              ],
+              "cost": "199.80961",
+              "stake_principal": "199.61",
+              "execution_success": true,
+              "winning_outcome": "home",
+              "payout": "202.94400",
+              "profit": "3.13439"
+            }
+          ],
+          "equity_curve": [
+            {
+              "at": "2026-07-29T18:47:00+00:00",
+              "cash": "9800.19039",
+              "reserved_principal": "199.61",
+              "equity": "9999.80039"
+            },
+            {
+              "at": "2026-07-29T19:19:00+00:00",
+              "cash": "9600.20060",
+              "reserved_principal": "399.40",
+              "equity": "9999.60060"
+            },
+            {
+              "at": "2026-07-29T22:49:00+00:00",
+              "cash": "9802.76221110",
+              "reserved_principal": "199.61",
+              "equity": "10002.37221110"
+            },
+            {
+              "at": "2026-07-29T22:54:00+00:00",
+              "cash": "10005.70621110",
+              "reserved_principal": "0",
+              "equity": "10005.70621110"
+            }
+          ],
+          "controls": {
+            "minimum_net_return": "0",
+            "confirmation_ticks": 1
+          },
+          "seed": 503
+        }
+      ]
+    },
+    "roi_difference": {
+      "percentage_points": "0E-27",
+      "relative_improvement_percent": null,
+      "reason": "Relative lift is undefined for a nonpositive baseline"
+    },
+    "uncertainty": {
+      "event_count": 204,
+      "traded_event_count": 3,
+      "execution_seeds": [
+        101,
+        211,
+        307,
+        401,
+        503
+      ],
+      "repetitions": 2000,
+      "valid_replicates": 1772,
+      "undefined_replicates": 228,
+      "roi_difference_percentage_points_95_interval": [
+        0.0,
+        0.0
+      ],
+      "method": "Paired event bootstrap including zero-trade games, with one common modeled execution seed per replicate.",
+      "limitation": "Conditional on these recorded games, prices and assumed fills; does not estimate actual execution risk or rerun capital allocation in bootstrap portfolios."
+    }
+  },
+  "conclusion": "No variant passed the frozen selection requirements. Retained baseline; no reliable ROI improvement established.",
+  "limitations": [
+    "Paper returns only. Prices and modeled complete fills do not establish accepted bets, available liquidity, actual limits or real profits.",
+    "A reported 99% complete-fill probability and full-cost failure loss are assumptions, not fitted execution observations.",
+    "Matched games without tradable entries contribute zero trades. ROI is profit divided by committed cost turnover; bankroll return is a separate measure.",
+    "Snapshots and raw ticks are not independent bets. One position per game; principal remains reserved until modeled grading.",
+    "A new source and period change the opportunity mix; cross-dataset ROI differences do not measure a strategy improvement."
+  ],
+  "provenance": {
+    "revision": "f42dbc12c486d1302e20b1b054e376a0ba3b0999",
+    "python": "3.12.8",
+    "audit": {
+      "schema_version": 1,
+      "counts": {
+        "unique_event_frames": 22249,
+        "unique_market_frames": 28035,
+        "candidate_event_frames": 42,
+        "candidate_assignments": 51
+      },
+      "diagnostics": {
+        "conflicting_equal_time_keys": 45570,
+        "unavailable_updates_seen": 785729,
+        "grid_ticks_considered": 27815,
+        "evaluation_event_frames": 22249,
+        "evaluation_market_frames": 28035
+      },
+      "games_with_usable_price_frames": 461,
+      "books_observed": [
+        "bet365",
+        "betmgm",
+        "betonline",
+        "bovada",
+        "caesars",
+        "circa",
+        "draftkings",
+        "fanatics",
+        "fanduel",
+        "hard_rock",
+        "mybookie",
+        "pinnacle",
+        "thescore"
+      ],
+      "matched_regular_games": 475,
+      "source_counts": {
+        "raw_rows": 149734016,
+        "selected_full_game_traditional_book_ticks": 17337403,
+        "ticks_in_entry_window_and_warmup": 1362312
+      },
+      "matching_exclusions": {
+        "no_unique_official_match_within_30_minutes": 32,
+        "duplicate_provider_id_for_official_game": 0
+      },
+      "result_exclusions": {
+        "missing_or_ambiguous_score_or_timing": 7,
+        "not_final_regular_season": 1
+      },
+      "candidate_cache_sha256": "c925bbd814d85bc51acf9542fd24448daa6eb15e8e00c8722d82583044513173",
+      "preparation_sha256": "6ce2e0a602605d2a0d3237890a9d43f0e5bb6b0d928281d9e91f9bcc4a5e1a82",
+      "protocol_sha256": "de7b48395147af2935b893306ea55ec996dfeed8901ba9829fc8e1bb7d840f12",
+      "replay_source_sha256": "ce5693188594f61d9c524b0bfbc9ce2be30c61fd98507c9c66e829ab07731aa0",
+      "cache_builder_sha256": "c9989840f1c27565d2a2a9acbef17a6b406e901c5cd771fbbc069ebd51f5e781",
+      "period": "June 30\u2013August 7, 2026 source game dates",
+      "unit_warning": "These minute-grid frames are derived evaluations carrying original ticks for at most 120 seconds, not new independent historical observations.",
+      "price_only_cache": "No scores, closing lines or future prices are used for candidate construction."
+    },
+    "file_sha256": {
+      "data/historical/smartstake/manifest.json": "69598542bce54547059f588175db47b95cb44fad88709b3df973d646cb56cc60",
+      "data/historical/smartstake/selection-protocol.json": "de7b48395147af2935b893306ea55ec996dfeed8901ba9829fc8e1bb7d840f12",
+      "data/historical/smartstake/comparison-config.json": "f9117cfd065e649e1d4c6cc0f5717792a08cfeaa1a9bde2181fee608b6641cf1",
+      "data/historical/smartstake/experiment-plan.json": "02ae68af0c4f3d7fc312c58eaa359b32222010ba4b7310373c479f85f77f9dc9",
+      "app/mlb_experiment.py": "840006259df4662c69dff2ffeccd570c8324513eadf89c08d81a509bc0d970c7",
+      "app/entry_selection.py": "734b877755efa36bc73a1a6021dc20def8d41286657c98969806d0e89f586b31",
+      "app/roi.py": "c80b01fb9c523ed2e018b9476b5ed22c5a7927b99452ebe07d99ee85c64e8ce4"
+    }
+  }
+}

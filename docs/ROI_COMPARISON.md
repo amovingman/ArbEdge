@@ -62,3 +62,14 @@ establish an 18% improvement. The event-level paired bootstrap includes zero-tra
 events and reports zero-turnover replicates as undefined. Its interval is
 conditional on one week and the chosen execution scenario/seed; it is not a
 confidence statement about achievable real-world fills or profits.
+
+Milestone 8 adds a separate, larger [MLB experiment](../artifacts/milestone-8/README.md)
+with causal return-floor/persistence hypotheses and development-only selection.
+Its protocol and code were committed before archive returns were evaluated.
+The archive has 149.7 million raw rows and 461 games with usable fresh complete
+prices. Sparse actionable trades prevent any variant from qualifying; the
+baseline is retained. Mean test Kelly turnover ROI across five frozen execution
+seeds is −7.084032%, based on only 2–3 trades per seed. One modeled full-cost
+failure dominates that mean. This is not a robust improvement or an update to
+the frozen Milestone 7 result. Full variants, per-seed returns and compact
+reproduction inputs are published alongside the report.

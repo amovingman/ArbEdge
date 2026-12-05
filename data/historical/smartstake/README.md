@@ -62,6 +62,15 @@ and seeds are reported, including undefined ROI when no capital is deployed.
 The model uses the same fees, limits and execution assumptions for both sides.
 Higher return floors and persistence are hypotheses, not measured improvements.
 
+The [executed experiment](../../../artifacts/milestone-8/README.md) retains the
+baseline: no variant met the frozen trade-count and selection requirements.
+`evaluation-input.json` redistributes only the 42 derived positive candidate
+frames and 475 official score/timing records needed to reproduce every reported
+scenario. SmartStake price facts retain the source attribution and CC BY 4.0
+license; MLB score/timing facts are attributed separately to the official API.
+This is not a complete copy of the raw feed. Its expected canonical report hash
+is checked by `tests/test_mlb_evidence.py` in CI without a network download.
+
 ```sh
 .venv/bin/python -m app.mlb_history fetch
 .venv/bin/python -m app.mlb_history prepare
