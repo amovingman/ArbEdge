@@ -49,7 +49,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 ## Milestone 5 · Benchmark and historical backtest
 
-- [ ] Freeze a seeded benchmark workload with 1,000 unique event-market groups, split evenly between two-way and three-way markets, and 15 distinct simulated sportsbooks represented per group. Include a second sparse-quote workload. Record fixture hashes, optimizer settings where relevant, revision, machine, Python and NumPy versions, warmup, and repetitions.
+- [x] Freeze a seeded benchmark workload with 1,000 unique event-market groups, split evenly between two-way and three-way markets, and 15 distinct simulated sportsbooks represented per group. Include a second sparse-quote workload. Record fixture hashes, optimizer settings where relevant, revision, machine, Python and NumPy versions, warmup, and repetitions.
 - [ ] Time the normalized-input-to-ranked-output scan loop with a monotonic clock, including grouping, vectorized enumeration, filtering, and result materialization. Report p50, p95, p99, peak memory, sportsbook and market counts, quote counts, and evaluated combinations. Use at least 20 warmup and 200 timed iterations for the release run. Measure provider, persistence, optimization, and WebSocket latencies separately.
 - [ ] Replay a real historical dataset chronologically with a fixed scan cadence, freshness window, and execution assumptions. Use only quotes available at each replay time. Record dataset provenance and realized coverage, including per-market sportsbook coverage. Report raw detections, unique opportunity episodes, modeled feasible episodes, and duration and margin distributions. Deduplicate by market and leg sportsbooks over continuous observations, and report dataset cadence when interpreting episode duration.
 - [ ] Publish benchmark and replay commands, configurations, and machine-readable summaries. Label paper return and execution assumptions in the backtest. Leave the 15-book and below-200-ms portfolio claim pending until the measured evidence supports it, and identify the type of workload the claim describes.
@@ -104,6 +104,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Completed Milestone 4 Compose stack and end-to-end acceptance workflow. | 331 functional tests pass inside the release container. Four browser checks pass against Compose. Replay-to-WebSocket and real Redis, worker, PostgreSQL, API, and cursor recovery checks pass. Shared images build once through the API service to support classic Docker builders. |
 | 2026-12-04 | Verified all Milestone 4 item commits, 9608a8b, 595c1f4, 84c2d97, and 6dc73f8. | Hosted Quality passed for each item. Release Compose passed with 331 container tests, four browser checks, replay-to-WebSocket, Redis/worker/PostgreSQL/API recovery, and uploaded artifact 15906483879. Milestone 4 acceptance is complete. |
 
+| 2026-12-04 | Froze Milestone 5 dense and sparse synthetic workloads with exact hashes and per-market coverage. | Both contain 1,000 markets (500 of each shape) and 15 books per market. Dense covers 37,500 quotes/1,800,000 combinations; sparse covers 22,888/359,159. Four new workload/hash/oracle checks and 321 local functional tests pass; 18 service/browser tests await integration runs. Reference machine and release settings are recorded. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -128,4 +130,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Start Milestone 5 reproducible scan-loop benchmarking and historical dataset backtesting.
+**Next action.** Complete Milestone 5 full-boundary timing, detector optimization, and historical replay. The first dense exploratory scan took ~266 ms; release percentiles remain pending.

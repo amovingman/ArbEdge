@@ -1,0 +1,42 @@
+# ArbEdge measurement protocol
+
+## Seeded scan workloads (version 1)
+
+`python -m app.workloads` regenerates the frozen manifest in
+`tests/fixtures/benchmark-workloads.json`. SHA-256 covers the exact UTF-8
+`Snapshot.model_dump_json()` bytes, including shuffled quote order. Inputs are
+original CC0 synthetic prices, not historical bookmaker observations.
+
+Both workloads contain 1,000 unique events/markets: 500 two-way and 500 three-way,
+with 15 distinct fictional books in every market. A seeded Python PRNG generates
+nonuniform outcome weights, independent book perturbations of ±3%, and book
+margins of 2–8%. Every twentieth market has explicit 2% cross-book dislocations.
+The second workload removes 65% of non-anchor outcome quotes using a separate
+seed, preserving each book and the shared dense prices. Dense has 37,500 quotes
+and 1,800,000 available combinations; sparse has 22,888 quotes and 359,159
+available combinations. The manifest reports every market separately.
+
+Scan configuration: `at=2026-01-01T00:00:00Z`, quote age ≤60 seconds, broadcast
+batch size 32,768, strict implied sum below `1 - 1e-12`, Decimal confirmation at
+50 digits. The detector returns **all** qualifying combinations with original
+quote objects and deterministic ranking. No top-k pruning or precomputed scan
+results. Workload generation/validation occurs before scan timing. Optimization
+is outside the scan boundary; when measured separately it uses SciPy HiGHS LP,
+then MILP with zero relative gap, 10-second limit, 100-unit budget and 0.01-unit
+increments with exact post-validation.
+
+Release protocol: ≥20 warmups, ≥200 timed scans per workload, `perf_counter_ns`,
+normal Python GC behavior. Include duplicate validation, freshness filtering,
+grouping, probability conversion, bounded vector enumeration, exact candidate
+confirmation, object materialization and ranking. Separately traced memory scans
+must not contaminate timing. Record individual timings, p50/p95/p99, retained
+output count/hash, peak traced allocations and process RSS high-water mark,
+hardware/OS/Python/NumPy, base Git revision, source-tree hash and worktree status.
+The <200 ms target applies to p95 of this complete boundary on the recorded
+reference machine. Hosted performance CI checks correctness and a short run;
+it does not enforce a hardware-dependent release threshold.
+
+Provider, durable persistence, stake optimization, and WebSocket delivery need
+separate labeled measurements. Do not add mocked provider timings to a live
+network claim. Historical coverage and results must be reported separately from
+these 15-book synthetic performance workloads.

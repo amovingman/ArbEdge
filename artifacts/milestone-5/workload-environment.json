@@ -1,0 +1,22 @@
+{
+  "base_revision": "e0756a5700c82c1ae4eeb3ac0444074fa08e1df1",
+  "python": "3.12.8 (main, Jan  5 2025, 06:55:30) [Clang 19.1.6 ]",
+  "numpy": "2.5.5",
+  "os": "macOS-15.6.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "cpu": "Apple M3",
+  "logical_cpus": 8,
+  "memory_bytes": 8589934592,
+  "release_warmup": 20,
+  "release_repetitions": 200,
+  "batch_size": 32768,
+  "max_age_seconds": 60,
+  "optimizer_in_scan": false,
+  "optimizer_separate": {
+    "method": "HiGHS LP + MILP",
+    "budget": "100",
+    "stake_increment": "0.01",
+    "mip_rel_gap": 0,
+    "time_limit_seconds": 10
+  }
+}
