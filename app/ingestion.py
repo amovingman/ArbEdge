@@ -15,7 +15,7 @@ from pydantic import AwareDatetime, Field
 
 from app.detection import scan
 from app.odds import eligible_quotes
-from app.schemas import Contract, MarketKey, Quote, Snapshot
+from app.schemas import Contract, EventInfo, MarketKey, Quote, Snapshot
 from app.sources import SnapshotSource
 
 if TYPE_CHECKING:
@@ -40,6 +40,8 @@ class OddsCheckpoint(Contract):
     seen: dict[str, str]
     captured_at: AwareDatetime | None
     content: str | None
+    events: dict[str, EventInfo] = Field(default_factory=dict)
+    book_names: dict[str, str] = Field(default_factory=dict)
 
 
 class CurrentOdds:
@@ -58,6 +60,8 @@ class CurrentOdds:
         self._seen: dict[str, str] = {}
         self._captured_at: datetime | None = None
         self._content: str | None = None
+        self._events: dict[str, EventInfo] = {}
+        self._book_names: dict[str, str] = {}
         self._lock = Lock()
 
     def checkpoint(self) -> OddsCheckpoint:
@@ -67,6 +71,7 @@ class CurrentOdds:
                 current=_ordered(tuple(self._current.values())),
                 watermarks=_ordered(tuple(self._watermarks.values())),
                 seen=dict(self._seen), captured_at=self._captured_at, content=self._content,
+                events=self._events.copy(), book_names=self._book_names.copy(),
             )
 
     @classmethod
@@ -79,6 +84,8 @@ class CurrentOdds:
         state._seen = dict(checkpoint.seen)
         state._captured_at = checkpoint.captured_at
         state._content = checkpoint.content
+        state._events = checkpoint.events.copy()
+        state._book_names = checkpoint.book_names.copy()
         return state
 
     def ingest(self, snapshot: Snapshot, *, at: datetime) -> None:
@@ -123,6 +130,8 @@ class CurrentOdds:
                 watermarks[key] = quote
                 current[key] = quote
 
+            self._events = canonical.events.copy()
+            self._book_names = canonical.book_names.copy()
             self._current = current
             self._watermarks = watermarks
             self._seen[snapshot.snapshot_id] = digest
@@ -132,11 +141,17 @@ class CurrentOdds:
     def snapshot(self, *, at: datetime) -> Snapshot:
         with self._lock:
             quotes = eligible_quotes(self._current.values(), at=at, max_age=self.max_age)
+            quotes = tuple(q for q in quotes if q.market.event_id not in self._events
+                           or self._events[q.market.event_id].commence_time > at)
             if self._captured_at is not None and at < self._captured_at:
                 raise ValueError("Current state cannot be read before its latest snapshot")
+            event_ids = {q.market.event_id for q in quotes}
+            books = {q.sportsbook_id for q in quotes}
             view = Snapshot(
                 schema_version=1, snapshot_id="current",
                 captured_at=at, quotes=_ordered(quotes),
+                events={key: value for key, value in self._events.items() if key in event_ids},
+                book_names={key: value for key, value in self._book_names.items() if key in books},
             )
             digest = hashlib.sha256(view.model_dump_json().encode()).hexdigest()
             return view.model_copy(update={"snapshot_id": f"state-{digest}"})

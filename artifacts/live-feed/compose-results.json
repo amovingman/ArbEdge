@@ -1,0 +1,11 @@
+{
+  "checked_at_unix": 1796437727.5059059,
+  "initial_sequence": 7,
+  "resumed_sequence": 8,
+  "initial_opportunities": 6,
+  "websocket_updates": "passed",
+  "reconnect_resync": "passed",
+  "history": "passed",
+  "postgres": true,
+  "redis": true
+}

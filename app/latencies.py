@@ -12,12 +12,11 @@ from uuid import uuid4
 from websockets.asyncio.client import connect
 
 from app.benchmark import environment, percentiles
-from app.demo import demo_snapshot
 from app.detection import scan
 from app.sources import RecordedSource
 from app.staking import StakeRequest, allocate
 from app.storage import PostgresStore
-from app.workloads import AT
+from app.workloads import AT, workload
 
 
 def sample(operation, warmup: int, repetitions: int) -> dict:
@@ -49,7 +48,7 @@ async def websocket_sample(url: str, warmup: int, repetitions: int) -> dict:
 def measure(dsn: str, ws_url: str, *, warmup: int = 20, repetitions: int = 200) -> dict:
     if warmup < 0 or repetitions < 1:
         raise ValueError("Warmup must be nonnegative and repetitions positive")
-    snapshot = demo_snapshot(0, AT)
+    snapshot = workload(groups=2)
     candidate = scan(snapshot, at=AT)[0]
     store = PostgresStore(dsn)
     store.initialize()
@@ -60,8 +59,14 @@ def measure(dsn: str, ws_url: str, *, warmup: int = 20, repetitions: int = 200) 
             path.write_text(snapshot.model_dump_json())
             provider = sample(lambda _: RecordedSource([path]).fetch(), warmup, repetitions)
         def persist(index):
+            moment = AT + timedelta(seconds=index)
+            fresh = snapshot.model_copy(update={
+                "snapshot_id": f"latency-{index}", "captured_at": moment,
+                "quotes": tuple(q.model_copy(update={"quoted_at": moment, "observed_at": moment})
+                                for q in snapshot.quotes),
+            })
             return store.publish(
-                source, demo_snapshot(index, AT + timedelta(seconds=index)),
+                source, fresh,
                 cursor=index, label="Synthetic latency probe", now=AT + timedelta(seconds=index),
             )
         persistence = sample(persist, warmup, repetitions)
@@ -73,11 +78,11 @@ def measure(dsn: str, ws_url: str, *, warmup: int = 20, repetitions: int = 200) 
                 connection.execute(f"DELETE FROM {table} WHERE source = %s", (source,))
     return {
         "environment": environment(), "warmup": warmup, "repetitions": repetitions,
-        "workload": "six fictional demo events / five fictional books / fourteen quotes",
+        "workload": "two synthetic benchmark markets / fifteen simulated books / seventy-five quotes",
         "recorded_provider": {**provider, "boundary": "local file read + JSON parsing + Snapshot validation",
                               "live_provider_network": "unmeasured; no credentials supplied"},
         "postgres_persistence": {**persistence, "boundary": "connect + ingestion checkpoint + transactional publish + commit; no cache/paper"},
-        "optimization": {**optimization, "boundary": "one leading demo candidate; HiGHS LP + MILP + exact validation; budget 100, default terms"},
+        "optimization": {**optimization, "boundary": "one leading benchmark candidate; HiGHS LP + MILP + exact validation; budget 100, default terms"},
         "websocket": websocket,
         "scope": "Separate component probes; not additive or representative of remote provider latency. WebSocket uses the running local Compose image.",
     }

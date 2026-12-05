@@ -1,8 +1,0 @@
-[
-  {"id":"opening","start_seconds":0.3,"end_seconds":5,"rate":170,"text":"ArbEdge finds cross book price gaps, then checks the paper stakes."},
-  {"id":"stream","start_seconds":5.4,"end_seconds":14,"rate":165,"text":"Recorded odds enter one normalized market. WebSockets deliver ranked opportunities, with source and freshness visible."},
-  {"id":"stakes","start_seconds":14.4,"end_seconds":26,"rate":155,"text":"This three way market covers every outcome. The optimizer splits a hundred unit budget, then checks profit after stake increments."},
-  {"id":"benchmark","start_seconds":26.4,"end_seconds":38,"rate":175,"text":"Across fifteen simulated books and one thousand markets, the complete scan measured one hundred forty six milliseconds at the ninety fifth percentile, on Apple M three."},
-  {"id":"history","start_seconds":38.4,"end_seconds":48,"rate":170,"text":"A separate historical sample yielded fifty two episodes, with fifty feasible under explicit paper assumptions. Actual lifetimes and returns are unknown."},
-  {"id":"closing","start_seconds":48.4,"end_seconds":54,"rate":165,"text":"Run the replay, reproduce the benchmark, and inspect the evidence in the repository."}
-]

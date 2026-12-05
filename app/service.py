@@ -43,13 +43,19 @@ def build_view(frame: StoredFrame, now: datetime) -> dict:
         details = preview.model_dump(mode="json", exclude={"candidate"})
         opportunities.append({
             **candidate.model_dump(mode="json"),
+            "event_name": (f"{frame.snapshot.events[candidate.market.event_id].home_team} vs "
+                           f"{frame.snapshot.events[candidate.market.event_id].away_team}"
+                           if candidate.market.event_id in frame.snapshot.events else None),
+            "event_start": (frame.snapshot.events[candidate.market.event_id].commence_time.isoformat()
+                            if candidate.market.event_id in frame.snapshot.events else None),
+            "sportsbook_names": frame.snapshot.book_names,
             "id": hashlib.sha256(identity.encode()).hexdigest()[:24], "rank": rank,
             "theoretical_return": str(candidate.theoretical_return),
             "return_percent": str(candidate.theoretical_return.scaleb(2, context=Context(prec=50))),
             "preview": details, "preview_budget": "100",
         })
     return {
-        "view_schema": 2, "sequence": frame.sequence, "source": frame_metadata(frame, now),
+        "view_schema": 3, "sequence": frame.sequence, "source": frame_metadata(frame, now),
         "server_time": now.isoformat(), "quote_count": len(frame.snapshot.quotes),
         "book_count": len({quote.sportsbook_id for quote in frame.snapshot.quotes}),
         "quotes": frame.snapshot.model_dump(mode="json"),
@@ -60,13 +66,14 @@ def build_view(frame: StoredFrame, now: datetime) -> dict:
 
 class OpportunityService:
     def __init__(
-        self, store: PostgresStore, cache: RedisCache, *, source: str = "demo",
+        self, store: PostgresStore, cache: RedisCache, *, source: str = "odds-api-nba-us", runtime_metadata: dict | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ):
         self.store = store
         self.cache = cache
         self.source = source
         self.clock = clock
+        self.runtime_metadata = runtime_metadata or {}
 
     def current(self) -> dict:
         now = self.clock()
@@ -75,6 +82,7 @@ class OpportunityService:
             return {
                 "sequence": 0, "source": {
                     "id": self.source, "mode": "recorded", "label": "Waiting for the worker",
+                    **self.runtime_metadata,
                     "freshness": "waiting", "age_seconds": None, "cursor": None,
                     "last_received_at": None, "logical_time": None, "max_age_seconds": 60,
                 },
@@ -82,10 +90,10 @@ class OpportunityService:
                 "opportunities": [], "paper_allocation": None,
             }
         view = self.cache.read(self.source, frame.sequence)
-        if view is None or view.get("view_schema") != 2:
+        if view is None or view.get("view_schema") != 3:
             view = build_view(frame, now)
             self.cache.write(self.source, view)
-        view["source"] = frame_metadata(frame, now)
+        view["source"] = {**self.runtime_metadata, **frame_metadata(frame, now)}
         view["server_time"] = now.isoformat()
         return view
 

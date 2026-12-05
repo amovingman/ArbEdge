@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–6 are complete. The measured engine release passes 347 functional tests, four hosted browser checks, real Compose recovery, and hosted performance/replay smoke. A clean Apple M3 reference run measured full-scan dense p95 145.970 ms and sparse p95 83.897 ms on 1,000 markets and 15 simulated books per market. The separate attributed historical static sample reports 11 books overall, 104 detections, 52 assignment episodes and 50 modeled feasible episodes. Actual historical arb lifetimes and realized returns are unknown. The 54-second captioned/narrated 1080p Remotion demo, portfolio README, scoped résumé statement and all hosted release workflows are complete.
+**Status as of December 4, 2026.** Milestones 0–5 remain verified. The user retired Milestone 6's portfolio video; its source, assets, editor and render workflow have been removed. The default application now targets actual NBA sportsbook odds from DraftKings, FanDuel, BetMGM and BetRivers through The Odds API. No provider key is configured locally, so the dashboard shows setup instructions and zero substitute quotes. Live activation remains pending a user-supplied key. The prior 15-book scan measurements describe synthetic benchmark inputs, and historical results describe the separate attributed archive.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -56,13 +56,17 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 **Acceptance.** The documented full workload meets p95 <200 ms on the recorded reference machine. The historical run independently reports actual sportsbook and market counts and reproducible opportunity counts. Performance CI runs a correctness and benchmark smoke check on hosted runners. The release timing comes from the documented reference run.
 
-## Milestone 6 · Portfolio demo and release
+## Milestone 6 · Portfolio video (retired)
 
-- [x] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
-- [x] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
-- [x] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
+The user requested deletion of the demo on December 4, 2026. The video, narration,
+Remotion source/dependencies, editor session, render CI and demo commands are
+removed. Earlier work and CI remain historical records in Git; no video is an
+active deliverable.
 
-**Acceptance.** A reviewer can replay the sample, reproduce the benchmark, inspect the methodology and measured results, and watch a demo that matches the released software.
+## Actual sportsbook feed follow-up
+
+- [x] Replace the fictional production feed with a concrete real-bookmaker configuration, remove the retired video, and preserve metadata and pregame expiry through storage/API/dashboard. Show missing-key setup without inventing quotes; verify regressions in an isolated synthetic test stack.
+- [ ] Activate with a locally supplied provider key and record actual returned event/book/quote coverage. Do not equate mocked tests or configured book counts with observed coverage.
 
 ## Project skills
 
@@ -122,6 +126,10 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Verified all Milestone 6 item commits, 4356b77, deec15f and 3d1618f. | Hosted Quality, Compose (347 functional/four browser checks plus real recovery), Performance/replay and full Demo video rendering passed. Downloaded hosted artifact 15910080400 independently verifies 1920×1080 H.264/AAC, 1,620 frames and 54-second video duration. Milestones 0–6 have no remaining required implementation, measurement or demo acceptance work. |
 
+| 2026-12-04 | Retired the demo and replaced the fictional production feed at the user’s request. | Removed Remotion/video/audio/render CI and stopped the editor. Default Compose now selects actual DraftKings/FanDuel/BetMGM/BetRivers NBA odds; absent credentials produce an explicit setup state and zero quotes. Metadata survives checkpoints and events expire at start. Synthetic streaming is test-only. Live HTTP acceptance awaits a provider key; implementation and hosted regression checks are being verified. |
+
+| 2026-12-04 | Verified the actual-book configuration and keyless setup locally; reviewed no-key alternatives. | 353 functional tests pass against real PostgreSQL/Redis; five browser checks, WebSocket/reconnect and service recovery pass. Production without a key shows zero observed quotes/books. A free provider account offers 500 monthly credits; the included real historical archive needs no account. ESPN's exclusive DraftKings feed is insufficient by itself for independent cross-book comparisons. No live provider coverage has been measured. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -145,6 +153,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Scan latency on 15-book benchmark | Reference Apple M3 release protocol passes: dense p95 145.970 ms, sparse p95 83.897 ms. Full raw timings, counts, memory and source hash: artifacts/milestone-5/benchmark.json. Separate recorded adapter/PostgreSQL/optimization/WebSocket probes: component-latencies.json. Live provider network unmeasured. |
 | Historical data coverage and opportunity counts | Pinned SharpAPI CC BY 4.0 sample: 2 three-way markets, 60 accepted quotes, 11 books overall/10 per market, maximum 9 simultaneously fresh. 104 detections → 52 episodes → 50 modeled feasible. Full provenance, exclusions, scan coverage and assumptions: data/historical/sharpapi and artifacts/milestone-5/backtest.json. Static capture cannot measure actual durations or returns. |
 | Milestone 5 release | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47463320752), [Compose acceptance](https://github.com/amovingman/ArbEdge/actions/runs/47463320857), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47463320754) passed on 83976fb. Reference timing uses that clean revision; short hosted timing is diagnostic, with no latency threshold. |
-| Dashboard acceptance and rendered video | Milestone 6 complete: local MP4, 17 scene/cut captures, standalone scene renders, technical audio review, portfolio docs, and hosted full render. [Demo run 47465520296](https://github.com/amovingman/ArbEdge/actions/runs/47465520296) and [downloadable hosted video](https://github.com/amovingman/ArbEdge/actions/runs/47465520296/artifacts/15910080400) passed on deec15f. [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47465520198), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47465520208), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47465520259) passed. Evidence is under artifacts/milestone-6. |
+| Portfolio video | Retired and deleted at the user’s request. No active video deliverable. |
+| Actual sportsbook configuration | Local 353 functional/five browser checks and real Compose recovery pass. Setup screenshot, public metadata and synthetic acceptance results are scoped in artifacts/live-feed/README.md. Hosted follow-up pending; configured books are not observed coverage. |
 
-**Next action.** Roadmap complete. Use the README to reproduce the analysis, inspect evidence or edit/render the demo.
+**Next action.** Verify hosted CI for the retired-demo/actual-book integration release. The user has no key and is choosing between a free provider account for current odds and a keyless historical viewer. Actual live activation remains unverified until credentials are supplied privately; no substitute quotes are generated.

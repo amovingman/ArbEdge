@@ -17,6 +17,8 @@ def enumerate_arbitrage(
     if snapshot.captured_at > replay_at:
         raise ValueError("Snapshot is unavailable at replay time")
 
+    started = {key for key, event in snapshot.events.items() if event.commence_time <= replay_at}
+    quotes = tuple(q for q in quotes if q.market.event_id not in started)
     identities = [(quote.market, quote.sportsbook_id, quote.outcome_id) for quote in snapshot.quotes]
     if len(identities) != len(set(identities)):
         raise ValueError("Duplicate quote identity in snapshot")

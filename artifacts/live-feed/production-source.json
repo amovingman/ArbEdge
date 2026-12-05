@@ -1,0 +1,37 @@
+{
+  "source": {
+    "id": "odds-api-nba-us",
+    "mode": "live",
+    "label": "The Odds API \u00b7 basketball nba",
+    "configured": false,
+    "setup_message": "Add ODDS_API_KEY to .env and restart the API and worker to receive sportsbook odds.",
+    "configured_books": [
+      {
+        "id": "draftkings",
+        "name": "DraftKings"
+      },
+      {
+        "id": "fanduel",
+        "name": "FanDuel"
+      },
+      {
+        "id": "betmgm",
+        "name": "BetMGM"
+      },
+      {
+        "id": "betrivers",
+        "name": "BetRivers"
+      }
+    ],
+    "freshness": "waiting",
+    "age_seconds": null,
+    "cursor": null,
+    "last_received_at": null,
+    "logical_time": null,
+    "max_age_seconds": 60
+  },
+  "observed_books": 0,
+  "observed_quotes": 0,
+  "provider_http_verified": false,
+  "note": "Configured book IDs are configuration, not observed coverage."
+}

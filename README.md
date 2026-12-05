@@ -3,16 +3,6 @@
 A Python sportsbook arbitrage analysis engine, developed against deterministic
 recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md](ROADMAP.md).
 
-## Watch the demo
-
-[![ArbEdge demo: inspect a three-way paper stake allocation](artifacts/milestone-6/frames/element-0600.png)](artifacts/milestone-6/arbedge-demo.mp4)
-
-[Watch or download the 54-second 1080p MP4](artifacts/milestone-6/arbedge-demo.mp4).
-The video shows the real fictional replay dashboard, one three-way allocation,
-the measured synthetic workload, and the separate historical backtest.
-[Storyboard](artifacts/milestone-6/storyboard.md) · [Review](artifacts/milestone-6/review.md) ·
-[Editable Remotion source](app/video/README.md)
-
 ## Measured results
 
 | Evidence | Workload / scope | Result |
@@ -20,7 +10,7 @@ the measured synthetic workload, and the separate historical backtest.
 | Dense synthetic scan | 1,000 markets; 500 two-way + 500 three-way; 15 simulated books per market; 37,500 quotes; 1.8 million combinations | **145.970 ms p95**, 88.752 ms p50, 160.611 ms p99 |
 | Sparse synthetic scan | Same 1,000 markets/15 books; 22,888 quotes; 359,159 available combinations | **83.897 ms p95** |
 | Historical static sample | 2 three-way markets; 60 accepted quotes; 11 books overall, 10 per market, at most 9 simultaneously fresh | **104 detections → 52 episodes → 50 modeled feasible episodes** |
-| Release verification | Real PostgreSQL/Redis, Compose recovery and hosted browser tests | **347 functional tests + 4 browser checks**, plus performance/replay and full-video render CI |
+| Current local verification | Real PostgreSQL/Redis, Compose recovery and browser tests | **353 functional tests + 5 browser checks**; hosted follow-up pending |
 
 Timing uses a clean release revision on Apple M3, 20 warmups and 200 timed
 iterations per workload. It includes grouping, enumeration, filtering,
@@ -35,20 +25,48 @@ sample cannot establish actual arb lifetimes, accepted bets or realized returns.
 [Data provenance](data/historical/sharpapi/README.md) ·
 [Portfolio statement](docs/PORTFOLIO.md)
 
-## Run the dashboard
+## Run with actual sportsbooks
+
+The default feed is NBA pregame moneylines from **DraftKings, FanDuel, BetMGM,
+and BetRivers** through The Odds API. Coverage and opportunities come only from
+the returned quotes; an arbitrage is not guaranteed. Book IDs, provider titles,
+team names, quote times and event start times are preserved. Started events and
+stale prices are removed.
 
 ```sh
+cp -n .env.example .env
+# Edit .env locally and set ODDS_API_KEY to your provider key.
 docker compose up --build -d --wait
 ```
 
-Open [ArbEdge](http://localhost:8088). The default stack runs the API, recorded
-replay worker, PostgreSQL, and Redis. Events and books in this demo are fictional.
-The dashboard uses actual detector and optimizer results from that replay.
-The API binds to localhost. PostgreSQL data persists in the project's Compose
-volume, and Redis is disposable.
+Open [ArbEdge](http://localhost:8088). Without a key, the dashboard shows setup
+instructions and zero quotes. It does not generate substitute prices. Once you
+add or change the key, run `docker compose up -d --force-recreate api worker`.
+Keys stay in the worker/API environment and never reach the browser or Git.
+The read-only quote service does not place bets.
 
-`docker compose down` stops the stack. Installations with standalone Compose
-can use `docker-compose` for the same commands.
+A paid plan is optional: [The Odds API's free Starter plan](https://the-odds-api.com/)
+currently provides 500 credits per month and still requires an account/key.
+At the default one-minute cadence, a one-credit poll would spend 500 credits in
+about eight hours of continuous polling. Run it only when needed or adjust the
+interval to your allowance. Without any account, `make backtest` uses the included
+real historical sportsbook sample without credentials or downloads; those prices
+are historical and are not displayed as current opportunities.
+
+The default interval is 60 seconds and quote age limit is 120 seconds, configurable
+in `.env`. Each poll consumes provider credits according to your subscription.
+Polling pauses when credits reach zero; restart the worker after replenishing
+credits. Edit `app/config/nba-us.json` for a different supported sport/book set,
+using a distinct `ARBEDGE_SOURCE` when changing coverage or freshness policy.
+Two-way NBA moneylines are configured as full-game including overtime; confirm
+rules for your jurisdiction and any replacement sport/market before grouping.
+
+[Provider documentation](https://the-odds-api.com/liveapi/guides/v4/) ·
+[Current bookmaker IDs/availability](https://the-odds-api.com/sports-odds-data/bookmaker-apis.html)
+
+API, worker, PostgreSQL and Redis run in Compose. PostgreSQL data persists in the
+project volume; Redis is disposable. `docker compose down` stops the stack.
+Standalone Compose installations can use `docker-compose` for these commands.
 
 ## Development
 
@@ -113,8 +131,7 @@ The optional provider implementation targets The Odds API's pregame `h2h`
 endpoint, including soccer's draw. It filters selected books, excludes started
 events, and requires explicit period, settlement rules, and outcome count for
 each configured book. Verify those rules for the selected sport and books.
-Actual coverage is determined by the returned quotes. The 15-book latency measurement uses synthetic workloads; historical and live
-coverage are reported independently.
+Actual coverage is determined by the returned quotes. The 15-book latency measurement uses synthetic workloads; historical and live coverage are reported independently.
 
 Provider review on December 4, 2026 found quota headers and market/region-based
 credits. Historical snapshots require a paid plan and have five-minute cadence
@@ -124,7 +141,7 @@ synthetic data. [API documentation](https://the-odds-api.com/liveapi/guides/v4/)
 [market coverage](https://the-odds-api.com/sports-odds-data/betting-markets.html),
 [provider terms](https://the-odds-api.com/terms-and-conditions.html)
 
-Both sources are verified with local files and mocked HTTP responses.
+The live adapter is covered by mocked HTTP tests. A real provider request requires your key and is reported separately from those tests.
 
 ### Replay and polling commands
 
@@ -134,23 +151,14 @@ Both sources are verified with local files and mocked HTTP responses.
 .venv/bin/python -m app.ingest live live-config.json --polls 3 --interval-seconds 10
 ```
 
-Live polling reads `ODDS_API_KEY` from the environment. A configuration has this
-shape. Replace the fictional sport/book values and confirm settlement rules
-before using live data.
+Live polling reads `ODDS_API_KEY` from the environment. The shipped configuration is `app/config/nba-us.json` and contains actual provider
+bookmaker IDs and display labels. It can also be used directly:
 
-```json
-{
-  "sport_key": "soccer_test",
-  "books": {
-    "book-a": {
-      "period": "regulation",
-      "settlement_rules": "regulation_only",
-      "outcomes": 3
-    }
-  },
-  "timeout_seconds": 10
-}
+```sh
+.venv/bin/python -m app.ingest --scan --max-age-seconds 120 live app/config/nba-us.json --polls 1
 ```
+
+Export your key privately in the shell before using the standalone CLI. The HTTP adapter uses the `x-api-key` header.
 
 Each output line includes a normalized `snapshot`, sportsbook and market counts,
 and implied probabilities in quote order. Save the `snapshot` field as a JSON
@@ -306,61 +314,31 @@ interruption reports an unavailable state until recovery.
 Integration tests run with `ARBEDGE_TEST_DATABASE_URL` and
 `ARBEDGE_TEST_REDIS_URL`. The hosted Quality workflow supplies both services.
 
-## Stack acceptance
+## Isolated stack acceptance
+
+The tests use synthetic fixtures on a separate Compose project and port 8089.
+They never fetch or relabel synthetic data as live sportsbook quotes.
 
 ```sh
+export COMPOSE_FILE=compose.yaml:compose.test.yaml
+export COMPOSE_PROJECT_NAME=arbedge-acceptance
+export ARBEDGE_TEST_APP_URL=http://127.0.0.1:8089
+docker compose up --build -d --wait
 .venv/bin/python tests/compose_acceptance.py
 .venv/bin/python tests/compose_recovery.py
-ARBEDGE_TEST_APP_URL=http://localhost:8088 .venv/bin/python -m pytest tests/test_dashboard.py -q
+.venv/bin/python -m pytest tests/test_dashboard.py -q
+docker compose down
+unset COMPOSE_FILE COMPOSE_PROJECT_NAME ARBEDGE_TEST_APP_URL
 ```
 
-Install Chromium for the browser checks with
-`.venv/bin/python -m playwright install chromium`.
-The recovery check temporarily stops only this Compose project's services,
-then starts them again. Set `ARBEDGE_COMPOSE_COMMAND="docker-compose"` when using
-standalone Compose. The Compose Actions workflow runs container integration,
-replay-to-WebSocket, browser, and real service recovery checks, and uploads
-screenshots and machine-readable acceptance results.
+The override requires Compose 2.24.4+ for port replacement. Install Chromium for
+browser checks with `.venv/bin/python -m playwright install chromium`. The
+recovery check stops/restarts only the selected acceptance project. Set
+`ARBEDGE_COMPOSE_COMMAND="docker-compose"` for standalone Compose installations.
+Hosted CI runs real PostgreSQL/Redis, replay-to-WebSocket, browser and restart
+recovery checks without a provider key. Actual HTTP coverage requires your key
+and is recorded separately.
 
-The default worker publishes a synthetic snapshot every eight seconds, with a
-12-second freshness window. Its cursor and ingestion/paper checkpoints resume
-after restart. Standalone worker modes also accept recorded snapshot paths or
-a live configuration through `python -m app.worker --help`. Use a distinct
-`ARBEDGE_SOURCE` for a different recording or freshness policy, and configure
-the API with the same source name.
-
-The opportunity panel shows an illustrative 100-unit cost-budget preview.
-Paper reservations use a supplied paper policy. Pass `--paper-config` to the
-worker to persist those reservations. Default fee and limit assumptions are
-shown with the stake preview.
-
-## Dashboard screenshots and demo editing
-
-[Desktop opportunity monitor](app/video/public/capture/three-way.png),
-[two-way inspection](app/video/public/capture/two-way.png),
-[snapshot history](app/video/public/capture/history.png), and
-[mobile acceptance](artifacts/milestone-4/mobile.png) show actual fictional replay
-output. The demo's figures come from the linked measurement artifacts.
-
-The published video is pinned to the committed Milestone 5 measurement artifacts.
-To compare a new measurement without replacing that baseline, pass a different
-`--output` path to the benchmark/backtest CLI. Replacing the baseline requires
-reviewing the data overlays, authored narration and reference checks before
-rendering a new demo.
-
-With Node 24 installed:
-
-```sh
-make demo-setup
-make demo-check
-make demo-preview
-make demo-render
-```
-
-The final command writes `artifacts/milestone-6/arbedge-demo.mp4`. Remotion downloads
-its supported render browser as needed. [Video source instructions](app/video/README.md)
-cover licensing, footage recapture, local narration regeneration and editable
-versus evidence-driven layers. The hosted Demo video workflow renders the entire
-54-second composition and uploads a downloadable 1080p MP4 artifact.
-
-Hosted release evidence: [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47465520198), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47465520208), [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47465520259), and [full video render](https://github.com/amovingman/ArbEdge/actions/runs/47465520296). The [hosted video artifact](https://github.com/amovingman/ArbEdge/actions/runs/47465520296/artifacts/15910080400) is downloadable from the render run.
+The opportunity panel shows an illustrative 100-unit paper stake preview.
+Pass `--paper-config` to the worker for persistent simulated reservations. Fees,
+limits and execution assumptions remain explicit; the service does not place bets.

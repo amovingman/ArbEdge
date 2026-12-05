@@ -1,4 +1,4 @@
-"""Browser acceptance against a running recorded-demo stack."""
+"""Browser acceptance against a isolated synthetic acceptance stack."""
 
 import json
 import os
@@ -111,4 +111,33 @@ def test_stream_outage_and_stale_recovery(browser):
     page.get_by_role("button", name="Reconnect", exact=True).click()
     expect(page.locator("#connection")).to_have_text("Connected", timeout=20000)
     expect(page.locator("[data-inspect]").first).to_be_visible()
+    context.close()
+
+
+def test_missing_provider_key_shows_setup_and_never_fabricates_odds(browser):
+    from types import SimpleNamespace
+
+    from app.feed import DEFAULT_CONFIG
+    from app.service import OpportunityService
+    from app.sources import LiveConfig
+
+    config = LiveConfig.model_validate_json(DEFAULT_CONFIG.read_text())
+    metadata = {
+        "mode": "live", "label": "The Odds API · NBA", "configured": False,
+        "setup_message": "Add ODDS_API_KEY to .env and restart the API and worker.",
+        "configured_books": [{"id": key, "name": rule.display_name} for key, rule in config.books.items()],
+    }
+    view = OpportunityService(SimpleNamespace(expire=lambda *a, **k: None), None,
+                              runtime_metadata=metadata).current()
+    context = browser.new_context(viewport={"width": 1440, "height": 1000})
+    page = context.new_page()
+    page.route_web_socket("**/ws/opportunities*", lambda route: route.send(json.dumps({**view, "type": "snapshot"})))
+    page.goto(os.environ["ARBEDGE_TEST_APP_URL"])
+    page.wait_for_load_state("networkidle")
+    expect(page.get_by_role("heading", name="Connect your sportsbook odds feed")).to_be_visible()
+    expect(page.locator("#connection")).to_have_text("API key required")
+    expect(page.locator("#quote-count")).to_have_text("0")
+    expect(page.locator("#book-count")).to_have_text("0")
+    expect(page.locator("#empty-state")).to_contain_text("DraftKings, FanDuel, BetMGM, BetRivers")
+    assert page.locator("[data-inspect]").count() == 0
     context.close()

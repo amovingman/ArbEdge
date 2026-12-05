@@ -28,14 +28,3 @@ backtest:
 	$(PYTHON) -m app.backtest --config data/historical/sharpapi/replay-config.json --output artifacts/milestone-5/backtest.json
 component-latencies:
 	$(PYTHON) -m app.latencies --output artifacts/milestone-5/component-latencies.json
-
-.PHONY: demo-setup demo-preview demo-check demo-render
-demo-setup:
-	npm --prefix app/video ci
-demo-preview:
-	npm --prefix app/video run dev
-demo-check:
-	npm --prefix app/video run lint
-	npm --prefix app/video run verify
-demo-render:
-	npm --prefix app/video run render

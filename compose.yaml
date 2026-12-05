@@ -4,7 +4,11 @@ x-app: &app
   environment: &environment
     DATABASE_URL: postgresql://arbedge:arbedge-local@postgres:5432/arbedge
     REDIS_URL: redis://redis:6379/0
-    ARBEDGE_SOURCE: demo
+    ARBEDGE_SOURCE: ${ARBEDGE_SOURCE:-odds-api-nba-us}
+    ODDS_API_KEY: ${ODDS_API_KEY:-}
+    ARBEDGE_LIVE_CONFIG: /srv/arbedge/app/config/nba-us.json
+    ARBEDGE_POLL_INTERVAL: ${ARBEDGE_POLL_INTERVAL:-60}
+    ARBEDGE_MAX_AGE: ${ARBEDGE_MAX_AGE:-120}
   depends_on:
     postgres:
       condition: service_healthy
@@ -40,6 +44,6 @@ services:
   worker:
     <<: *app
     pull_policy: never
-    command: ["python", "-m", "app.worker", "--interval", "8", "--max-age", "12"]
+    command: ["python", "-m", "app.worker", "--mode", "live"]
 volumes:
   postgres-data:

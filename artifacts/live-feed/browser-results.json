@@ -1,0 +1,8 @@
+{
+  "desktop": "passed",
+  "keyboard": "passed",
+  "filters": "passed",
+  "stake_totals": "matched",
+  "history": "passed",
+  "reconnect": "passed"
+}

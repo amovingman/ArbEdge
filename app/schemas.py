@@ -4,7 +4,15 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
 
 from app.odds import implied_probability, normalize_price
 
@@ -62,11 +70,23 @@ class Quote(Contract):
         return self
 
 
+class EventInfo(Contract):
+    home_team: str = Field(min_length=1)
+    away_team: str = Field(min_length=1)
+    commence_time: AwareDatetime
+
+
 class Snapshot(Contract):
     schema_version: Literal[1]
     snapshot_id: Identifier
     captured_at: AwareDatetime
     quotes: tuple[Quote, ...]
+    events: dict[Identifier, EventInfo] = Field(default_factory=dict, exclude_if=lambda value: not value)
+    book_names: dict[Identifier, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
+
+    @field_serializer("events", "book_names")
+    def sorted_metadata(self, value):
+        return dict(sorted(value.items()))
 
     @field_validator("captured_at")
     @classmethod

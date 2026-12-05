@@ -25,11 +25,11 @@ actual arb duration, bet acceptance or realized investment returns.
 PostgreSQL preserves snapshots, cursor and paper-exposure checkpoints. Redis is
 a disposable cache; FastAPI sends initial state, sequenced WebSocket updates,
 expirations and resyncs to the dark opportunity dashboard. The release verifies
-347 functional tests and four hosted browser checks, including real service
-recovery. The [54-second demo](../artifacts/milestone-6/arbedge-demo.mp4) shows
-actual fictional replay footage and identifies measured workload types.
+353 functional tests and five local browser checks, including real service
+recovery; hosted follow-up is pending. The production dashboard is configured for actual provider sportsbook
+feeds. The former portfolio video has been removed at the user’s request.
 
 Reproduce with the [README quickstart](../README.md),
-[measurement protocol](MEASUREMENTS.md), and [Remotion source](../app/video/README.md).
+[measurement protocol](MEASUREMENTS.md).
 Do not shorten the performance bullet into a claim of 15 real live sportsbooks,
 sub-200 ms provider-to-client delivery, risk-free profit or real trading returns.

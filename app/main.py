@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.cache import RedisCache
+from app.feed import source_metadata, source_name
 from app.service import OpportunityService
 from app.storage import PostgresStore
 
@@ -21,7 +22,7 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
             await asyncio.to_thread(store.initialize)
             application.state.service = OpportunityService(
                 store, RedisCache(os.environ.get("REDIS_URL", "redis://localhost:6379")),
-                source=os.environ.get("ARBEDGE_SOURCE", "demo"),
+                source=source_name(), runtime_metadata=source_metadata(),
             )
         yield
         if application.state.service is not None:
@@ -32,7 +33,7 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
 
     def backend() -> OpportunityService:
         if application.state.service is None:
-            raise HTTPException(503, "Configure DATABASE_URL and start the replay worker")
+            raise HTTPException(503, "Configure DATABASE_URL and start the sportsbook worker")
         return application.state.service
 
     @application.get("/health")
@@ -48,7 +49,8 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
             return JSONResponse({"status": "unavailable", "postgres": False}, status_code=503)
         cached = current_service.cache.healthy()
         return {
-            "status": "ok" if cached else "degraded", "postgres": True, "redis": cached,
+            "status": "needs_configuration" if current["source"].get("configured") is False
+            else "ok" if cached else "degraded", "postgres": True, "redis": cached,
             "source": current["source"],
         }
 

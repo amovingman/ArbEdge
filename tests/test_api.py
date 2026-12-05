@@ -4,12 +4,12 @@ from decimal import Decimal
 import psycopg
 import pytest
 from fastapi.testclient import TestClient
-from test_storage import BASE, NOW
 
 from app.cache import RedisCache
 from app.main import create_app
 from app.schemas import Quote
 from app.service import OpportunityService
+from tests.test_storage import BASE, NOW
 
 pytestmark = pytest.mark.integration
 
@@ -151,3 +151,24 @@ def test_solver_numeric_range_failure_does_not_hide_opportunities(api, store, so
     assert opportunity["preview"]["status"] == "solver_error"
     assert opportunity["preview"]["stakes"] == []
     assert Decimal(opportunity["return_percent"]).is_finite()
+
+
+def test_real_feed_labels_and_event_start_expiration_survive_storage(api, store):
+    from app.schemas import EventInfo
+
+    client, service, clock = api
+    now = clock[0] + timedelta(seconds=1)
+    event_id = BASE.quotes[0].market.event_id
+    snapshot = BASE.model_copy(update={
+        "snapshot_id": "provider-metadata", "captured_at": now,
+        "events": {event_id: EventInfo(home_team="Home Team", away_team="Away Team",
+                                       commence_time=now + timedelta(seconds=2))},
+        "book_names": {q.sportsbook_id: f"Provider {q.sportsbook_id}" for q in BASE.quotes},
+    })
+    store.publish(service.source, snapshot, cursor=1, label="Mocked provider response", now=now)
+    clock[0] = now
+    data = client.get("/api/opportunities").json()
+    assert data["opportunities"][0]["event_name"] == "Home Team vs Away Team"
+    assert data["opportunities"][0]["sportsbook_names"] == snapshot.book_names
+    clock[0] = now + timedelta(seconds=2)
+    assert client.get("/api/opportunities").json()["opportunities"] == []

@@ -27,8 +27,9 @@ function node(tag, text, className) {
   return element;
 }
 function eventName(item) {
-  return item.market.event_id.replaceAll("-vs-", " vs ").replaceAll("_", " ");
+  return item.event_name || item.market.event_id.replaceAll("-vs-", " vs ").replaceAll("_", " ");
 }
+function bookName(item, id) { return item.sportsbook_names?.[id] || id; }
 function signed(value) {
   const amount = Number(value);
   if (!Number.isFinite(amount))
@@ -60,7 +61,7 @@ function age(item) {
 }
 function currentItems() {
   return state.opportunities.filter(
-    (item) => age(item) <= (state.source?.max_age_seconds ?? 60),
+    (item) => age(item) <= (state.source?.max_age_seconds ?? 60) && (!item.event_start || logicalNow() < Date.parse(item.event_start)),
   );
 }
 
@@ -82,7 +83,7 @@ function updateStatus() {
       "reconnecting",
     );
   else if (state.source.freshness === "waiting")
-    setConnection("Waiting for worker", "reconnecting");
+    setConnection(state.source.configured === false ? "API key required" : "Waiting for odds", "reconnecting");
   else if (stale) setConnection("Quotes stale", "stale");
   else setConnection("Connected", "connected");
   $("freshness").textContent =
@@ -147,7 +148,7 @@ function detail(item) {
       heading,
       node(
         "p",
-        leg.sportsbook_id + " · quoted " + clock(leg.quoted_at),
+        bookName(item, leg.sportsbook_id) + " · quoted " + clock(leg.quoted_at),
         "leg-book",
       ),
       stake,
@@ -214,7 +215,7 @@ function render() {
         (
           eventName(item) +
           " " +
-          item.legs.map((leg) => leg.sportsbook_id).join(" ")
+          item.legs.map((leg) => bookName(item, leg.sportsbook_id)).join(" ")
         )
           .toLowerCase()
           .includes(query)),
@@ -247,7 +248,7 @@ function render() {
     );
     const books = node(
       "td",
-      item.legs.map((leg) => leg.sportsbook_id).join(" / "),
+      item.legs.map((leg) => bookName(item, leg.sportsbook_id)).join(" / "),
       "books-column books-list",
     );
     const returns = node("td", undefined, "numeric");
@@ -341,8 +342,9 @@ function render() {
       title = "Connecting to the stream";
       message = "Current opportunities will appear here.";
     } else if (state.source.freshness === "waiting") {
-      title = "Waiting for recorded odds";
-      message = "The replay worker will publish the first snapshot here.";
+      title = state.source.configured === false ? "Connect your sportsbook odds feed" : "Waiting for sportsbook odds";
+      message = state.source.setup_message || "The worker will publish the first provider snapshot here.";
+      if (state.source.configured_books?.length) message += " Selected sportsbooks: " + state.source.configured_books.map(book => book.name).join(", ") + ".";
     } else if (stale) {
       title = "Quotes have expired";
       message =
@@ -397,11 +399,11 @@ function apply(message) {
   state.book_count = message.book_count ?? state.book_count;
   $("source-label").textContent = message.source.label;
   $("source-mode").textContent =
-    message.source.mode === "live" ? "Live provider" : "Recorded source";
+    message.source.configured === false ? "Provider setup required" : message.source.mode === "live" ? "Live provider" : "Recorded source";
   $("footer-source").textContent =
     message.source.mode === "live"
       ? "Provider quotes · paper analysis"
-      : "Recorded simulation · fictional data in demo mode";
+      : "Recorded odds · paper analysis";
   $("as-of").textContent = clock(message.source.last_received_at);
   if (message.type !== "heartbeat") render();
   else updateStatus();

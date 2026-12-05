@@ -37,6 +37,8 @@ def scan(
                 market.event_id, market.market_type, market.period,
                 market.settlement_rules, market.line, market.outcome_ids,
             )
+    started = {key for key, event in snapshot.events.items() if event.commence_time <= at}
+    quotes = tuple(q for q in quotes if q.market.event_id not in started)
     seen = set()
     for quote in snapshot.quotes:
         identity = (identities[id(quote.market)], quote.sportsbook_id, quote.outcome_id)

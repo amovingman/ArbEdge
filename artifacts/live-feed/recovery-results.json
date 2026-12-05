@@ -1,0 +1,11 @@
+{
+  "checked_at_unix": 1796437776.348858,
+  "redis_outage": "passed",
+  "redis_rebuild": "passed",
+  "worker_expiry": "passed",
+  "postgres_restart": "passed",
+  "api_restart": "passed",
+  "reconnect_resync": "passed",
+  "persisted_cursor": 11,
+  "resumed_cursor": 12
+}

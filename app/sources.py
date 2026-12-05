@@ -12,7 +12,7 @@ import httpx
 from pydantic import AwareDatetime, BaseModel, Field, TypeAdapter
 
 from app.odds import normalize_price
-from app.schemas import Contract, Identifier, MarketKey, Quote, Snapshot
+from app.schemas import Contract, EventInfo, Identifier, MarketKey, Quote, Snapshot
 
 
 class SnapshotSource(Protocol):
@@ -37,6 +37,7 @@ class RecordedSource:
 class MoneylineRules(Contract):
     """Explicit bookmaker settlement configuration for the selected sport."""
 
+    display_name: str | None = None
     period: Identifier
     settlement_rules: Identifier
     outcomes: Literal[2, 3]
@@ -60,6 +61,7 @@ class _Market(BaseModel):
 
 
 class _Book(BaseModel):
+    title: str | None = None
     key: str
     last_update: AwareDatetime
     markets: list[_Market]
@@ -109,6 +111,8 @@ class OddsAPISource:
             json.loads(response.text, parse_float=Decimal)
         )
         quotes = []
+        event_info = {}
+        book_names = {}
         for event in events:
             if event.sport_key != self.config.sport_key:
                 raise ValueError("Unexpected sport in provider response")
@@ -116,10 +120,12 @@ class OddsAPISource:
                 continue
             if event.home_team == event.away_team or "Draw" in (event.home_team, event.away_team):
                 raise ValueError("Ambiguous provider outcome names")
+            event_info[event.id] = EventInfo(home_team=event.home_team, away_team=event.away_team, commence_time=event.commence_time)
             for book in event.bookmakers:
                 rules = self.config.books.get(book.key)
                 if rules is None:
                     continue
+                book_names[book.key] = book.title or rules.display_name or book.key
                 outcome_names = {event.home_team: "home", event.away_team: "away"}
                 if rules.outcomes == 3:
                     outcome_names["Draw"] = "draw"
@@ -146,5 +152,5 @@ class OddsAPISource:
                         ))
         return Snapshot(
             schema_version=1, snapshot_id=f"live-{uuid4()}",
-            captured_at=observed_at, quotes=tuple(quotes),
+            captured_at=observed_at, quotes=tuple(quotes), events=event_info, book_names=book_names,
         )

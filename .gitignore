@@ -16,4 +16,3 @@ __pycache__/
 .impeccable/build/
 
 artifacts/performance-smoke/
-artifacts/demo-ci/

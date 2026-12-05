@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      ARBEDGE_TEST_APP_URL: http://127.0.0.1:8088
+      COMPOSE_FILE: compose.yaml:compose.test.yaml
+      COMPOSE_PROJECT_NAME: arbedge-acceptance
+      ARBEDGE_TEST_APP_URL: http://127.0.0.1:8089
       ARBEDGE_ACCEPTANCE_DIR: artifacts/milestone-4
       ARBEDGE_SCREENSHOTS: artifacts/milestone-4
     steps:

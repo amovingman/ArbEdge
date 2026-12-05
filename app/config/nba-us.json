@@ -1,0 +1,10 @@
+{
+  "sport_key": "basketball_nba",
+  "books": {
+    "draftkings": {"display_name": "DraftKings", "period": "full_game", "settlement_rules": "nba_full_game_including_overtime", "outcomes": 2},
+    "fanduel": {"display_name": "FanDuel", "period": "full_game", "settlement_rules": "nba_full_game_including_overtime", "outcomes": 2},
+    "betmgm": {"display_name": "BetMGM", "period": "full_game", "settlement_rules": "nba_full_game_including_overtime", "outcomes": 2},
+    "betrivers": {"display_name": "BetRivers", "period": "full_game", "settlement_rules": "nba_full_game_including_overtime", "outcomes": 2}
+  },
+  "timeout_seconds": 10
+}

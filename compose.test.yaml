@@ -1,0 +1,15 @@
+# Isolated synthetic data for automated acceptance only; never used by `make up`.
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:8089:8000"
+    environment:
+      ARBEDGE_SOURCE: acceptance-test
+      ARBEDGE_FEED_MODE: recorded
+      ODDS_API_KEY: ""
+  worker:
+    environment:
+      ARBEDGE_SOURCE: acceptance-test
+      ARBEDGE_FEED_MODE: recorded
+      ODDS_API_KEY: ""
+    command: ["python", "-m", "tests.stream_worker"]
