@@ -14,7 +14,7 @@ margins of 2–8%. Every twentieth market has explicit 2% cross-book dislocation
 The second workload removes 65% of non-anchor outcome quotes using a separate
 seed, preserving each book and the shared dense prices. Dense has 37,500 quotes
 and 1,800,000 available combinations; sparse has 22,888 quotes and 359,159
-available combinations. The manifest reports every market separately.
+available combinations. Each workload visits 1,800,000 broadcast tensor cells, including missing-leg masks in the sparse case. The sparse available-combination count includes only fully present assignments. The manifest reports every market separately.
 
 Scan configuration: `at=2026-01-01T00:00:00Z`, quote age ≤60 seconds, broadcast
 batch size 32,768, strict implied sum below `1 - 1e-12`, Decimal confirmation at

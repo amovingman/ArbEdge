@@ -1,0 +1,42 @@
+{
+  "implementation_revision": "deec15f578195f14b8bc766945ab2d35e9dcb49d",
+  "portfolio_revision": "3d1618fa42fbd4474fd88ad97b6a62e34aa3f6ee",
+  "capture_revision": "4356b77cccf8268305a77dadb2616cc385d34932",
+  "quality": {
+    "implementation_run": 47465520198,
+    "portfolio_run": 47465645779,
+    "conclusion": "success",
+    "functional_tests": 347
+  },
+  "compose": {
+    "run": 47465520208,
+    "conclusion": "success",
+    "functional_tests": 347,
+    "browser_tests": 4,
+    "recovery": "passed",
+    "artifact_id": 15908444158,
+    "artifact_name": "milestone-4-acceptance"
+  },
+  "performance_replay": {
+    "implementation_run": 47465520259,
+    "portfolio_run": 47465645651,
+    "conclusion": "success"
+  },
+  "video": {
+    "run": 47465520296,
+    "conclusion": "success",
+    "artifact_id": 15910080400,
+    "artifact_name": "arbedge-demo-1080p",
+    "downloaded_mp4_sha256": "5a5f8c9f50c71a90064f45b2729c887fdb6cd119751c15a342f4388f5a495cc2",
+    "downloaded_mp4_bytes": 3661828,
+    "verified_video": [
+      1920,
+      1080,
+      30,
+      1620
+    ],
+    "video_seconds": 54,
+    "container_seconds": 54.016
+  },
+  "local_media": "arbedge-demo.mp4, media-probe.json, audio-review.json, review.md and frames/"
+}

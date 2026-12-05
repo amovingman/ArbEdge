@@ -10,7 +10,7 @@ recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md
 [Watch or download the 54-second 1080p MP4](artifacts/milestone-6/arbedge-demo.mp4).
 The video shows the real fictional replay dashboard, one three-way allocation,
 the measured synthetic workload, and the separate historical backtest.
-[Storyboard and review](artifacts/milestone-6/review.md) ·
+[Storyboard](artifacts/milestone-6/storyboard.md) · [Review](artifacts/milestone-6/review.md) ·
 [Editable Remotion source](app/video/README.md)
 
 ## Measured results
@@ -20,7 +20,7 @@ the measured synthetic workload, and the separate historical backtest.
 | Dense synthetic scan | 1,000 markets; 500 two-way + 500 three-way; 15 simulated books per market; 37,500 quotes; 1.8 million combinations | **145.970 ms p95**, 88.752 ms p50, 160.611 ms p99 |
 | Sparse synthetic scan | Same 1,000 markets/15 books; 22,888 quotes; 359,159 available combinations | **83.897 ms p95** |
 | Historical static sample | 2 three-way markets; 60 accepted quotes; 11 books overall, 10 per market, at most 9 simultaneously fresh | **104 detections → 52 episodes → 50 modeled feasible episodes** |
-| Release verification | Real PostgreSQL/Redis, Compose recovery and hosted browser tests | **347 functional tests + 4 browser checks**, plus performance/replay CI; full-video render CI is being verified |
+| Release verification | Real PostgreSQL/Redis, Compose recovery and hosted browser tests | **347 functional tests + 4 browser checks**, plus performance/replay and full-video render CI |
 
 Timing uses a clean release revision on Apple M3, 20 warmups and 200 timed
 iterations per workload. It includes grouping, enumeration, filtering,
@@ -342,6 +342,12 @@ shown with the stake preview.
 [mobile acceptance](artifacts/milestone-4/mobile.png) show actual fictional replay
 output. The demo's figures come from the linked measurement artifacts.
 
+The published video is pinned to the committed Milestone 5 measurement artifacts.
+To compare a new measurement without replacing that baseline, pass a different
+`--output` path to the benchmark/backtest CLI. Replacing the baseline requires
+reviewing the data overlays, authored narration and reference checks before
+rendering a new demo.
+
 With Node 24 installed:
 
 ```sh
@@ -356,3 +362,5 @@ its supported render browser as needed. [Video source instructions](app/video/RE
 cover licensing, footage recapture, local narration regeneration and editable
 versus evidence-driven layers. The hosted Demo video workflow renders the entire
 54-second composition and uploads a downloadable 1080p MP4 artifact.
+
+Hosted release evidence: [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47465520198), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47465520208), [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47465520259), and [full video render](https://github.com/amovingman/ArbEdge/actions/runs/47465520296). The [hosted video artifact](https://github.com/amovingman/ArbEdge/actions/runs/47465520296/artifacts/15910080400) is downloadable from the render run.

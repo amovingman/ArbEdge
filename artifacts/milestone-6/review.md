@@ -39,5 +39,8 @@ is estimated within each measured clip, not a word-aligned transcription.
 A fresh `npm ci --ignore-scripts`, TypeScript/ESLint and `tools/verify.mjs` pass.
 The dependency audit reports zero vulnerabilities after a compatible ws override.
 Verification checks metric hashes, captured stake arithmetic, narration hashes,
-and the caption transcript/timing. Hosted Demo video CI will independently render
-and upload the complete MP4 on the published revision.
+and the caption transcript/timing. Hosted Demo video CI independently rendered and uploaded the complete MP4 on
+published implementation deec15f. Downloaded artifact 15910080400 has verified
+1920×1080 H.264/AAC, 1,620 frames and a 54-second video track; details are in
+hosted-video-probe.json and hosted-release.json. Quality, Compose recovery,
+four browser checks, and performance/replay also passed.
