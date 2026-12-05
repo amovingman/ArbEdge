@@ -11,7 +11,7 @@ from threading import Lock
 from typing import TYPE_CHECKING
 
 import httpx
-from pydantic import Field
+from pydantic import AwareDatetime, Field
 
 from app.detection import scan
 from app.odds import eligible_quotes
@@ -32,6 +32,16 @@ def _ordered(quotes: tuple[Quote, ...]) -> tuple[Quote, ...]:
     return tuple(sorted(quotes, key=lambda quote: quote.model_dump_json()))
 
 
+class OddsCheckpoint(Contract):
+    version: int = 1
+    max_age_seconds: float
+    current: tuple[Quote, ...]
+    watermarks: tuple[Quote, ...]
+    seen: dict[str, str]
+    captured_at: AwareDatetime | None
+    content: str | None
+
+
 class CurrentOdds:
     """One source's full coverage per snapshot, with quote high-water marks.
 
@@ -49,6 +59,27 @@ class CurrentOdds:
         self._captured_at: datetime | None = None
         self._content: str | None = None
         self._lock = Lock()
+
+    def checkpoint(self) -> OddsCheckpoint:
+        with self._lock:
+            return OddsCheckpoint(
+                max_age_seconds=self.max_age.total_seconds(),
+                current=_ordered(tuple(self._current.values())),
+                watermarks=_ordered(tuple(self._watermarks.values())),
+                seen=dict(self._seen), captured_at=self._captured_at, content=self._content,
+            )
+
+    @classmethod
+    def restore(cls, checkpoint: OddsCheckpoint) -> "CurrentOdds":
+        if checkpoint.version != 1:
+            raise ValueError("Unsupported odds checkpoint version")
+        state = cls(max_age=timedelta(seconds=checkpoint.max_age_seconds))
+        state._current = {_quote_key(quote): quote for quote in checkpoint.current}
+        state._watermarks = {_quote_key(quote): quote for quote in checkpoint.watermarks}
+        state._seen = dict(checkpoint.seen)
+        state._captured_at = checkpoint.captured_at
+        state._content = checkpoint.content
+        return state
 
     def ingest(self, snapshot: Snapshot, *, at: datetime) -> None:
         eligible_quotes((), at=at, max_age=self.max_age)
