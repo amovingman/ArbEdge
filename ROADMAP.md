@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0 and 1 are complete. All 108 functional tests pass locally and in hosted Quality CI. Recorded ingestion, optional live polling, normalization, and recovery are verified. Live HTTP tests use mocked responses. Detector and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0 and 1 are complete. Milestone 2 enumeration is verified locally, with return metrics and broad differential acceptance in progress. All 108 functional tests pass locally and in hosted Quality CI. Recorded ingestion, optional live polling, normalization, and recovery are verified. Live HTTP tests use mocked responses. Detector and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -24,7 +24,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 ## Milestone 2 · Vectorized two-way and three-way detector
 
-- [ ] Build a small scalar enumeration oracle. Group normalized quotes by market key, then use NumPy broadcasting in bounded batches to evaluate available book combinations. Mask missing quotes and define deterministic ranking and tie-breaking.
+- [x] Build a small scalar enumeration oracle. Group normalized quotes by market key, then use NumPy broadcasting in bounded batches to evaluate available book combinations. Mask missing quotes and define deterministic ranking and tie-breaking.
 - [ ] Flag candidates when `Σ(1 / decimal_odds) < 1`, apply a documented floating-point tolerance near the boundary, and calculate theoretical pre-cost return as `1 / Σ(1 / decimal_odds) − 1`. Retain the quoted price, sportsbook, and timestamp for each leg.
 - [ ] Compare detector results against the scalar oracle for both market shapes, including randomized small cases, shuffled book and outcome order, sparse quotes, exact break-even, and missing draws. Return ranked candidates so the staking stage can try a feasible alternative when the highest-return combination cannot be placed in the simulation.
 
@@ -86,14 +86,12 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Completed Milestone 0 versioned market, quote, and snapshot contracts. | 20 functional tests passed, including invalid prices, timezone handling, market boundaries, and schema round trips. |
 | 2026-12-04 | Completed Milestone 0 synthetic replay corpus and smoke entry point. | Nine CC0 synthetic scenarios match the scalar reference. All 32 functional tests pass in the development environment and a fresh isolated environment. Lint passes. |
 | 2026-12-04 | Verified hosted CI for all three Milestone 0 item commits, 9437444, f682977, and 6851263. | All Quality runs passed. Milestone 1 is the next implementation step. |
-
 | 2026-12-04 | Completed Milestone 1 normalization before adapters so both sources share conversion and freshness rules. | 60 functional tests and lint passed. Decimal precision is fixed at 34 digits, original source values are preserved, and inconsistent normalized prices are rejected. |
-
 | 2026-12-04 | Completed Milestone 1 source adapters with a shared SnapshotSource interface. | 75 functional tests and lint passed. Reviewed The Odds API coverage, quota, historical access, and terms. HTTP responses are mocked and live access is optional. Book settlement rules are explicit configuration. |
-
 | 2026-12-04 | Completed Milestone 1 current state, bounded retries, and replay/live CLI entry points. | 108 functional tests, nine replay cases, lint, and benchmark smoke passed. Full snapshots remove missing legs. Quote high-water marks, suspension tombstones, duplicate detection, and atomic application protect current state. Live HTTP remains mock-verified. |
-
 | 2026-12-04 | Verified hosted CI for Milestone 1 item commits dd55fd2, 59a0b67, and cc47102. | All three Quality runs passed. Milestone 1 acceptance is complete. Milestone 2 is next. |
+
+| 2026-12-04 | Completed Milestone 2 bounded NumPy enumeration and scalar candidate oracle. | 140 functional tests and lint passed. Nine recorded cases agree across batch sizes 1, 8, and 32768. Missing quotes use infinity masks and results retain every qualifying book combination. |
 
 ## Evidence
 
@@ -105,6 +103,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 1 normalization | 60 functional tests and lint passed locally. Hosted [Quality run 47450095866](https://github.com/amovingman/ArbEdge/actions/runs/47450095866) passed for dd55fd2. |
 | Milestone 1 source adapters | 75 functional tests and lint passed locally, including recorded-file recovery and mocked live response boundaries. Hosted [Quality run 47450350762](https://github.com/amovingman/ArbEdge/actions/runs/47450350762) passed for 59a0b67. |
 | Milestone 1 acceptance | 108 functional tests, nine fixture cases, lint, and health benchmark smoke passed locally. Includes CLI replay determinism, mocked live polling, failed-poll recovery, quota handling, stale/future filtering, market boundaries, and atomic concurrent ingestion. Hosted [Quality run 47450880121](https://github.com/amovingman/ArbEdge/actions/runs/47450880121) passed for cc47102, including all 108 functional tests and benchmark smoke. |
+| Milestone 2 enumeration | 140 functional tests and lint passed locally. Hosted CI pending push. |
 | Detector correctness and integration CI | Pending |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
