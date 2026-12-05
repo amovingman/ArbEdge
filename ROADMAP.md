@@ -96,6 +96,15 @@ Optional future live activation needs a privately supplied provider key and sepa
 
 **Milestone 9 measured status.** Expanded replay: 473 usable games / 475 matched, 16,858,113 original ticks in window/warmup, 331,831 derived market frames, 13 books and 496 candidate assignments. All 105 prescribed seeds are included. Mean net turnover ROI: +1.117093% original Kelly, +0.998344% opt-in refined Kelly, +0.961710% fixed 1%. Original Kelly has 26 losing scenarios; its original-five subset averages +1.438271% including losing seed 401. Controlled refinement difference −0.118749 percentage points, paired 95% interval [−1.301815, +0.114545]; no promotion. Inputs, all 315 policy/seed runs and source hashes are published. 439 functional tests and lint pass locally, including exact old-result parity and winning/losing new-evidence reproduction. All three Milestone 9 item commits passed hosted Quality, Compose/browser/recovery and Performance/replay; final release 06027cd includes 439 functional and eight browser checks. A matched 204-game control also turns positive with the expanded window: +0.928063% across 105 seeds versus −0.194696% for the original window; the wide interval includes zero, so this remains retrospective evidence.
 
+## Privacy cleanup follow-up
+
+- [x] Sanitize existing provenance and future generators, preserve calculation bodies, update compressed-report digests and add no-reply/relative-path checks.
+- [ ] Rewrite personal author/committer metadata and local paths across reachable history, publish the rewritten branch, and verify a fresh remote clone.
+- [ ] Remove legacy Actions records that retain personal author email, then verify fresh full-history privacy and application CI.
+- [ ] Check whether GitHub still serves cached pre-rewrite commits; complete its server-side removal process if required.
+
+**Scope.** The repository is private. This cleanup is authorized by the owner and does not change any measured ROI. Old Actions links may stop resolving when email-bearing records are removed. The checked-in historical evidence remains, and fresh CI validates the cleaned release. Details: [privacy cleanup](docs/PRIVACY.md).
+
 ## Project skills
 
 The GitHub skills below are installed for ArbEdge under `.agents/skills`. The source links point to the installed revisions.
@@ -232,4 +241,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 9 positive retrospective replay | Complete on 06027cd. Original Kelly averages +1.117093% net turnover ROI across 105 fixed seeds, 25–27 positions/run and 473 usable games. There are 26 losing scenarios. Same original 204-game period: expanded +0.928063% versus original-window −0.194696% over identical 105 seeds; uncertainty remains wide. Retry +0.998344% fails to improve controlled ROI and remains opt-in. Frozen old result preserved; all source/scenario/control artifacts and acceptance evidence: [artifacts/milestone-9](artifacts/milestone-9/README.md). |
 
-**Next action.** Milestone 9 has no remaining implementation or release acceptance work. Keep the original allocator as default. Validate the broader entry approach on new independent games, with measured fill/limit evidence, before any general ROI or live-profit claim; inspected games cannot be reused as a fresh holdout.
+**Next action.** Complete the requested history rewrite and GitHub metadata cleanup, verify the clean remote branch and CI, then resolve any cached pre-rewrite commit views through GitHub’s server-side process.

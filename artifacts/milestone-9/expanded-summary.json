@@ -2,7 +2,7 @@
   "schema_version": 1,
   "evaluation_revision": "350199f0a90de7bb955a3990ec13a8cfcd674a76",
   "report_sha256": "9974a8f47f6088f5ce258b2f39f8f319dce6a01a360f13210acbc3b70107c2bb",
-  "compressed_report_sha256": "46fe1b9c737398807e55de36e2fcd90a2ca28997c5bddab0cbf2c1f97b4e47f3",
+  "compressed_report_sha256": "90ed96112d435bcac950dd91857fc9b5a09375b088a5f2d022d6f9ff1b178e1f",
   "bundle_sha256": "d2157e1f3e70110ba1515d1ec06bf628fe252d049799f64ca75fa624302281a5",
   "summaries": {
     "legacy_kelly": {

@@ -21,6 +21,14 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def source_label(path: Path) -> str:
+    """Keep report provenance useful without publishing the machine's directory tree."""
+    try:
+        return path.resolve().relative_to(Path(__file__).resolve().parent.parent).as_posix()
+    except ValueError:
+        return path.name
+
+
 def split_cohorts(records: list[dict], results: dict[str, Settlement], settings: dict) -> dict:
     development_end = datetime.fromisoformat(settings["development_end"])
     validation_end = datetime.fromisoformat(settings["validation_end"])
@@ -193,7 +201,7 @@ def main():
     output["provenance"] = {
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": platform.python_version(), "audit": metadata,
-        "file_sha256": {str(path): digest(path) for path in (
+        "file_sha256": {source_label(path): digest(path) for path in (
             ROOT / "manifest.json", ROOT / "selection-protocol.json", ROOT / "comparison-config.json",
             ROOT / "experiment-plan.json", Path(__file__), Path(entry_selection.__file__), Path(roi.__file__))},
     }

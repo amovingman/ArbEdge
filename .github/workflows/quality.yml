@@ -23,9 +23,12 @@ jobs:
       ARBEDGE_TEST_REDIS_URL: redis://127.0.0.1:6379
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python tests/check_privacy.py
       - run: python -m venv .venv
       - run: .venv/bin/python -m pip install -r requirements.lock
       - run: make smoke

@@ -10,7 +10,7 @@ from pathlib import Path
 from app import bankroll, expanded_history, roi
 from app.entry_selection import EntryControls, aggregate, run_policy
 from app.expanded_history import BUNDLE, PLAN, settings
-from app.mlb_experiment import digest, paired_uncertainty
+from app.mlb_experiment import digest, paired_uncertainty, source_label
 from app.mlb_history import ROOT
 from app.roi import ComparisonConfig, PaperLedger, Settlement, roi_difference
 
@@ -63,7 +63,7 @@ def main():
     output = evaluate(bundle, config, plan, progress=True)
     output["provenance"] = {"revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                             "bundle_sha256": digest(BUNDLE),
-                            "source_sha256": {str(path): digest(path) for path in (
+                            "source_sha256": {source_label(path): digest(path) for path in (
                                 Path(__file__), Path(bankroll.__file__), Path(roi.__file__), PLAN)}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     payload = (json.dumps(output, indent=2) + "\n").encode()
