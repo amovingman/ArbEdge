@@ -47,7 +47,7 @@ def evaluate(bundle, config, plan, *, progress=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path("artifacts/milestone-9/expanded-comparison.json"))
+    parser.add_argument("--output", type=Path, default=Path("artifacts/milestone-9/expanded-comparison.json.gz"))
     args = parser.parse_args()
     plan = settings()
     with gzip.open(BUNDLE, "rt") as stream:
@@ -66,7 +66,12 @@ def main():
                             "source_sha256": {str(path): digest(path) for path in (
                                 Path(__file__), Path(bankroll.__file__), Path(roi.__file__), PLAN)}}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    payload = (json.dumps(output, indent=2) + "\n").encode()
+    if args.output.suffix == ".gz":
+        with args.output.open("wb") as stream, gzip.GzipFile(fileobj=stream, mode="wb", mtime=0) as compressed:
+            compressed.write(payload)
+    else:
+        args.output.write_bytes(payload)
     print(json.dumps({name: value["summary"] for name, value in output["policies"].items()}))
 
 

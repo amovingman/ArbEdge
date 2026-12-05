@@ -73,3 +73,12 @@ seeds is −7.084032%, based on only 2–3 trades per seed. One modeled full-cos
 failure dominates that mean. This is not a robust improvement or an update to
 the frozen Milestone 7 result. Full variants, per-seed returns and compact
 reproduction inputs are published alongside the report.
+
+Milestone 9 [attributes the sparse losses and tests a broader entry window](../artifacts/milestone-9/README.md).
+Exact execution-tree expectation under the unchanged risk model is positive;
+this does not replace the negative five-seed observation. A separately frozen
+24-hour retrospective replay yields +1.117093% mean original-Kelly turnover ROI
+across 105 fixed seeds and 25–27 trades per run, with 26 losing scenarios.
+The opt-in smaller-stake retry yields +0.998344%; it does not improve controlled
+ROI and is not promoted. Expanded quotes and whole-period coverage are distinct
+from the old holdout, so the two headlines are not a controlled strategy lift.

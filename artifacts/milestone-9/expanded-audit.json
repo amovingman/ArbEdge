@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "event_frames": 275983,
+    "market_frames": 331831,
+    "candidate_frames": 382,
+    "candidate_assignments": 496
+  },
+  "games_with_usable_prices": 473,
+  "books": [
+    "bet365",
+    "betmgm",
+    "betonline",
+    "bovada",
+    "caesars",
+    "circa",
+    "draftkings",
+    "fanatics",
+    "fanduel",
+    "hard_rock",
+    "mybookie",
+    "pinnacle",
+    "thescore"
+  ],
+  "source_counts": {
+    "selected_full_game_ticks": 17337403,
+    "ticks_in_expanded_window_and_warmup": 16858113
+  },
+  "diagnostics": {
+    "conflicting_equal_time_keys": 490540,
+    "grid_ticks_considered": 685081,
+    "unavailable_updates_seen": 9786146,
+    "evaluation_event_frames": 275983,
+    "evaluation_market_frames": 331831
+  },
+  "matched_games": 475,
+  "protocol_sha256": "a49f2e476585308876098279b97edaaccb96a5b55645aa2a956cf42917c544e0",
+  "source_manifest_sha256": "69598542bce54547059f588175db47b95cb44fad88709b3df973d646cb56cc60",
+  "preparation_sha256": "6ce2e0a602605d2a0d3237890a9d43f0e5bb6b0d928281d9e91f9bcc4a5e1a82",
+  "source_sha256": "e2e39f815b170dc3c3ff9b2849d6576d913ab6a31ae781c7b1e4bc2cf07f0d3e",
+  "replay_source_sha256": "ce5693188594f61d9c524b0bfbc9ce2be30c61fd98507c9c66e829ab07731aa0",
+  "bundle_sha256": "d2157e1f3e70110ba1515d1ec06bf628fe252d049799f64ca75fa624302281a5"
+}

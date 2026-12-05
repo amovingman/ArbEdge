@@ -182,6 +182,29 @@ reproduces it without downloading the raw archive:
 .venv/bin/python -m pytest tests/test_mlb_evidence.py -q
 ```
 
+## Loss investigation and positive retrospective replay
+
+Milestone 9 explains the negative sparse result and tests a separately frozen
+24-hour pregame replay on the larger archive. With unchanged fees and execution
+assumptions, original Kelly averages **+1.117093% net turnover ROI** across all
+105 prescribed seeds, with 25–27 trades per run. Twenty-six scenarios still lose
+money. The original five seeds average +1.438271% on this expanded whole period,
+including losing seed 401. This does not replace the earlier −7.084032% result.
+
+The opt-in smaller-stake retry averages +0.998344%, so it does not improve
+controlled ROI and is not promoted. Extra earlier quotes on inspected games are
+retrospective research, not independent confirmation or live profits. See the
+[loss diagnosis and complete comparison](artifacts/milestone-9/README.md),
+[summary](artifacts/milestone-9/expanded-summary.json) and
+[all seed/trade results](artifacts/milestone-9/expanded-comparison.json.gz).
+
+```sh
+make roi-loss-diagnosis
+make expanded-history   # pinned raw files and original prepared mapping required
+make expanded-roi       # full compressed comparison, all 105 seeds retained
+.venv/bin/python -m pytest tests/test_expanded_evidence.py -q
+```
+
 ## Replay smoke
 
 `make smoke` loads `tests/fixtures/pregame.json`, validates the versioned quote

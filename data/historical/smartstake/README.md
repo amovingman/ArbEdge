@@ -86,3 +86,13 @@ this is retrospective research and does not promote the default paper policy.
 Commands: `make expanded-history`, then `make expanded-roi`. Raw/cache files
 remain ignored; attributed positive-frame inputs and all seed results will be
 published after evaluation.
+
+The expanded replay is executed: 16,858,113 original ticks in the 24-hour
+window/warmup, 473 usable games, 331,831 derived market frames and 496 candidate
+assignments. `expanded-evaluation.json.gz` publishes every positive candidate
+frame and the original settlement facts with source attribution.
+`expanded-acceptance.json` pins its SHA-256 and six full winning/losing acceptance
+runs, reproduced by `tests/test_expanded_evidence.py`. The result is positive
+on average (+1.117093% original Kelly across 105 fixed seeds), with 26 losing
+scenarios. The retry's +0.998344% does not improve ROI, so it stays opt-in.
+Full results and scope: [Milestone 9](../../../artifacts/milestone-9/README.md).
