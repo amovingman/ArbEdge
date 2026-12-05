@@ -1,0 +1,45 @@
+name: arbedge
+x-app: &app
+  image: arbedge:development
+  environment: &environment
+    DATABASE_URL: postgresql://arbedge:arbedge-local@postgres:5432/arbedge
+    REDIS_URL: redis://redis:6379/0
+    ARBEDGE_SOURCE: demo
+  depends_on:
+    postgres:
+      condition: service_healthy
+  restart: unless-stopped
+services:
+  postgres:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: arbedge
+      POSTGRES_PASSWORD: arbedge-local
+      POSTGRES_DB: arbedge
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arbedge"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  redis:
+    image: redis:8.2.3-bookworm
+    restart: unless-stopped
+  api:
+    <<: *app
+    build: .
+    ports:
+      - "127.0.0.1:8088:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  worker:
+    <<: *app
+    pull_policy: never
+    command: ["python", "-m", "app.worker", "--interval", "8", "--max-age", "12"]
+volumes:
+  postgres-data:

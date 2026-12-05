@@ -1,0 +1,45 @@
+name: Compose acceptance
+on:
+  push:
+    paths-ignore: ["**/*.md", ".impeccable/**", "artifacts/**"]
+  pull_request:
+    paths-ignore: ["**/*.md", ".impeccable/**", "artifacts/**"]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ARBEDGE_TEST_APP_URL: http://127.0.0.1:8088
+      ARBEDGE_ACCEPTANCE_DIR: artifacts/milestone-4
+      ARBEDGE_SCREENSHOTS: artifacts/milestone-4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements.lock
+      - run: .venv/bin/python -m playwright install --with-deps chromium
+      - run: docker compose up --build -d --wait --wait-timeout 120
+      - name: Container integration tests
+        run: >-
+          docker compose exec -T
+          -e ARBEDGE_TEST_DATABASE_URL=postgresql://arbedge:arbedge-local@postgres:5432/arbedge
+          -e ARBEDGE_TEST_REDIS_URL=redis://redis:6379/0
+          api python -m pytest -m "not benchmark and not browser" -q
+      - run: .venv/bin/python tests/compose_acceptance.py
+      - run: .venv/bin/python -m pytest tests/test_dashboard.py -q
+      - run: .venv/bin/python tests/compose_recovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: milestone-4-acceptance
+          path: artifacts/milestone-4
+      - name: Service logs
+        if: failure()
+        run: docker compose logs --tail=100
+      - name: Stop stack
+        if: always()
+        run: docker compose down

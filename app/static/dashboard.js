@@ -31,6 +31,8 @@ function eventName(item) {
 }
 function signed(value) {
   const amount = Number(value);
+  if (!Number.isFinite(amount))
+    return String(value).startsWith("-") ? String(value) : "+" + String(value);
   return (amount >= 0 ? "+" : "") + number.format(amount);
 }
 function clock(value) {
@@ -123,7 +125,13 @@ function detail(item) {
         leg.outcome_id[0].toUpperCase() + leg.outcome_id.slice(1),
         "outcome-name",
       ),
-      node("span", number.format(Number(leg.decimal_odds)), "leg-price"),
+      node(
+        "span",
+        Number.isFinite(Number(leg.decimal_odds))
+          ? number.format(Number(leg.decimal_odds))
+          : leg.decimal_odds,
+        "leg-price",
+      ),
     );
     const stake = node("div", undefined, "leg-stake");
     stake.append(
@@ -246,7 +254,8 @@ function render() {
     returns.append(
       node(
         "span",
-        signed(Number(item.theoretical_return) * 100) + "%",
+        signed(item.return_percent ?? Number(item.theoretical_return) * 100) +
+          "%",
         "return-value",
       ),
     );

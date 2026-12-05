@@ -131,3 +131,23 @@ def test_client_disconnect_does_not_affect_another_client(api):
             assert second.receive_json()["sequence"] == 1
         first.send_json({"type": "resync"})
         assert receive_kind(first, "snapshot")["sequence"] == 1
+
+
+def test_solver_numeric_range_failure_does_not_hide_opportunities(api, store, source):
+    client, _, clock = api
+    moment = NOW + timedelta(seconds=1)
+    quotes = tuple(Quote.model_validate({
+        **quote.model_dump(), "source_price": "1e400", "decimal_odds": "1e400",
+        "quoted_at": moment, "observed_at": moment,
+    }) for quote in BASE.quotes)
+    snapshot = BASE.model_copy(update={
+        "snapshot_id": "extreme-price", "captured_at": moment, "quotes": quotes,
+    })
+    store.publish(source, snapshot, cursor=1, label="Numeric-range fixture", now=moment)
+    clock[0] = moment
+    response = client.get("/api/opportunities")
+    assert response.status_code == 200
+    opportunity, = response.json()["opportunities"]
+    assert opportunity["preview"]["status"] == "solver_error"
+    assert opportunity["preview"]["stakes"] == []
+    assert Decimal(opportunity["return_percent"]).is_finite()

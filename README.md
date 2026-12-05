@@ -3,6 +3,21 @@
 A Python sportsbook arbitrage analysis engine, developed against deterministic
 recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md](ROADMAP.md).
 
+## Run the dashboard
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open [ArbEdge](http://localhost:8088). The default stack runs the API, recorded
+replay worker, PostgreSQL, and Redis. Events and books in this demo are fictional.
+The dashboard uses actual detector and optimizer results from that replay.
+The API binds to localhost. PostgreSQL data persists in the project's Compose
+volume, and Redis is disposable.
+
+`docker compose down` stops the stack. Installations with standalone Compose
+can use `docker-compose` for the same commands.
+
 ## Development
 
 Install Python 3.12, then run from the repository root.
@@ -99,7 +114,7 @@ is a full snapshot, so missing legs are removed. A failed poll preserves the
 prior state, whose quotes still expire as the clock advances. Suspensions and
 quote versions prevent delayed older prices from becoming current again.
 Duplicate snapshot IDs are idempotent, and conflicting ID reuse fails atomically.
-State and version tracking are held in memory. Milestone 4 adds durable storage.
+The standalone ingestion command holds state in memory. The worker persists ingestion checkpoints and exposure in PostgreSQL.
 
 Polling retries transport failures, 429s, and server errors up to three attempts
 by default. It respects numeric or HTTP-date `Retry-After` values within the
@@ -214,7 +229,7 @@ IDs identify repeated receipts.
 Session exposure is held in memory. Seed `existing_event_exposure` with committed
 cost by event and `existing_book_stakes` with principal by sportsbook when
 continuing a prior session. Reservations remain active for the session.
-Milestone 4 adds persistent storage. The sample execution probabilities above
+The persistent worker stores ingestion and paper exposure checkpoints in PostgreSQL with each committed snapshot. The sample execution probabilities above
 are illustrative configuration values.
 
 ## Persistent opportunity service
@@ -243,3 +258,31 @@ interruption reports an unavailable state until recovery.
 
 Integration tests run with `ARBEDGE_TEST_DATABASE_URL` and
 `ARBEDGE_TEST_REDIS_URL`. The hosted Quality workflow supplies both services.
+
+## Stack acceptance
+
+```sh
+.venv/bin/python tests/compose_acceptance.py
+.venv/bin/python tests/compose_recovery.py
+ARBEDGE_TEST_APP_URL=http://localhost:8088 .venv/bin/python -m pytest tests/test_dashboard.py -q
+```
+
+Install Chromium for the browser checks with
+`.venv/bin/python -m playwright install chromium`.
+The recovery check temporarily stops only this Compose project's services,
+then starts them again. Set `ARBEDGE_COMPOSE_COMMAND="docker-compose"` when using
+standalone Compose. The Compose Actions workflow runs container integration,
+replay-to-WebSocket, browser, and real service recovery checks, and uploads
+screenshots and machine-readable acceptance results.
+
+The default worker publishes a synthetic snapshot every eight seconds, with a
+12-second freshness window. Its cursor and ingestion/paper checkpoints resume
+after restart. Standalone worker modes also accept recorded snapshot paths or
+a live configuration through `python -m app.worker --help`. Use a distinct
+`ARBEDGE_SOURCE` for a different recording or freshness policy, and configure
+the API with the same source name.
+
+The opportunity panel shows an illustrative 100-unit cost-budget preview.
+Paper reservations use a supplied paper policy. Pass `--paper-config` to the
+worker to persist those reservations. Default fee and limit assumptions are
+shown with the stake preview.

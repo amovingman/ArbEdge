@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–3 are complete. Milestone 4 persistence is verified locally, with API delivery, dashboard, and Compose acceptance in progress. All 314 functional tests pass locally and in hosted Quality CI. Stake allocation, increment refinement, binary execution-risk sizing, and paper-session exposure accounting are verified. Live HTTP uses mocked responses and execution probabilities are supplied simulation assumptions. Paper reservations are held in memory. Release latency and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0–3 are complete. Milestone 4 local acceptance is complete, with 331 functional tests and four browser checks passing. The Compose replay, cache/database/API recovery, durable cursor, expiry, and reconnect checks pass locally. Hosted Compose release acceptance is pending push. Demo data is synthetic, and live-provider HTTP remains mock-verified. Release latency and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -43,7 +43,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 - [x] Store timestamped odds snapshots and replay checkpoints in PostgreSQL. Cache latest odds and opportunity state in Redis with freshness and expiry rules. Verify duplicate writes, restart recovery, and state rebuild.
 - [x] Add FastAPI endpoints for current opportunities, history, and service health. Send an initial snapshot and sequenced deltas over WebSockets, including expirations. Verify reconnection, a missed-update resync, and independent recovery when Redis or a client disconnects.
 - [x] Design an opportunity table with filters, an expandable stake breakdown, data-source and freshness indicators, and distinct connected, stale, reconnecting, and empty states. Validate desktop and mobile layouts, keyboard use, and readable numerical displays against real replay output.
-- [ ] Wire API, worker, PostgreSQL, and Redis through Docker Compose. Add pytest integration and Compose smoke jobs to GitHub Actions, including a replay-to-WebSocket test. Record the CI run for the release revision.
+- [x] Wire API, worker, PostgreSQL, and Redis through Docker Compose. Add pytest integration and Compose smoke jobs to GitHub Actions, including a replay-to-WebSocket test. Record the CI run for the release revision.
 
 **Acceptance.** One local Compose workflow brings up the stack and streams recorded opportunities into the dashboard. Reconnect and expiry behavior pass integration tests. Dashboard screenshots and hosted CI runs are captured for the release.
 
@@ -105,6 +105,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 4 dark opportunity monitor with the user-confirmed inspection workflow. | 330 functional tests and four browser checks pass. Desktop/tablet/mobile captures, keyboard/filter/stake/history/reconnect checks, and outage-to-stale recovery are recorded under artifacts/milestone-4. Independent review scored both requested fixes resolved. |
 
+| 2026-12-04 | Completed Milestone 4 Compose stack and end-to-end acceptance workflow. | 331 functional tests pass inside the release container. Four browser checks pass against Compose. Replay-to-WebSocket and real Redis, worker, PostgreSQL, API, and cursor recovery checks pass. Shared images build once through the API service to support classic Docker builders. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -123,9 +125,10 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 3 acceptance | 314 functional tests and lint passed locally. Tests include 24 exhaustive stake grids, binary log-growth sizing, cap accounting, missing risk inputs, rounding rechecks, and replay/live CLI paper sessions. Hosted [Quality run 47453882186](https://github.com/amovingman/ArbEdge/actions/runs/47453882186) passed for feb74c9, including 314 functional tests, smoke, lint, and both development benchmarks. |
 | Milestone 4 persistence | 321 functional tests and lint passed against real local PostgreSQL and Redis. Hosted [Quality run 47454998849](https://github.com/amovingman/ArbEdge/actions/runs/47454998849) passed for 9608a8b. |
 | Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted [Quality run 47455563633](https://github.com/amovingman/ArbEdge/actions/runs/47455563633) passed for 595c1f4. |
-| Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted dashboard commit CI pending push. |
+| Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted [Quality run 47457959937](https://github.com/amovingman/ArbEdge/actions/runs/47457959937) passed for 84c2d97. |
+| Milestone 4 Compose acceptance | Local release-container tests, four browser checks, replay-to-WebSocket, and service-recovery checks pass. Machine-readable evidence is in artifacts/milestone-4. Hosted Quality and Compose runs pending push. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Start Milestone 4 persistence, FastAPI opportunity endpoints, WebSocket delivery, and the live dashboard.
+**Next action.** Start Milestone 5 reproducible scan-loop benchmarking and historical dataset backtesting.

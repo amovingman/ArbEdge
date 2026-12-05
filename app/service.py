@@ -3,10 +3,11 @@
 import hashlib
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from decimal import Context
 
 from app.cache import RedisCache
 from app.detection import scan
-from app.staking import StakeRequest, allocate
+from app.staking import StakePlan, StakeRequest, allocate
 from app.storage import PostgresStore, StoredFrame
 
 
@@ -32,16 +33,23 @@ def build_view(frame: StoredFrame, now: datetime) -> dict:
         identity = candidate.market.model_dump_json() + repr(tuple(
             leg.sportsbook_id for leg in candidate.legs
         ))
-        preview = allocate(candidate, StakeRequest(budget="100", books=terms))
+        try:
+            preview = allocate(candidate, StakeRequest(budget="100", books=terms))
+        except ValueError:
+            preview = StakePlan(
+                candidate=candidate, status="solver_error",
+                reason="Stake preview is unavailable for this solver numeric range",
+            )
         details = preview.model_dump(mode="json", exclude={"candidate"})
         opportunities.append({
             **candidate.model_dump(mode="json"),
             "id": hashlib.sha256(identity.encode()).hexdigest()[:24], "rank": rank,
             "theoretical_return": str(candidate.theoretical_return),
+            "return_percent": str(candidate.theoretical_return.scaleb(2, context=Context(prec=50))),
             "preview": details, "preview_budget": "100",
         })
     return {
-        "view_schema": 1, "sequence": frame.sequence, "source": frame_metadata(frame, now),
+        "view_schema": 2, "sequence": frame.sequence, "source": frame_metadata(frame, now),
         "server_time": now.isoformat(), "quote_count": len(frame.snapshot.quotes),
         "book_count": len({quote.sportsbook_id for quote in frame.snapshot.quotes}),
         "quotes": frame.snapshot.model_dump(mode="json"),
@@ -74,7 +82,7 @@ class OpportunityService:
                 "opportunities": [], "paper_allocation": None,
             }
         view = self.cache.read(self.source, frame.sequence)
-        if view is None or view.get("view_schema") != 1:
+        if view is None or view.get("view_schema") != 2:
             view = build_view(frame, now)
             self.cache.write(self.source, view)
         view["source"] = frame_metadata(frame, now)

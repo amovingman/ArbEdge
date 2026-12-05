@@ -8,3 +8,11 @@ test:
 	$(PYTHON) -m pytest -m "not benchmark"
 benchmark:
 	$(PYTHON) -m pytest -m benchmark --benchmark-only
+
+.PHONY: up down compose-smoke
+up:
+	docker compose up --build -d --wait
+down:
+	docker compose down
+compose-smoke:
+	$(PYTHON) tests/compose_acceptance.py
