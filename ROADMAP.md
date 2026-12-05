@@ -58,7 +58,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 ## Milestone 6 · Portfolio demo and release
 
-- [ ] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
+- [x] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
 - [ ] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
 - [ ] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
 
@@ -113,6 +113,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Published Milestone 5 reproduction commands, complete protocol/results and hosted performance-smoke workflow. | Local performance smoke passes 148 correctness/replay tests plus a full-size short benchmark; nine original replay scenarios pass. Synthetic versus historical coverage and paper execution assumptions are explicit. Hosted Quality/Compose passed for timing item 1dd4f30; historical item b100ffe passed Quality with Compose acceptance being finalized. Final release workflows and clean-revision reference measurements remain to verify. |
 
 | 2026-12-04 | Verified all four Milestone 5 item commits, 8f06cb9, 1dd4f30, b100ffe and 83976fb. | Quality and Compose passed on each published implementation; release 83976fb also passed Performance and historical replay (148 correctness checks and uploaded short-run evidence). Clean-revision reference run: dense p95 145.970 ms, sparse p95 83.897 ms. All 347 functional and four hosted browser checks passed. Milestone 5 acceptance is complete; user requested Milestone 6 next. |
+
+| 2026-12-04 | Completed Milestone 6 replay capture and 54-second storyboard. | Captured 23.43 seconds from the real fictional replay dashboard, revisions 460–463, three-way/two-way/history screenshots, and the selected Eastport stake panel. No browser page errors. File hashes, source labels and storyboard are recorded under artifacts/milestone-6 and app/video/public/capture. Remotion 4.0.548 is installed and Studio preview opened. |
 
 ## Evidence
 

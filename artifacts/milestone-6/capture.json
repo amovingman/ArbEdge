@@ -1,0 +1,41 @@
+{
+  "mode": "recorded fictional demo; no real bets",
+  "recording_seconds": 23.430221040995093,
+  "page_errors": [],
+  "revisions": [
+    460,
+    461,
+    462,
+    463
+  ],
+  "files": {
+    "capture-evidence.json": {
+      "bytes": 129451,
+      "sha256": "146fbcfdd88bb8e952be087ca63f56f8df7e6f2b3697e3073fb629fff7f72fc4"
+    },
+    "dashboard.webm": {
+      "bytes": 2024559,
+      "sha256": "da99dfce3c017a99b508a102d670d959c6cbe0375ed6993b18dc3e525351ea3e"
+    },
+    "desktop.png": {
+      "bytes": 163059,
+      "sha256": "72a1b558e4d4b3704d8f9ed74268fe2343dcf8d4862ae8c58dd5e847f4df78c4"
+    },
+    "history.png": {
+      "bytes": 83211,
+      "sha256": "094673edc111696984dc64f7d24c255cf5523653d43f7d1d8dd732dc677a7a47"
+    },
+    "stakes.png": {
+      "bytes": 42100,
+      "sha256": "72469b17a824bebb717bae1ab2afb431449c3e8c0d6f201d08265ddfd51b0573"
+    },
+    "three-way.png": {
+      "bytes": 132450,
+      "sha256": "f0691b8028df49aa371efd5f509ae5509a150515920383e2643612c178974c00"
+    },
+    "two-way.png": {
+      "bytes": 116296,
+      "sha256": "0329a64c7b936fb86b340a2180664e04e2c6736290a4b6993e52380952a8bd31"
+    }
+  }
+}
