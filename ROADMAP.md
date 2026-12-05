@@ -60,7 +60,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 - [x] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
 - [x] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
-- [ ] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
+- [x] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
 
 **Acceptance.** A reviewer can replay the sample, reproduce the benchmark, inspect the methodology and measured results, and watch a demo that matches the released software.
 
@@ -118,6 +118,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 6 Remotion edit and local 1080p MP4 acceptance. | 54-second H.264/AAC render, 1,620 frames, 17 cut/scene review captures, independent scene renders, and decoded audio level/timing checks pass. Fresh npm lock install, TypeScript/ESLint, metric/stake/caption/narration integrity checks, and zero-vulnerability audit pass. Capture item 4356b77 passed hosted Quality, Compose and Performance/replay. Hosted video rendering is included for release verification. |
 
+| 2026-12-04 | Completed Milestone 6 portfolio README, linked demo/screenshots, and scoped résumé statement. | Quickstart and demo commands, benchmark/backtest JSON, provenance, screenshots and Remotion source are linked. Documentation link checks pass. The portfolio bullet explicitly identifies simulated books, full-scan p95, reference machine and paper scope. Final hosted demo render and release verification remain in progress. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -143,4 +145,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 5 release | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47463320752), [Compose acceptance](https://github.com/amovingman/ArbEdge/actions/runs/47463320857), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47463320754) passed on 83976fb. Reference timing uses that clean revision; short hosted timing is diagnostic, with no latency threshold. |
 | Dashboard acceptance and rendered video | Milestone 6 local video acceptance passes: artifacts/milestone-6/arbedge-demo.mp4, review.md, media-probe.json, audio-review.json and scene/cut PNGs. Hosted video render and final portfolio README acceptance pending. |
 
-**Next action.** Finish Milestone 6 portfolio README/statement and verify hosted full-video render plus release workflows.
+**Next action.** Verify Milestone 6 hosted full-video render and release workflows, then record final acceptance.

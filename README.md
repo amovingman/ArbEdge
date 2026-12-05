@@ -3,6 +3,38 @@
 A Python sportsbook arbitrage analysis engine, developed against deterministic
 recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md](ROADMAP.md).
 
+## Watch the demo
+
+[![ArbEdge demo: inspect a three-way paper stake allocation](artifacts/milestone-6/frames/element-0600.png)](artifacts/milestone-6/arbedge-demo.mp4)
+
+[Watch or download the 54-second 1080p MP4](artifacts/milestone-6/arbedge-demo.mp4).
+The video shows the real fictional replay dashboard, one three-way allocation,
+the measured synthetic workload, and the separate historical backtest.
+[Storyboard and review](artifacts/milestone-6/review.md) ·
+[Editable Remotion source](app/video/README.md)
+
+## Measured results
+
+| Evidence | Workload / scope | Result |
+| --- | --- | --- |
+| Dense synthetic scan | 1,000 markets; 500 two-way + 500 three-way; 15 simulated books per market; 37,500 quotes; 1.8 million combinations | **145.970 ms p95**, 88.752 ms p50, 160.611 ms p99 |
+| Sparse synthetic scan | Same 1,000 markets/15 books; 22,888 quotes; 359,159 available combinations | **83.897 ms p95** |
+| Historical static sample | 2 three-way markets; 60 accepted quotes; 11 books overall, 10 per market, at most 9 simultaneously fresh | **104 detections → 52 episodes → 50 modeled feasible episodes** |
+| Release verification | Real PostgreSQL/Redis, Compose recovery and hosted browser tests | **347 functional tests + 4 browser checks**, plus performance/replay CI; full-video render CI is being verified |
+
+Timing uses a clean release revision on Apple M3, 20 warmups and 200 timed
+iterations per workload. It includes grouping, enumeration, filtering,
+materialization and ranking. It excludes provider I/O, persistence, stake solving
+and transport, which have separate probes. The 15 books are simulated.
+Historical feasibility uses stated paper costs/execution assumptions; the static
+sample cannot establish actual arb lifetimes, accepted bets or realized returns.
+
+[Benchmark JSON](artifacts/milestone-5/benchmark.json) ·
+[Backtest JSON](artifacts/milestone-5/backtest.json) ·
+[Methodology and commands](docs/MEASUREMENTS.md) ·
+[Data provenance](data/historical/sharpapi/README.md) ·
+[Portfolio statement](docs/PORTFOLIO.md)
+
 ## Run the dashboard
 
 ```sh
@@ -301,3 +333,26 @@ The opportunity panel shows an illustrative 100-unit cost-budget preview.
 Paper reservations use a supplied paper policy. Pass `--paper-config` to the
 worker to persist those reservations. Default fee and limit assumptions are
 shown with the stake preview.
+
+## Dashboard screenshots and demo editing
+
+[Desktop opportunity monitor](app/video/public/capture/three-way.png),
+[two-way inspection](app/video/public/capture/two-way.png),
+[snapshot history](app/video/public/capture/history.png), and
+[mobile acceptance](artifacts/milestone-4/mobile.png) show actual fictional replay
+output. The demo's figures come from the linked measurement artifacts.
+
+With Node 24 installed:
+
+```sh
+make demo-setup
+make demo-check
+make demo-preview
+make demo-render
+```
+
+The final command writes `artifacts/milestone-6/arbedge-demo.mp4`. Remotion downloads
+its supported render browser as needed. [Video source instructions](app/video/README.md)
+cover licensing, footage recapture, local narration regeneration and editable
+versus evidence-driven layers. The hosted Demo video workflow renders the entire
+54-second composition and uploads a downloadable 1080p MP4 artifact.
