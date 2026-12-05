@@ -99,8 +99,8 @@ Optional future live activation needs a privately supplied provider key and sepa
 ## Privacy cleanup follow-up
 
 - [x] Sanitize existing provenance and future generators, preserve calculation bodies, update compressed-report digests and add no-reply/relative-path checks.
-- [ ] Rewrite personal author/committer metadata and local paths across reachable history, publish the rewritten branch, and verify a fresh remote clone.
-- [ ] Remove legacy Actions records that retain personal author email, then verify fresh full-history privacy and application CI.
+- [x] Rewrite personal author/committer metadata and local paths across reachable history, publish the rewritten branch, and verify a fresh remote clone.
+- [x] Remove legacy Actions records that retain personal author email, then verify fresh full-history privacy and application CI.
 - [ ] Check whether GitHub still serves cached pre-rewrite commits; complete its server-side removal process if required.
 
 **Scope.** The repository is private. This cleanup is authorized by the owner and does not change any measured ROI. Old Actions links may stop resolving when email-bearing records are removed. The checked-in historical evidence remains, and fresh CI validates the cleaned release. Details: [privacy cleanup](docs/PRIVACY.md).
@@ -207,6 +207,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-05 | Published and verified Milestone 9 release 06027cd and completed matched-period diagnostics. | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47486961593), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47486961598) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47486961619) passed, including 439 functional/eight browser checks. Same original 204 games and 105 seeds: last-hour ROI −0.194696% versus expanded +0.928063%; original-five expanded +0.869248%, with losses retained. Paired interval is wide and includes zero. All control runs are published, not used to retune parameters. Milestone 9 is complete; no default allocator promotion. |
 
+| 2026-12-05 | Rewrote and published repository privacy cleanup; verified clean remote history. | All 46 pre-cleanup commits were rewritten with GitHub no-reply metadata; home-directory paths were removed from text/gzip reports without changing calculation bodies. A fresh GitHub clone passes the published-ref audit. All 85 email-bearing legacy Actions records were deleted; zero remain. Fresh [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47583078150) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47583077998) passed with 441 functional tests and preserved result acceptance. GitHub still serves an old cached commit; server-side removal requires Support. A sanitized request is ready, with authorization to send pending. Local tool-owned snapshot refs remain outside published cleanup scope. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -241,4 +243,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 9 positive retrospective replay | Complete on 06027cd. Original Kelly averages +1.117093% net turnover ROI across 105 fixed seeds, 25–27 positions/run and 473 usable games. There are 26 losing scenarios. Same original 204-game period: expanded +0.928063% versus original-window −0.194696% over identical 105 seeds; uncertainty remains wide. Retry +0.998344% fails to improve controlled ROI and remains opt-in. Frozen old result preserved; all source/scenario/control artifacts and acceptance evidence: [artifacts/milestone-9](artifacts/milestone-9/README.md). |
 
-**Next action.** Complete the requested history rewrite and GitHub metadata cleanup, verify the clean remote branch and CI, then resolve any cached pre-rewrite commit views through GitHub’s server-side process.
+**Next action.** Complete GitHub’s server-side removal of cached pre-rewrite commit objects through Support. Published branches and reachable history are clean; do not mark the cached-copy removal complete until GitHub confirms it or the old objects become unavailable.

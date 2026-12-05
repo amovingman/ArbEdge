@@ -1,7 +1,7 @@
 # Repository privacy cleanup
 
 The repository is private. Personal commit email metadata and machine-specific
-home-directory paths are being removed from its reachable history at the
+home-directory paths have been removed from its published branch/tag history at the
 owner's request. Commit authorship uses the account's GitHub no-reply identity.
 Future report provenance uses repository-relative source labels; external
 sources expose only their basenames.
@@ -32,3 +32,14 @@ GitHub's server-side process. See [GitHub's sensitive-data removal guidance](htt
 Final cleanup counts and fresh hosted verification belong in the roadmap. No
 personal email values, local source paths or private support-request contents
 are included in this document.
+
+Verification on the cleaned release:
+
+- All 46 pre-cleanup commits were rewritten, with no-reply author and committer identities.
+- A fresh clone from GitHub passed the branch/tag/HEAD audit: zero personal identities and zero home-directory text/gzip findings.
+- All 85 legacy Actions records retaining personal email metadata were deleted; the API reports zero remaining email-bearing run records.
+- Fresh [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47583078150) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47583077998) passed, including 441 functional tests and the historical-result acceptance checks.
+- GitHub still serves a pre-rewrite commit through its commit API. The server-side cache purge remains outstanding; the sanitized Support request is stored outside the repository.
+
+The cleanup does not claim control over other clones, downloads, local tool
+snapshots, protected offline backups or GitHub's retained server objects.
