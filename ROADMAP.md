@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–5 remain verified. The user retired Milestone 6's video, which has been deleted along with its tooling. The user chose a keyless historical sportsbook viewer: the default application now reads the attributed July 13, 2026 archive, preserves original prices/timestamps and exposes a paused replay clock. Optional current NBA odds configuration remains available for DraftKings, FanDuel, BetMGM and BetRivers, but live HTTP is unverified without a key. The 15-book latency measurements remain synthetic; historical coverage is measured separately. Historical-viewer local acceptance is passing; final hosted verification is in progress.
+**Status as of December 4, 2026.** Milestones 0–5 remain verified. The user retired Milestone 6's video, which has been deleted along with its tooling. The user chose a keyless historical sportsbook viewer: the default application now reads the attributed July 13, 2026 archive, preserves original prices/timestamps and exposes a paused replay clock. Optional current NBA odds configuration remains available for DraftKings, FanDuel, BetMGM and BetRivers, but live HTTP is unverified without a key. The 15-book latency measurements remain synthetic; historical coverage is measured separately. The keyless historical viewer is complete, with local and hosted acceptance passing on d91b8da.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -66,7 +66,7 @@ active deliverable.
 ## Actual sportsbook feed follow-up
 
 - [x] Replace the fictional production feed with a concrete real-bookmaker configuration, remove the retired video, and preserve metadata and pregame expiry through storage/API/dashboard. Show missing-key setup without inventing quotes; verify regressions in an isolated synthetic test stack.
-- [ ] Ship the user-selected keyless historical viewer with original quote timestamps, independent replay seeking, source attribution, sportsbook prices and paper stakes; verify availability/expiry, mobile/keyboard behavior and hosted CI.
+- [x] Ship the user-selected keyless historical viewer with original quote timestamps, independent replay seeking, source attribution, sportsbook prices and paper stakes; verify availability/expiry, mobile/keyboard behavior and hosted CI.
 
 Optional future live activation needs a privately supplied provider key and separately measured returned event/book/quote coverage. It is not required for the user-selected historical viewer. Configured book counts and mocked tests are not observed live coverage.
 
@@ -134,6 +134,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | User selected the keyless historical sportsbook viewer; default mode now reads the included archive. | Local 358 functional/eight browser checks pass. Thirteen independently selectable replay times match all 104 frozen backtest detections, with unchanged original prices/timestamps and 120-second modeled freshness. Default board has 48 quotes, nine fresh books and 52 alternative assignments. Attribution, historical labels, raw price inspection and paper assumptions are visible. Final UI acceptance, UTC quote labels and isolated Compose recovery pass. Hosted acceptance is pending publication. |
 
+| 2026-12-04 | Published and verified the keyless historical viewer on d91b8da. | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404) all passed, including 358 functional and eight browser checks. Final screenshots, golden scan counts and verification metadata are in artifacts/historical-viewer. The retired-demo follow-up and user-selected historical viewer are complete; optional current odds remain unverified without a key. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -160,4 +162,6 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Portfolio video | Retired and deleted at the user’s request. No active video deliverable. |
 | Actual sportsbook configuration | Local 353 functional/five browser checks and real Compose recovery pass. Setup screenshot, public metadata and synthetic acceptance results are scoped in artifacts/live-feed/README.md. Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47472250116), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47472250172) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47472250154) passed for 34c7bfa; configured books are not observed live coverage. |
 
-**Next action.** Publish the verified historical viewer and verify hosted CI. No credentials are needed for this chosen mode.
+| Keyless historical viewer | Complete on d91b8da. Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404) passed. Thirteen historical ticks reproduce the frozen backtest; 358 functional/eight browser checks and real stream recovery pass. Attribution, explicit recording date, independent seeking and paper assumptions are visible. Evidence: artifacts/historical-viewer. |
+
+**Next action.** No required work remains for the requested keyless historical viewer. Optional current sportsbook activation would need a privately supplied provider key and separate live coverage verification.

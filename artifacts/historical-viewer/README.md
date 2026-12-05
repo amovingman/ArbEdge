@@ -41,4 +41,5 @@ visible keyboard focus, readable prices and accessible replay controls. The
 52 assignments make a long opportunity table; filters and price inspection remain
 available. No further visual changes are pending.
 
-Hosted release evidence will be recorded after publication.
+Hosted release d91b8dacdb21b8126d77b7d55599992564219cba passed
+[Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404). Machine-readable run URLs and conclusions are in `verification.json`.

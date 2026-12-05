@@ -13,5 +13,25 @@
   "browser_tests_passed": 8,
   "frozen_backtest_detections_reproduced": 104,
   "provider_http_verified": false,
-  "hosted_verification": "pending"
+  "hosted_verification": [
+    {
+      "name": "Quality",
+      "id": 47473648397,
+      "conclusion": "success",
+      "url": "https://github.com/amovingman/ArbEdge/actions/runs/47473648397"
+    },
+    {
+      "name": "Compose acceptance",
+      "id": 47473648365,
+      "conclusion": "success",
+      "url": "https://github.com/amovingman/ArbEdge/actions/runs/47473648365"
+    },
+    {
+      "name": "Performance and historical replay",
+      "id": 47473648404,
+      "conclusion": "success",
+      "url": "https://github.com/amovingman/ArbEdge/actions/runs/47473648404"
+    }
+  ],
+  "implementation_revision": "d91b8dacdb21b8126d77b7d55599992564219cba"
 }
