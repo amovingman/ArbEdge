@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "minimum_validation_trades": 20,
+  "minimum_valid_bootstrap_fraction": "0.95",
+  "retention_rule": "Conservatively require the variant's minimum seed trade count to reach half the baseline's maximum seed trade count, guaranteeing the coverage floor for every paired seed.",
+  "validation_acceptance": "No retuning: promote the development-selected controls only if every seed has at least 20 validation trades, retains at least 50% of baseline trades, has higher mean turnover ROI, and the paired event/seed bootstrap 95% interval lower bound is strictly above zero. Otherwise test the unchanged baseline.",
+  "capture_gating": "Partition events by official first pitch; use only captures within the same chronological cohort. Reset bankroll and confirmation state for each cohort and seed.",
+  "uncertainty_method": "Each replicate selects one common execution seed uniformly and resamples matched events with replacement, including zero-trade events. Compute the paired turnover ROI difference. Report undefined differences and zero-turnover replicates; this is conditional on recorded prices and the modeled execution scenarios, not real fill uncertainty.",
+  "bootstrap_seed": 1729,
+  "test_lock": "Freeze controls after validation and before evaluating any test seed. Never choose parameters, fees, seeds or entry windows using test returns.",
+  "solver_floor": "Reject allocations below the net return floor after fees and stake rounding. Rejection of the allocator's leading plan does not retry a lower-ranked plan within the same frame; future frames can be reconsidered.",
+  "confirmation_scope": "Require the same market, sportsbook assignment and decimal prices on consecutive minute-grid slots. Quote refreshes do not change that signature. This is an entry filter, not an estimate of execution success."
+}

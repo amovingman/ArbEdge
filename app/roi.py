@@ -92,8 +92,12 @@ class _Position:
 class PaperLedger:
     """No re-entry per event; pending stake principal stays locked until settlement."""
 
-    def __init__(self, mode: Literal["fixed_fraction", "fractional_kelly"], config: ComparisonConfig):
+    def __init__(self, mode: Literal["fixed_fraction", "fractional_kelly"], config: ComparisonConfig,
+                 *, minimum_net_return: Decimal = Decimal(0)):
+        if not minimum_net_return.is_finite() or not 0 <= minimum_net_return <= 1:
+            raise ValueError("Minimum net return must be finite and between zero and one")
         self.mode, self.config = mode, config
+        self.minimum_net_return = minimum_net_return
         self.cash = config.bankroll
         self.pending: dict[str, _Position] = {}
         self.entered: set[str] = set()
@@ -155,6 +159,7 @@ class PaperLedger:
                     <= timedelta(seconds=self.config.max_age_seconds) for leg in candidate.legs)
             and risk.success_probability * candidate.theoretical_return
             > (1 - risk.success_probability) * risk.failure_loss_fraction
+            and candidate.theoretical_return >= self.minimum_net_return
         ))
         if not eligible:
             return
@@ -177,7 +182,7 @@ class PaperLedger:
             expected = risk.success_probability * plan.worst_profit - (
                 (1 - risk.success_probability) * risk.failure_loss_fraction * plan.total_cost
             )
-            if expected <= 0:
+            if expected <= 0 or plan.worst_profit / plan.total_cost < self.minimum_net_return:
                 self.rejected_allocations += 1
                 continue
             if plan.total_cost > self.cash:

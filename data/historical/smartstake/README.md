@@ -51,8 +51,20 @@ returns are evaluated. `comparison-config.json` freezes the common bankroll,
 fee, solver, limit and risk settings. The earlier Milestone 7 week has already
 been inspected and is not reused as an untouched test set.
 
+`experiment-plan.json` fixes validation acceptance before inspecting these
+returns: at least 20 trades in every seed, conservative 50% trade retention,
+higher mean net turnover ROI, and a paired bootstrap lower bound above zero.
+It also fixes capture gating at cohort boundaries and the event/seed bootstrap.
+The four net-return floors (0/2/3/4%) and one/two-tick confirmations form eight
+development variants. Only the development winner can enter validation; failure
+retains neutral controls. Test returns never choose parameters. All variants
+and seeds are reported, including undefined ROI when no capital is deployed.
+The model uses the same fees, limits and execution assumptions for both sides.
+Higher return floors and persistence are hypotheses, not measured improvements.
+
 ```sh
 .venv/bin/python -m app.mlb_history fetch
 .venv/bin/python -m app.mlb_history prepare
 .venv/bin/python -m app.mlb_cache
+.venv/bin/python -m app.mlb_experiment
 ```

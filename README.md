@@ -167,6 +167,7 @@ changes are preserved; grid frames are not counted as new raw observations.
 make mlb-history-fetch    # about 496 MB, free; raw files stay outside Git/Docker
 make mlb-history-prepare  # official identity and score/timing matching
 make mlb-history-audit    # causal replay and price-only opportunity cache
+make mlb-roi-comparison   # frozen development selection, validation and untouched test
 ```
 
 Entry-selection controls and untouched-game evaluation are in progress under a

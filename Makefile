@@ -44,3 +44,7 @@ mlb-history-prepare:
 	$(PYTHON) -m app.mlb_history prepare
 mlb-history-audit:
 	$(PYTHON) -m app.mlb_cache
+
+.PHONY: mlb-roi-comparison
+mlb-roi-comparison:
+	$(PYTHON) -m app.mlb_experiment
