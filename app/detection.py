@@ -10,7 +10,7 @@ import numpy as np
 
 from app.candidates import ARB_TOLERANCE, Candidate, candidate_order
 from app.odds import eligible_quotes
-from app.schemas import MarketKey, Quote, Snapshot
+from app.schemas import Quote, Snapshot
 
 
 def scan(
@@ -27,34 +27,47 @@ def scan(
     quotes = eligible_quotes(snapshot.quotes, at=at, max_age=max_age)
     if snapshot.captured_at > at:
         raise ValueError("Snapshot is unavailable at scan time")
+    # Reuse identities only within this scan. Frozen MarketKey objects are often
+    # shared by many quotes; avoid Pydantic hashing and serialization per quote.
+    identities: dict[int, tuple] = {}
+    for quote in snapshot.quotes:
+        market = quote.market
+        if id(market) not in identities:
+            identities[id(market)] = (
+                market.event_id, market.market_type, market.period,
+                market.settlement_rules, market.line, market.outcome_ids,
+            )
     seen = set()
     for quote in snapshot.quotes:
-        identity = (quote.market, quote.sportsbook_id, quote.outcome_id)
+        identity = (identities[id(quote.market)], quote.sportsbook_id, quote.outcome_id)
         if identity in seen:
             raise ValueError("Duplicate quote identity in snapshot")
         seen.add(identity)
 
-    groups: dict[MarketKey, list[Quote]] = defaultdict(list)
+    groups: dict[tuple, list[Quote]] = defaultdict(list)
     for quote in quotes:
         if quote.observed_at <= snapshot.captured_at:
-            groups[quote.market].append(quote)
+            groups[identities[id(quote.market)]].append(quote)
     candidates: list[Candidate] = []
     with localcontext(Context(prec=50)):
         threshold = float(1 - ARB_TOLERANCE) + 8 * np.finfo(np.float64).eps
     for group in groups.values():
-        # A stable representative also handles equivalent Decimal line encodings.
-        group.sort(key=lambda quote: quote.model_dump_json())
-        market = group[0].market
+        # Quote JSON starts with market JSON. The smallest serialized market
+        # matches the oracle's representative, including equivalent line encodings.
+        representatives = {id(quote.market): quote.market for quote in group}
+        market = min(representatives.values(), key=lambda market: market.model_dump_json())
         books = sorted({quote.sportsbook_id for quote in group})
         book_indices = {book: index for index, book in enumerate(books)}
         outcome_indices = {outcome: index for index, outcome in enumerate(market.outcome_ids)}
         dimensions = len(market.outcome_ids)
         probabilities = np.full((dimensions, len(books)), np.inf)
         lookup: dict[tuple[int, int], Quote] = {}
-        for quote in group:
-            index = (outcome_indices[quote.outcome_id], book_indices[quote.sportsbook_id])
-            probabilities[index] = float(quote.implied_probability)
-            lookup[index] = quote
+        with localcontext(Context(prec=34)):
+            one = Decimal(1)
+            for quote in group:
+                index = (outcome_indices[quote.outcome_id], book_indices[quote.sportsbook_id])
+                probabilities[index] = float(one / quote.decimal_odds)
+                lookup[index] = quote
         if not np.all(np.any(np.isfinite(probabilities), axis=1)):
             continue
 

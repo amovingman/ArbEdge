@@ -40,3 +40,14 @@ Provider, durable persistence, stake optimization, and WebSocket delivery need
 separate labeled measurements. Do not add mocked provider timings to a live
 network claim. Historical coverage and results must be reported separately from
 these 15-book synthetic performance workloads.
+
+## Reference scan result
+
+Measured on Apple M3, 8 logical CPUs, 8 GiB RAM, macOS 15.6.1, Python 3.12.8, NumPy 2.5.5. `artifacts/milestone-5/benchmark.json` records source-tree hash and base revision; the measurement was taken with the implementation staged for its item commit. Timing does not include I/O, solver, cache or transport.
+
+| Workload | p50 ms | p95 ms | p99 ms | Candidates | Traced peak bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| dense | 90.651 | 153.862 | 164.604 | 718 | 6119788 |
+| sparse | 54.498 | 83.498 | 96.459 | 396 | 4617210 |
+
+Separate local component probes used 20 warmups and 200 repetitions on the fictional 14-quote demo. Recorded-file provider p95 0.074 ms; PostgreSQL transactional publish p95 13.851 ms; one-candidate LP/MILP allocation p95 31.806 ms; local WebSocket connection-to-initial-snapshot p95 8.777 ms. The socket server was the Milestone 4 Compose image; PostgreSQL ran in the isolated local Colima VM. These are separate boundaries, not an end-to-end sum or live HTTP measurement.

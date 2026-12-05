@@ -50,7 +50,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 5 · Benchmark and historical backtest
 
 - [x] Freeze a seeded benchmark workload with 1,000 unique event-market groups, split evenly between two-way and three-way markets, and 15 distinct simulated sportsbooks represented per group. Include a second sparse-quote workload. Record fixture hashes, optimizer settings where relevant, revision, machine, Python and NumPy versions, warmup, and repetitions.
-- [ ] Time the normalized-input-to-ranked-output scan loop with a monotonic clock, including grouping, vectorized enumeration, filtering, and result materialization. Report p50, p95, p99, peak memory, sportsbook and market counts, quote counts, and evaluated combinations. Use at least 20 warmup and 200 timed iterations for the release run. Measure provider, persistence, optimization, and WebSocket latencies separately.
+- [x] Time the normalized-input-to-ranked-output scan loop with a monotonic clock, including grouping, vectorized enumeration, filtering, and result materialization. Report p50, p95, p99, peak memory, sportsbook and market counts, quote counts, and evaluated combinations. Use at least 20 warmup and 200 timed iterations for the release run. Measure provider, persistence, optimization, and WebSocket latencies separately.
 - [ ] Replay a real historical dataset chronologically with a fixed scan cadence, freshness window, and execution assumptions. Use only quotes available at each replay time. Record dataset provenance and realized coverage, including per-market sportsbook coverage. Report raw detections, unique opportunity episodes, modeled feasible episodes, and duration and margin distributions. Deduplicate by market and leg sportsbooks over continuous observations, and report dataset cadence when interpreting episode duration.
 - [ ] Publish benchmark and replay commands, configurations, and machine-readable summaries. Label paper return and execution assumptions in the backtest. Leave the 15-book and below-200-ms portfolio claim pending until the measured evidence supports it, and identify the type of workload the claim describes.
 
@@ -106,6 +106,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Froze Milestone 5 dense and sparse synthetic workloads with exact hashes and per-market coverage. | Both contain 1,000 markets (500 of each shape) and 15 books per market. Dense covers 37,500 quotes/1,800,000 combinations; sparse covers 22,888/359,159. Four new workload/hash/oracle checks and 321 local functional tests pass; 18 service/browser tests await integration runs. Reference machine and release settings are recorded. |
 
+| 2026-12-04 | Completed Milestone 5 full-boundary scan benchmark and separate local component probes. | 20 warmups and 200 timed iterations on Apple M3: dense p95 153.862 ms and sparse p95 83.498 ms; all 718/396 candidates materialized and ranked. 339 functional tests pass with real PostgreSQL/Redis. Market identity/serialization reuse is local to each scan; scalar and boundary parity remain verified. Workload commit 8f06cb9 passed hosted Quality 47462211691 and Compose 47462211703. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -126,8 +128,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted [Quality run 47455563633](https://github.com/amovingman/ArbEdge/actions/runs/47455563633) passed for 595c1f4. |
 | Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted [Quality run 47457959937](https://github.com/amovingman/ArbEdge/actions/runs/47457959937) passed for 84c2d97. |
 | Milestone 4 Compose acceptance | Local release-container tests, four browser checks, replay-to-WebSocket, and service-recovery checks pass. Machine-readable evidence is in artifacts/milestone-4. Hosted [Quality run 47459247818](https://github.com/amovingman/ArbEdge/actions/runs/47459247818) and [Compose run 47459247902](https://github.com/amovingman/ArbEdge/actions/runs/47459247902) passed for release implementation 6dc73f8. The [hosted evidence artifact](https://github.com/amovingman/ArbEdge/actions/runs/47459247902/artifacts/15906483879) contains screenshots and acceptance results. |
-| Scan latency on 15-book benchmark | Pending |
+| Scan latency on 15-book benchmark | Reference Apple M3 release protocol passes: dense p95 153.862 ms, sparse p95 83.498 ms. Full raw timings, counts, memory and source hash: artifacts/milestone-5/benchmark.json. Separate recorded adapter/PostgreSQL/optimization/WebSocket probes: component-latencies.json. Live provider network unmeasured. |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Complete Milestone 5 full-boundary timing, detector optimization, and historical replay. The first dense exploratory scan took ~266 ms; release percentiles remain pending.
+**Next action.** Complete Milestone 5 real historical replay, reproducible reporting, and hosted performance smoke acceptance.

@@ -283,3 +283,21 @@ def test_custom_freshness_window_reaches_scan_cli(tmp_path):
         "replay", str(path),
     ], capture_output=True, text=True, check=True)
     assert len(json.loads(result.stdout)["candidates"]) == 1
+
+
+def test_equivalent_market_encodings_keep_oracle_serialization_with_unshared_objects():
+    from decimal import Decimal
+
+    from app.schemas import Quote
+
+    base = snapshot_with_prices(("2.1", "2.1", "3.1"))
+    quotes = tuple(Quote.model_validate({
+        **quote.model_dump(),
+        "market": {**quote.market.model_dump(), "line": Decimal(line)},
+    }) for quote, line in zip(base.quotes, ("0.50", "0.5", "0.500")))
+    snapshot = base.model_copy(update={"quotes": quotes})
+    expected = enumerate_arbitrage(snapshot, replay_at=snapshot.captured_at,
+                                   max_age=timedelta(seconds=60))
+    for ordered in (quotes, quotes[::-1]):
+        actual = scan(snapshot.model_copy(update={"quotes": ordered}), at=snapshot.captured_at)
+        assert [c.model_dump_json() for c in actual] == [c.model_dump_json() for c in expected]
