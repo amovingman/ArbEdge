@@ -1,0 +1,56 @@
+[
+  {
+    "id": "opening",
+    "start_seconds": 0.3,
+    "end_seconds": 5,
+    "rate": 170,
+    "text": "ArbEdge finds cross book price gaps, then checks the paper stakes.",
+    "duration_seconds": 4.128563,
+    "sha256": "e9f9b828751fe1a0e424241410332309c28dd9f9312fd004f7ccc91cc3c686d6"
+  },
+  {
+    "id": "stream",
+    "start_seconds": 5.4,
+    "end_seconds": 14,
+    "rate": 165,
+    "text": "Recorded odds enter one normalized market. WebSockets deliver ranked opportunities, with source and freshness visible.",
+    "duration_seconds": 6.9965,
+    "sha256": "c088bf89bb3e022e983900ecc910c07ad2e69cd1fca2d208075249c91f60aa34"
+  },
+  {
+    "id": "stakes",
+    "start_seconds": 14.4,
+    "end_seconds": 26,
+    "rate": 155,
+    "text": "This three way market covers every outcome. The optimizer splits a hundred unit budget, then checks profit after stake increments.",
+    "duration_seconds": 8.44825,
+    "sha256": "a72d2f6ff38f04553789c28845bddea50d69fea41febe0c483d898cfec69485b"
+  },
+  {
+    "id": "benchmark",
+    "start_seconds": 26.4,
+    "end_seconds": 38,
+    "rate": 175,
+    "text": "Across fifteen simulated books and one thousand markets, the complete scan measured one hundred forty six milliseconds at the ninety fifth percentile, on Apple M three.",
+    "duration_seconds": 10.050875,
+    "sha256": "2da10eebe7f1116fc3341f76af2804d0a2a3fe20281304b3d4de56fdb421373e"
+  },
+  {
+    "id": "history",
+    "start_seconds": 38.4,
+    "end_seconds": 48,
+    "rate": 170,
+    "text": "A separate historical sample yielded fifty two episodes, with fifty feasible under explicit paper assumptions. Actual lifetimes and returns are unknown.",
+    "duration_seconds": 9.238229,
+    "sha256": "e931c1f1ed969d2655b3a2eddac3c7ae27b557a3e064180670e9c8663889eb19"
+  },
+  {
+    "id": "closing",
+    "start_seconds": 48.4,
+    "end_seconds": 54,
+    "rate": 165,
+    "text": "Run the replay, reproduce the benchmark, and inspect the evidence in the repository.",
+    "duration_seconds": 5.010958,
+    "sha256": "cceea738afaf573d428d3c66d9b3a7ec472555588ea67cf5b1f443eed3c4dd4d"
+  }
+]

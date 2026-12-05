@@ -59,7 +59,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 6 · Portfolio demo and release
 
 - [x] Capture the dashboard during replay. Storyboard a 45–60 second demo showing the quote stream, one two-way or three-way detection, the stake breakdown, and the measured benchmark and backtest results.
-- [ ] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
+- [x] Edit the demo in Remotion using code for timing, transitions, captions, and data overlays. Review the rendered frames and audio, then export a 1080p MP4 with readable captions. [Remotion Agent Skills](https://www.remotion.dev/docs/agents/skills)
 - [ ] Prepare the README quickstart, dashboard screenshots, linked benchmark and backtest artifacts, and demo video. Use the verified metrics in the portfolio bullet and identify which figures came from the benchmark and historical replay.
 
 **Acceptance.** A reviewer can replay the sample, reproduce the benchmark, inspect the methodology and measured results, and watch a demo that matches the released software.
@@ -116,6 +116,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 6 replay capture and 54-second storyboard. | Captured 23.43 seconds from the real fictional replay dashboard, revisions 460–463, three-way/two-way/history screenshots, and the selected Eastport stake panel. No browser page errors. File hashes, source labels and storyboard are recorded under artifacts/milestone-6 and app/video/public/capture. Remotion 4.0.548 is installed and Studio preview opened. |
 
+| 2026-12-04 | Completed Milestone 6 Remotion edit and local 1080p MP4 acceptance. | 54-second H.264/AAC render, 1,620 frames, 17 cut/scene review captures, independent scene renders, and decoded audio level/timing checks pass. Fresh npm lock install, TypeScript/ESLint, metric/stake/caption/narration integrity checks, and zero-vulnerability audit pass. Capture item 4356b77 passed hosted Quality, Compose and Performance/replay. Hosted video rendering is included for release verification. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -139,6 +141,6 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Scan latency on 15-book benchmark | Reference Apple M3 release protocol passes: dense p95 145.970 ms, sparse p95 83.897 ms. Full raw timings, counts, memory and source hash: artifacts/milestone-5/benchmark.json. Separate recorded adapter/PostgreSQL/optimization/WebSocket probes: component-latencies.json. Live provider network unmeasured. |
 | Historical data coverage and opportunity counts | Pinned SharpAPI CC BY 4.0 sample: 2 three-way markets, 60 accepted quotes, 11 books overall/10 per market, maximum 9 simultaneously fresh. 104 detections → 52 episodes → 50 modeled feasible. Full provenance, exclusions, scan coverage and assumptions: data/historical/sharpapi and artifacts/milestone-5/backtest.json. Static capture cannot measure actual durations or returns. |
 | Milestone 5 release | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47463320752), [Compose acceptance](https://github.com/amovingman/ArbEdge/actions/runs/47463320857), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47463320754) passed on 83976fb. Reference timing uses that clean revision; short hosted timing is diagnostic, with no latency threshold. |
-| Dashboard acceptance and rendered video | Dashboard verified under Milestone 4; Milestone 6 video pending. |
+| Dashboard acceptance and rendered video | Milestone 6 local video acceptance passes: artifacts/milestone-6/arbedge-demo.mp4, review.md, media-probe.json, audio-review.json and scene/cut PNGs. Hosted video render and final portfolio README acceptance pending. |
 
-**Next action.** Complete Milestone 6 replay footage/storyboard, Remotion 1080p demo, and portfolio release documentation.
+**Next action.** Finish Milestone 6 portfolio README/statement and verify hosted full-video render plus release workflows.
