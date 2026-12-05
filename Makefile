@@ -29,8 +29,10 @@ backtest:
 component-latencies:
 	$(PYTHON) -m app.latencies --output artifacts/milestone-5/component-latencies.json
 
-.PHONY: history-fetch history-audit
+.PHONY: history-fetch history-audit roi-comparison
 history-fetch:
 	$(PYTHON) -m app.history_data fetch
 history-audit:
 	$(PYTHON) -m app.history_data audit
+roi-comparison:
+	$(PYTHON) -m app.roi_backtest

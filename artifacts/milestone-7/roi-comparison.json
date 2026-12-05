@@ -1,0 +1,3806 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "schema_version": 1,
+    "evaluation_split_at": "2026-10-23T04:00:00Z",
+    "settlement_delay_seconds": 14400,
+    "bootstrap_repetitions": 2000,
+    "comparison": {
+      "bankroll": "10000",
+      "execution": {
+        "success_probability": "0.99",
+        "failure_loss_fraction": "1"
+      },
+      "kelly_fraction": "0.25",
+      "fixed_fraction": "0.01",
+      "per_event_fraction": "0.02",
+      "aggregate_fraction": "0.10",
+      "terms": {
+        "min_stake": "1",
+        "max_stake": "1000",
+        "max_total_stake": "2000",
+        "stake_increment": "0.01",
+        "commission_rate": "0",
+        "stake_fee_rate": "0.001"
+      },
+      "max_age_seconds": 120,
+      "execution_delay_seconds": 1,
+      "seed": 1729
+    }
+  },
+  "scenarios": {
+    "primary": {
+      "early_period": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "0.99",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 2880,
+        "market_snapshots_scanned": 6673,
+        "packets_with_candidates": 14,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10003.95010",
+            "ending_equity": "10003.95010",
+            "profit": "3.95010",
+            "total_cost_turnover": "99.99990",
+            "stake_principal_turnover": "99.90",
+            "stake_fees": "0.09990",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "3.9501039501039501039501039501039501039501039501040",
+            "bankroll_return_percent": "0.03950100",
+            "max_drawdown_percent": "0.00099900",
+            "peak_reserved_principal": "99.90",
+            "rejected_allocations": 1,
+            "trades": [
+              {
+                "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                "entered_at": "2026-10-22T23:02:50.925960+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T23:02:50.925960+00:00",
+                  "2026-10-22T23:02:50.925960+00:00"
+                ],
+                "stakes": [
+                  "85.05",
+                  "14.85"
+                ],
+                "cost": "99.99990",
+                "stake_principal": "99.90",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "103.95000",
+                "profit": "3.95010"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-22T23:02:50.925960+00:00",
+                "cash": "9900.00010",
+                "reserved_principal": "99.90",
+                "equity": "9999.90010"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "10003.95010",
+                "reserved_principal": "0",
+                "equity": "10003.95010"
+              }
+            ]
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10007.90020",
+            "ending_equity": "10007.90020",
+            "profit": "7.90020",
+            "total_cost_turnover": "199.99980",
+            "stake_principal_turnover": "199.80",
+            "stake_fees": "0.19980",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "3.9501039501039501039501039501039501039501039501040",
+            "bankroll_return_percent": "0.07900200",
+            "max_drawdown_percent": "0.00199800",
+            "peak_reserved_principal": "199.80",
+            "rejected_allocations": 1,
+            "trades": [
+              {
+                "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                "entered_at": "2026-10-22T23:02:50.925960+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T23:02:50.925960+00:00",
+                  "2026-10-22T23:02:50.925960+00:00"
+                ],
+                "stakes": [
+                  "170.10",
+                  "29.70"
+                ],
+                "cost": "199.99980",
+                "stake_principal": "199.80",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "207.90000",
+                "profit": "7.90020"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-22T23:02:50.925960+00:00",
+                "cash": "9800.00020",
+                "reserved_principal": "199.80",
+                "equity": "9999.80020"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "10007.90020",
+                "reserved_principal": "0",
+                "equity": "10007.90020"
+              }
+            ]
+          }
+        },
+        "roi_difference": {
+          "percentage_points": "0E-49",
+          "relative_improvement_percent": "0",
+          "reason": null
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 76,
+          "quote_rows": 146739,
+          "first_capture": "2026-10-19T04:00:25.874512+00:00",
+          "last_capture": "2026-10-23T02:07:18.576788+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 76,
+          "traded_event_count": 1,
+          "repetitions": 2000,
+          "valid_replicates": 1252,
+          "zero_turnover_replicates": 748,
+          "roi_difference_percentage_points_95_interval": [
+            0.0,
+            0.0
+          ],
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      },
+      "later_holdout": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "0.99",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 3240,
+        "market_snapshots_scanned": 7498,
+        "packets_with_candidates": 28,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10011.98455000000000000000000000000003468",
+            "ending_equity": "10011.98455000000000000000000000000003468",
+            "profit": "11.98455000000000000000000000000003468",
+            "total_cost_turnover": "399.74935",
+            "stake_principal_turnover": "399.35",
+            "stake_fees": "0.39935",
+            "trade_count": 4,
+            "open_positions": 0,
+            "roi_percent": "2.9980161318586259114617697314579835289288150187111",
+            "bankroll_return_percent": "0.119845500000000000000000000000000346800",
+            "max_drawdown_percent": "0.002994400",
+            "peak_reserved_principal": "299.44",
+            "rejected_allocations": 1,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                "entered_at": "2026-10-23T23:07:35.409528+00:00",
+                "settled_at": "2026-10-24T03:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T23:07:35.409528+00:00",
+                  "2026-10-23T23:07:35.409528+00:00"
+                ],
+                "stakes": [
+                  "47.94",
+                  "51.81"
+                ],
+                "cost": "99.84975",
+                "stake_principal": "99.75",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "101.15340",
+                "profit": "1.30365"
+              },
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "51.01",
+                  "48.89"
+                ],
+                "cost": "99.99990",
+                "stake_principal": "99.90",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "106.09130",
+                "profit": "6.09140"
+              },
+              {
+                "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                "entered_at": "2026-10-23T15:00:35.566244+00:00",
+                "settled_at": "2026-10-24T06:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T15:00:35.566244+00:00",
+                  "2026-10-23T15:00:35.566244+00:00"
+                ],
+                "stakes": [
+                  "82.62",
+                  "17.17"
+                ],
+                "cost": "99.88979",
+                "stake_principal": "99.79",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "103.02000000000000000000000000000003468",
+                "profit": "3.13021000000000000000000000000003468"
+              },
+              {
+                "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                "entered_at": "2026-10-24T21:34:39.868160+00:00",
+                "settled_at": "2026-10-25T01:38:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                  "market_type": "total",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": "3.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T21:34:39.868160+00:00",
+                  "2026-10-24T21:34:39.868160+00:00"
+                ],
+                "stakes": [
+                  "53.15",
+                  "46.76"
+                ],
+                "cost": "100.00991",
+                "stake_principal": "99.91",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "101.46920",
+                "profit": "1.45929"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9900.00010",
+                "reserved_principal": "99.90",
+                "equity": "9999.90010"
+              },
+              {
+                "at": "2026-10-23T15:00:35.566244+00:00",
+                "cash": "9800.11031",
+                "reserved_principal": "199.69",
+                "equity": "9999.80031"
+              },
+              {
+                "at": "2026-10-23T23:07:35.409528+00:00",
+                "cash": "9700.26056",
+                "reserved_principal": "299.44",
+                "equity": "9999.70056"
+              },
+              {
+                "at": "2026-10-24T03:10:00+00:00",
+                "cash": "9801.41396",
+                "reserved_principal": "199.69",
+                "equity": "10001.10396"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "9907.50526",
+                "reserved_principal": "99.79",
+                "equity": "10007.29526"
+              },
+              {
+                "at": "2026-10-24T06:10:00+00:00",
+                "cash": "10010.52526000000000000000000000000003468",
+                "reserved_principal": "0",
+                "equity": "10010.52526000000000000000000000000003468"
+              },
+              {
+                "at": "2026-10-24T21:34:39.868160+00:00",
+                "cash": "9910.51535000000000000000000000000003468",
+                "reserved_principal": "99.91",
+                "equity": "10010.42535000000000000000000000000003468"
+              },
+              {
+                "at": "2026-10-25T01:38:00+00:00",
+                "cash": "10011.98455000000000000000000000000003468",
+                "reserved_principal": "0",
+                "equity": "10011.98455000000000000000000000000003468"
+              }
+            ]
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10023.98995790123456790123456790123463732",
+            "ending_equity": "10023.98995790123456790123456790123463732",
+            "profit": "23.98995790123456790123456790123463732",
+            "total_cost_turnover": "800.20941",
+            "stake_principal_turnover": "799.41",
+            "stake_fees": "0.79941",
+            "trade_count": 4,
+            "open_positions": 0,
+            "roi_percent": "2.9979599841539688843742249795881102322953187966135",
+            "bankroll_return_percent": "0.239899579012345679012345679012346373200",
+            "max_drawdown_percent": "0.005992900",
+            "peak_reserved_principal": "599.29",
+            "rejected_allocations": 1,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                "entered_at": "2026-10-23T23:07:35.409528+00:00",
+                "settled_at": "2026-10-24T03:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T23:07:35.409528+00:00",
+                  "2026-10-23T23:07:35.409528+00:00"
+                ],
+                "stakes": [
+                  "96.00",
+                  "103.75"
+                ],
+                "cost": "199.94975",
+                "stake_principal": "199.75",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "202.56000",
+                "profit": "2.61025"
+              },
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "102.01",
+                  "97.78"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "212.18260",
+                "profit": "12.19281"
+              },
+              {
+                "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                "entered_at": "2026-10-23T15:00:35.566244+00:00",
+                "settled_at": "2026-10-24T06:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T15:00:35.566244+00:00",
+                  "2026-10-23T15:00:35.566244+00:00"
+                ],
+                "stakes": [
+                  "165.38",
+                  "34.37"
+                ],
+                "cost": "199.94975",
+                "stake_principal": "199.75",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "206.21456790123456790123456790123463732",
+                "profit": "6.26481790123456790123456790123463732"
+              },
+              {
+                "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                "entered_at": "2026-10-24T21:34:39.868160+00:00",
+                "settled_at": "2026-10-25T01:38:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                  "market_type": "total",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": "3.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T21:34:39.868160+00:00",
+                  "2026-10-24T21:34:39.868160+00:00"
+                ],
+                "stakes": [
+                  "106.46",
+                  "93.66"
+                ],
+                "cost": "200.32012",
+                "stake_principal": "200.12",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "203.24220",
+                "profit": "2.92208"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-10-23T15:00:35.566244+00:00",
+                "cash": "9600.06046",
+                "reserved_principal": "399.54",
+                "equity": "9999.60046"
+              },
+              {
+                "at": "2026-10-23T23:07:35.409528+00:00",
+                "cash": "9400.11071",
+                "reserved_principal": "599.29",
+                "equity": "9999.40071"
+              },
+              {
+                "at": "2026-10-24T03:10:00+00:00",
+                "cash": "9602.67071",
+                "reserved_principal": "399.54",
+                "equity": "10002.21071"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "9814.85331",
+                "reserved_principal": "199.75",
+                "equity": "10014.60331"
+              },
+              {
+                "at": "2026-10-24T06:10:00+00:00",
+                "cash": "10021.06787790123456790123456790123463732",
+                "reserved_principal": "0",
+                "equity": "10021.06787790123456790123456790123463732"
+              },
+              {
+                "at": "2026-10-24T21:34:39.868160+00:00",
+                "cash": "9820.74775790123456790123456790123463732",
+                "reserved_principal": "200.12",
+                "equity": "10020.86775790123456790123456790123463732"
+              },
+              {
+                "at": "2026-10-25T01:38:00+00:00",
+                "cash": "10023.98995790123456790123456790123463732",
+                "reserved_principal": "0",
+                "equity": "10023.98995790123456790123456790123463732"
+              }
+            ]
+          }
+        },
+        "roi_difference": {
+          "percentage_points": "-0.0000561477046570270875447518698732966334962220976",
+          "relative_improvement_percent": "-0.0018728286369232512842290829353738644043878061731881",
+          "reason": null
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 116,
+          "quote_rows": 169631,
+          "first_capture": "2026-10-23T04:00:31.633140+00:00",
+          "last_capture": "2026-10-26T02:07:01.176411+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 116,
+          "traded_event_count": 4,
+          "repetitions": 2000,
+          "valid_replicates": 1964,
+          "zero_turnover_replicates": 36,
+          "roi_difference_percentage_points_95_interval": [
+            -0.0007108610762251912,
+            0.00531014595782562
+          ],
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      }
+    },
+    "complete_execution": {
+      "early_period": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "1",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 2880,
+        "market_snapshots_scanned": 6673,
+        "packets_with_candidates": 14,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10007.49475996791146631819278121847206230",
+            "ending_equity": "10007.49475996791146631819278121847206230",
+            "profit": "7.49475996791146631819278121847206230",
+            "total_cost_turnover": "1098.63754",
+            "stake_principal_turnover": "1097.54",
+            "stake_fees": "1.09754",
+            "trade_count": 11,
+            "open_positions": 0,
+            "roi_percent": "0.68218677180023052172355053682873992272282995172366",
+            "bankroll_return_percent": "0.07494759967911466318192781218472062300",
+            "max_drawdown_percent": "0.003993900",
+            "peak_reserved_principal": "399.48",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-2026-10-19-clevelandguardians-tampabayrays",
+                "entered_at": "2026-10-19T15:00:20.795565+00:00",
+                "settled_at": "2026-10-20T04:10:00+00:00",
+                "market": {
+                  "event_id": "mlb-2026-10-19-clevelandguardians-tampabayrays",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betrivers"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T15:00:20.795565+00:00",
+                  "2026-10-19T15:00:20.795565+00:00"
+                ],
+                "stakes": [
+                  "42.02",
+                  "57.81"
+                ],
+                "cost": "99.92983",
+                "stake_principal": "99.83",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.00708029197080291970802919708027467",
+                "profit": "0.07725029197080291970802919708027467"
+              },
+              {
+                "event_id": "champions-league-2026-10-20-fenerbahce-slaviapraha",
+                "entered_at": "2026-10-20T16:00:45.399693+00:00",
+                "settled_at": "2026-10-20T20:45:00+00:00",
+                "market": {
+                  "event_id": "champions-league-2026-10-20-fenerbahce-slaviapraha",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "betonlineag",
+                  "betonlineag",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-20T16:00:45.399693+00:00",
+                  "2026-10-20T16:00:45.399693+00:00",
+                  "2026-10-20T16:00:45.399693+00:00"
+                ],
+                "stakes": [
+                  "14.41",
+                  "19.12",
+                  "65.72"
+                ],
+                "cost": "99.34925",
+                "stake_principal": "99.25",
+                "execution_success": true,
+                "winning_outcome": "draw",
+                "payout": "99.42400",
+                "profit": "0.07475"
+              },
+              {
+                "event_id": "nhl-2026-10-20-columbusbluejackets-torontomapleleafs",
+                "entered_at": "2026-10-20T23:06:06.533821+00:00",
+                "settled_at": "2026-10-21T03:10:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-20-columbusbluejackets-torontomapleleafs",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "6.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "betonlineag",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-20T23:06:06.533821+00:00",
+                  "2026-10-20T23:06:06.533821+00:00"
+                ],
+                "stakes": [
+                  "46.93",
+                  "52.81"
+                ],
+                "cost": "99.83974",
+                "stake_principal": "99.74",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "99.96090",
+                "profit": "0.12116"
+              },
+              {
+                "event_id": "college-football-2026-10-20-marshallthunderingherd-southalabamajaguars",
+                "entered_at": "2026-10-19T14:00:35.237430+00:00",
+                "settled_at": "2026-10-21T03:35:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-20-marshallthunderingherd-southalabamajaguars",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T14:00:35.237430+00:00",
+                  "2026-10-19T14:00:35.237430+00:00"
+                ],
+                "stakes": [
+                  "57.82",
+                  "42.07"
+                ],
+                "cost": "99.98989",
+                "stake_principal": "99.89",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.96800",
+                "profit": "0.97811"
+              },
+              {
+                "event_id": "champions-league-2026-10-21-lask-sportinglisbon",
+                "entered_at": "2026-10-21T18:57:46.877836+00:00",
+                "settled_at": "2026-10-21T23:00:00+00:00",
+                "market": {
+                  "event_id": "champions-league-2026-10-21-lask-sportinglisbon",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "pinnacle",
+                  "bovada"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T18:57:46.877836+00:00",
+                  "2026-10-21T18:57:46.877836+00:00",
+                  "2026-10-21T18:57:46.877836+00:00"
+                ],
+                "stakes": [
+                  "10.89",
+                  "16.15",
+                  "72.58"
+                ],
+                "cost": "99.71962",
+                "stake_principal": "99.62",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "99.97020",
+                "profit": "0.25058"
+              },
+              {
+                "event_id": "mls-2026-10-21-dcunited-fccincinnati",
+                "entered_at": "2026-10-21T23:13:45.458483+00:00",
+                "settled_at": "2026-10-22T03:14:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-21-dcunited-fccincinnati",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betonlineag",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T23:13:45.458483+00:00",
+                  "2026-10-21T23:13:45.458483+00:00",
+                  "2026-10-21T23:13:45.458483+00:00"
+                ],
+                "stakes": [
+                  "18.93",
+                  "19.18",
+                  "61.73"
+                ],
+                "cost": "99.93984",
+                "stake_principal": "99.84",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.31125",
+                "profit": "0.37141"
+              },
+              {
+                "event_id": "nba-2026-10-21-milwaukeebucks-washingtonwizards",
+                "entered_at": "2026-10-21T23:15:45.658066+00:00",
+                "settled_at": "2026-10-22T03:16:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-21-milwaukeebucks-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "lowvig",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T23:15:45.658066+00:00",
+                  "2026-10-21T23:15:45.658066+00:00"
+                ],
+                "stakes": [
+                  "39.86",
+                  "60.03"
+                ],
+                "cost": "99.98989",
+                "stake_principal": "99.89",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.05000000000000000000000000000002001",
+                "profit": "0.06011000000000000000000000000002001"
+              },
+              {
+                "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                "entered_at": "2026-10-22T23:02:50.925960+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T23:02:50.925960+00:00",
+                  "2026-10-22T23:02:50.925960+00:00"
+                ],
+                "stakes": [
+                  "85.05",
+                  "14.85"
+                ],
+                "cost": "99.99990",
+                "stake_principal": "99.90",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "103.95000",
+                "profit": "3.95010"
+              },
+              {
+                "event_id": "college-football-2026-10-22-kennesawstateowls-libertyflames",
+                "entered_at": "2026-10-19T16:00:29.961102+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-kennesawstateowls-libertyflames",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "50.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "hardrockbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T16:00:29.961102+00:00",
+                  "2026-10-19T16:00:29.961102+00:00"
+                ],
+                "stakes": [
+                  "46.65",
+                  "53.21"
+                ],
+                "cost": "99.95986",
+                "stake_principal": "99.86",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "100.29849557522123893805309734513276314",
+                "profit": "0.33863557522123893805309734513276314"
+              },
+              {
+                "event_id": "nhl-2026-10-22-losangeleskings-newyorkislanders",
+                "entered_at": "2026-10-22T18:00:49.271883+00:00",
+                "settled_at": "2026-10-23T03:40:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-22-losangeleskings-newyorkislanders",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "5.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T18:00:49.271883+00:00",
+                  "2026-10-22T18:00:49.271883+00:00"
+                ],
+                "stakes": [
+                  "49.46",
+                  "50.45"
+                ],
+                "cost": "100.00991",
+                "stake_principal": "99.91",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "100.90000",
+                "profit": "0.89009"
+              },
+              {
+                "event_id": "nba-2026-10-22-denvernuggets-oklahomacitythunder",
+                "entered_at": "2026-10-19T16:00:25.973475+00:00",
+                "settled_at": "2026-10-23T05:50:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-22-denvernuggets-oklahomacitythunder",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T16:00:25.973475+00:00",
+                  "2026-10-19T16:00:25.973475+00:00"
+                ],
+                "stakes": [
+                  "26.05",
+                  "73.76"
+                ],
+                "cost": "99.90981",
+                "stake_principal": "99.81",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.29237410071942446043165467625900448",
+                "profit": "0.38256410071942446043165467625900448"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-19T14:00:35.237430+00:00",
+                "cash": "9900.01011",
+                "reserved_principal": "99.89",
+                "equity": "9999.90011"
+              },
+              {
+                "at": "2026-10-19T15:00:20.795565+00:00",
+                "cash": "9800.08028",
+                "reserved_principal": "199.72",
+                "equity": "9999.80028"
+              },
+              {
+                "at": "2026-10-19T16:00:25.973475+00:00",
+                "cash": "9700.17047",
+                "reserved_principal": "299.53",
+                "equity": "9999.70047"
+              },
+              {
+                "at": "2026-10-19T16:00:29.961102+00:00",
+                "cash": "9600.21061",
+                "reserved_principal": "399.39",
+                "equity": "9999.60061"
+              },
+              {
+                "at": "2026-10-20T04:10:00+00:00",
+                "cash": "9700.21769029197080291970802919708027467",
+                "reserved_principal": "299.56",
+                "equity": "9999.77769029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-20T16:00:45.399693+00:00",
+                "cash": "9600.86844029197080291970802919708027467",
+                "reserved_principal": "398.81",
+                "equity": "9999.67844029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-20T20:45:00+00:00",
+                "cash": "9700.29244029197080291970802919708027467",
+                "reserved_principal": "299.56",
+                "equity": "9999.85244029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-20T23:06:06.533821+00:00",
+                "cash": "9600.45270029197080291970802919708027467",
+                "reserved_principal": "399.30",
+                "equity": "9999.75270029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T03:10:00+00:00",
+                "cash": "9700.41360029197080291970802919708027467",
+                "reserved_principal": "299.56",
+                "equity": "9999.97360029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T03:35:00+00:00",
+                "cash": "9801.38160029197080291970802919708027467",
+                "reserved_principal": "199.67",
+                "equity": "10001.05160029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T18:57:46.877836+00:00",
+                "cash": "9701.66198029197080291970802919708027467",
+                "reserved_principal": "299.29",
+                "equity": "10000.95198029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T23:00:00+00:00",
+                "cash": "9801.63218029197080291970802919708027467",
+                "reserved_principal": "199.67",
+                "equity": "10001.30218029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T23:13:45.458483+00:00",
+                "cash": "9701.69234029197080291970802919708027467",
+                "reserved_principal": "299.51",
+                "equity": "10001.20234029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-21T23:15:45.658066+00:00",
+                "cash": "9601.70245029197080291970802919708027467",
+                "reserved_principal": "399.40",
+                "equity": "10001.10245029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-22T03:14:00+00:00",
+                "cash": "9702.01370029197080291970802919708027467",
+                "reserved_principal": "299.56",
+                "equity": "10001.57370029197080291970802919708027467"
+              },
+              {
+                "at": "2026-10-22T03:16:00+00:00",
+                "cash": "9802.06370029197080291970802919708029468",
+                "reserved_principal": "199.67",
+                "equity": "10001.73370029197080291970802919708029468"
+              },
+              {
+                "at": "2026-10-22T18:00:49.271883+00:00",
+                "cash": "9702.05379029197080291970802919708029468",
+                "reserved_principal": "299.58",
+                "equity": "10001.63379029197080291970802919708029468"
+              },
+              {
+                "at": "2026-10-22T23:02:50.925960+00:00",
+                "cash": "9602.05389029197080291970802919708029468",
+                "reserved_principal": "399.48",
+                "equity": "10001.53389029197080291970802919708029468"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "9706.00389029197080291970802919708029468",
+                "reserved_principal": "299.58",
+                "equity": "10005.58389029197080291970802919708029468"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "9806.30238586719204185776112654221305782",
+                "reserved_principal": "199.72",
+                "equity": "10006.02238586719204185776112654221305782"
+              },
+              {
+                "at": "2026-10-23T03:40:00+00:00",
+                "cash": "9907.20238586719204185776112654221305782",
+                "reserved_principal": "99.81",
+                "equity": "10007.01238586719204185776112654221305782"
+              },
+              {
+                "at": "2026-10-23T05:50:00+00:00",
+                "cash": "10007.49475996791146631819278121847206230",
+                "reserved_principal": "0",
+                "equity": "10007.49475996791146631819278121847206230"
+              }
+            ]
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10015.00283616001172319685753883812406533",
+            "ending_equity": "10015.00283616001172319685753883812406533",
+            "profit": "15.00283616001172319685753883812406533",
+            "total_cost_turnover": "2197.72553",
+            "stake_principal_turnover": "2195.53",
+            "stake_fees": "2.19553",
+            "trade_count": 11,
+            "open_positions": 0,
+            "roi_percent": "0.68265285884046326735156681908882704429428910533701",
+            "bankroll_return_percent": "0.150028361600117231968575388381240653300",
+            "max_drawdown_percent": "0.007987500",
+            "peak_reserved_principal": "799.08",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "mlb-2026-10-19-clevelandguardians-tampabayrays",
+                "entered_at": "2026-10-19T15:00:20.795565+00:00",
+                "settled_at": "2026-10-20T04:10:00+00:00",
+                "market": {
+                  "event_id": "mlb-2026-10-19-clevelandguardians-tampabayrays",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betrivers"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T15:00:20.795565+00:00",
+                  "2026-10-19T15:00:20.795565+00:00"
+                ],
+                "stakes": [
+                  "84.04",
+                  "115.62"
+                ],
+                "cost": "199.85966",
+                "stake_principal": "199.66",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "200.01416058394160583941605839416054934",
+                "profit": "0.15450058394160583941605839416054934"
+              },
+              {
+                "event_id": "champions-league-2026-10-20-fenerbahce-slaviapraha",
+                "entered_at": "2026-10-20T16:00:45.399693+00:00",
+                "settled_at": "2026-10-20T20:45:00+00:00",
+                "market": {
+                  "event_id": "champions-league-2026-10-20-fenerbahce-slaviapraha",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "betonlineag",
+                  "betonlineag",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-20T16:00:45.399693+00:00",
+                  "2026-10-20T16:00:45.399693+00:00",
+                  "2026-10-20T16:00:45.399693+00:00"
+                ],
+                "stakes": [
+                  "28.97",
+                  "38.44",
+                  "132.13"
+                ],
+                "cost": "199.73954",
+                "stake_principal": "199.54",
+                "execution_success": true,
+                "winning_outcome": "draw",
+                "payout": "199.88800",
+                "profit": "0.14846"
+              },
+              {
+                "event_id": "nhl-2026-10-20-columbusbluejackets-torontomapleleafs",
+                "entered_at": "2026-10-20T23:06:06.533821+00:00",
+                "settled_at": "2026-10-21T03:10:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-20-columbusbluejackets-torontomapleleafs",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "6.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "betonlineag",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-20T23:06:06.533821+00:00",
+                  "2026-10-20T23:06:06.533821+00:00"
+                ],
+                "stakes": [
+                  "93.95",
+                  "105.72"
+                ],
+                "cost": "199.86967",
+                "stake_principal": "199.67",
+                "execution_success": true,
+                "winning_outcome": "over",
+                "payout": "200.11350",
+                "profit": "0.24383"
+              },
+              {
+                "event_id": "college-football-2026-10-20-marshallthunderingherd-southalabamajaguars",
+                "entered_at": "2026-10-19T14:00:35.237430+00:00",
+                "settled_at": "2026-10-21T03:35:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-20-marshallthunderingherd-southalabamajaguars",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T14:00:35.237430+00:00",
+                  "2026-10-19T14:00:35.237430+00:00"
+                ],
+                "stakes": [
+                  "115.61",
+                  "84.12"
+                ],
+                "cost": "199.92973",
+                "stake_principal": "199.73",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "201.88800",
+                "profit": "1.95827"
+              },
+              {
+                "event_id": "champions-league-2026-10-21-lask-sportinglisbon",
+                "entered_at": "2026-10-21T18:57:46.877836+00:00",
+                "settled_at": "2026-10-21T23:00:00+00:00",
+                "market": {
+                  "event_id": "champions-league-2026-10-21-lask-sportinglisbon",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "pinnacle",
+                  "bovada"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T18:57:46.877836+00:00",
+                  "2026-10-21T18:57:46.877836+00:00",
+                  "2026-10-21T18:57:46.877836+00:00"
+                ],
+                "stakes": [
+                  "21.84",
+                  "32.39",
+                  "145.56"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "200.49120",
+                "profit": "0.50141"
+              },
+              {
+                "event_id": "mls-2026-10-21-dcunited-fccincinnati",
+                "entered_at": "2026-10-21T23:13:45.458483+00:00",
+                "settled_at": "2026-10-22T03:14:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-21-dcunited-fccincinnati",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betonlineag",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T23:13:45.458483+00:00",
+                  "2026-10-21T23:13:45.458483+00:00",
+                  "2026-10-21T23:13:45.458483+00:00"
+                ],
+                "stakes": [
+                  "37.85",
+                  "38.36",
+                  "123.45"
+                ],
+                "cost": "199.85966",
+                "stake_principal": "199.66",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "200.60625",
+                "profit": "0.74659"
+              },
+              {
+                "event_id": "nba-2026-10-21-milwaukeebucks-washingtonwizards",
+                "entered_at": "2026-10-21T23:15:45.658066+00:00",
+                "settled_at": "2026-10-22T03:16:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-21-milwaukeebucks-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "lowvig",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-21T23:15:45.658066+00:00",
+                  "2026-10-21T23:15:45.658066+00:00"
+                ],
+                "stakes": [
+                  "79.17",
+                  "119.23"
+                ],
+                "cost": "198.59840",
+                "stake_principal": "198.40",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "198.71666666666666666666666666666670641",
+                "profit": "0.11826666666666666666666666666670641"
+              },
+              {
+                "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                "entered_at": "2026-10-22T23:02:50.925960+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-appalachianstatemountaineers-jamesmadisondukes",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T23:02:50.925960+00:00",
+                  "2026-10-22T23:02:50.925960+00:00"
+                ],
+                "stakes": [
+                  "170.15",
+                  "29.71"
+                ],
+                "cost": "200.05986",
+                "stake_principal": "199.86",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "207.97000",
+                "profit": "7.91014"
+              },
+              {
+                "event_id": "college-football-2026-10-22-kennesawstateowls-libertyflames",
+                "entered_at": "2026-10-19T16:00:29.961102+00:00",
+                "settled_at": "2026-10-23T03:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-22-kennesawstateowls-libertyflames",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "50.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "hardrockbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T16:00:29.961102+00:00",
+                  "2026-10-19T16:00:29.961102+00:00"
+                ],
+                "stakes": [
+                  "93.31",
+                  "106.43"
+                ],
+                "cost": "199.93974",
+                "stake_principal": "199.74",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "200.61584070796460176991150442477880062",
+                "profit": "0.67610070796460176991150442477880062"
+              },
+              {
+                "event_id": "nhl-2026-10-22-losangeleskings-newyorkislanders",
+                "entered_at": "2026-10-22T18:00:49.271883+00:00",
+                "settled_at": "2026-10-23T03:40:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-22-losangeleskings-newyorkislanders",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "5.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-22T18:00:49.271883+00:00",
+                  "2026-10-22T18:00:49.271883+00:00"
+                ],
+                "stakes": [
+                  "98.94",
+                  "100.92"
+                ],
+                "cost": "200.05986",
+                "stake_principal": "199.86",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "201.84000",
+                "profit": "1.78014"
+              },
+              {
+                "event_id": "nba-2026-10-22-denvernuggets-oklahomacitythunder",
+                "entered_at": "2026-10-19T16:00:25.973475+00:00",
+                "settled_at": "2026-10-23T05:50:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-22-denvernuggets-oklahomacitythunder",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-19T16:00:25.973475+00:00",
+                  "2026-10-19T16:00:25.973475+00:00"
+                ],
+                "stakes": [
+                  "52.10",
+                  "147.52"
+                ],
+                "cost": "199.81962",
+                "stake_principal": "199.62",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "200.58474820143884892086330935251800896",
+                "profit": "0.76512820143884892086330935251800896"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-19T14:00:35.237430+00:00",
+                "cash": "9800.07027",
+                "reserved_principal": "199.73",
+                "equity": "9999.80027"
+              },
+              {
+                "at": "2026-10-19T15:00:20.795565+00:00",
+                "cash": "9600.21061",
+                "reserved_principal": "399.39",
+                "equity": "9999.60061"
+              },
+              {
+                "at": "2026-10-19T16:00:25.973475+00:00",
+                "cash": "9400.39099",
+                "reserved_principal": "599.01",
+                "equity": "9999.40099"
+              },
+              {
+                "at": "2026-10-19T16:00:29.961102+00:00",
+                "cash": "9200.45125",
+                "reserved_principal": "798.75",
+                "equity": "9999.20125"
+              },
+              {
+                "at": "2026-10-20T04:10:00+00:00",
+                "cash": "9400.46541058394160583941605839416054934",
+                "reserved_principal": "599.09",
+                "equity": "9999.55541058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-20T16:00:45.399693+00:00",
+                "cash": "9200.72587058394160583941605839416054934",
+                "reserved_principal": "798.63",
+                "equity": "9999.35587058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-20T20:45:00+00:00",
+                "cash": "9400.61387058394160583941605839416054934",
+                "reserved_principal": "599.09",
+                "equity": "9999.70387058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-20T23:06:06.533821+00:00",
+                "cash": "9200.74420058394160583941605839416054934",
+                "reserved_principal": "798.76",
+                "equity": "9999.50420058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T03:10:00+00:00",
+                "cash": "9400.85770058394160583941605839416054934",
+                "reserved_principal": "599.09",
+                "equity": "9999.94770058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T03:35:00+00:00",
+                "cash": "9602.74570058394160583941605839416054934",
+                "reserved_principal": "399.36",
+                "equity": "10002.10570058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T18:57:46.877836+00:00",
+                "cash": "9402.75591058394160583941605839416054934",
+                "reserved_principal": "599.15",
+                "equity": "10001.90591058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T23:00:00+00:00",
+                "cash": "9603.24711058394160583941605839416054934",
+                "reserved_principal": "399.36",
+                "equity": "10002.60711058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T23:13:45.458483+00:00",
+                "cash": "9403.38745058394160583941605839416054934",
+                "reserved_principal": "599.02",
+                "equity": "10002.40745058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-21T23:15:45.658066+00:00",
+                "cash": "9204.78905058394160583941605839416054934",
+                "reserved_principal": "797.42",
+                "equity": "10002.20905058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-22T03:14:00+00:00",
+                "cash": "9405.39530058394160583941605839416054934",
+                "reserved_principal": "597.76",
+                "equity": "10003.15530058394160583941605839416054934"
+              },
+              {
+                "at": "2026-10-22T03:16:00+00:00",
+                "cash": "9604.11196725060827250608272506082725575",
+                "reserved_principal": "399.36",
+                "equity": "10003.47196725060827250608272506082725575"
+              },
+              {
+                "at": "2026-10-22T18:00:49.271883+00:00",
+                "cash": "9404.05210725060827250608272506082725575",
+                "reserved_principal": "599.22",
+                "equity": "10003.27210725060827250608272506082725575"
+              },
+              {
+                "at": "2026-10-22T23:02:50.925960+00:00",
+                "cash": "9203.99224725060827250608272506082725575",
+                "reserved_principal": "799.08",
+                "equity": "10003.07224725060827250608272506082725575"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "9411.96224725060827250608272506082725575",
+                "reserved_principal": "599.22",
+                "equity": "10011.18224725060827250608272506082725575"
+              },
+              {
+                "at": "2026-10-23T03:05:00+00:00",
+                "cash": "9612.57808795857287427599422948560605637",
+                "reserved_principal": "399.48",
+                "equity": "10012.05808795857287427599422948560605637"
+              },
+              {
+                "at": "2026-10-23T03:40:00+00:00",
+                "cash": "9814.41808795857287427599422948560605637",
+                "reserved_principal": "199.62",
+                "equity": "10014.03808795857287427599422948560605637"
+              },
+              {
+                "at": "2026-10-23T05:50:00+00:00",
+                "cash": "10015.00283616001172319685753883812406533",
+                "reserved_principal": "0",
+                "equity": "10015.00283616001172319685753883812406533"
+              }
+            ]
+          }
+        },
+        "roi_difference": {
+          "percentage_points": "0.00046608704023274562801628226008712157145915361335",
+          "relative_improvement_percent": "0.068322497518206513223601988009552262439428172640196",
+          "reason": null
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 76,
+          "quote_rows": 146739,
+          "first_capture": "2026-10-19T04:00:25.874512+00:00",
+          "last_capture": "2026-10-23T02:07:18.576788+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 76,
+          "traded_event_count": 11,
+          "repetitions": 2000,
+          "valid_replicates": 2000,
+          "zero_turnover_replicates": 0,
+          "roi_difference_percentage_points_95_interval": [
+            -0.0006585309341818968,
+            0.0021416826648804664
+          ],
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      },
+      "later_holdout": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "1",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 3240,
+        "market_snapshots_scanned": 7498,
+        "packets_with_candidates": 28,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10016.99374840529319049156369566010381128",
+            "ending_equity": "10016.99374840529319049156369566010381128",
+            "profit": "16.99374840529319049156369566010381128",
+            "total_cost_turnover": "1798.12633",
+            "stake_principal_turnover": "1796.33",
+            "stake_fees": "1.79633",
+            "trade_count": 18,
+            "open_positions": 0,
+            "roi_percent": "0.94508089458281779854498296902775520115986511359299",
+            "bankroll_return_percent": "0.169937484052931904915636956601038112800",
+            "max_drawdown_percent": "0.005984700",
+            "peak_reserved_principal": "898.22",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                "entered_at": "2026-10-23T14:00:29.699836+00:00",
+                "settled_at": "2026-10-24T03:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T14:00:29.699836+00:00",
+                  "2026-10-23T14:00:29.699836+00:00"
+                ],
+                "stakes": [
+                  "49.99",
+                  "49.25"
+                ],
+                "cost": "99.33924",
+                "stake_principal": "99.24",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "99.48504950495049504950495049504950990",
+                "profit": "0.14580950495049504950495049504950990"
+              },
+              {
+                "event_id": "nba-2026-10-23-torontoraptors-washingtonwizards",
+                "entered_at": "2026-10-23T11:00:34.740642+00:00",
+                "settled_at": "2026-10-24T03:12:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-torontoraptors-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T11:00:34.740642+00:00",
+                  "2026-10-23T11:00:34.740642+00:00"
+                ],
+                "stakes": [
+                  "68.35",
+                  "31.53"
+                ],
+                "cost": "99.97988",
+                "stake_principal": "99.88",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "100.89761904761904761904761904761903460",
+                "profit": "0.91773904761904761904761904761903460"
+              },
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "51.00",
+                  "48.89"
+                ],
+                "cost": "99.98989",
+                "stake_principal": "99.89",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "106.09130",
+                "profit": "6.10141"
+              },
+              {
+                "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                "entered_at": "2026-10-23T15:00:35.566244+00:00",
+                "settled_at": "2026-10-24T06:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T15:00:35.566244+00:00",
+                  "2026-10-23T15:00:35.566244+00:00"
+                ],
+                "stakes": [
+                  "82.62",
+                  "17.17"
+                ],
+                "cost": "99.88979",
+                "stake_principal": "99.79",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "103.02000000000000000000000000000003468",
+                "profit": "3.13021000000000000000000000000003468"
+              },
+              {
+                "event_id": "nba-2026-10-23-goldenstatewarriors-memphisgrizzlies",
+                "entered_at": "2026-10-23T16:00:31.091374+00:00",
+                "settled_at": "2026-10-24T06:15:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-goldenstatewarriors-memphisgrizzlies",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T16:00:31.091374+00:00",
+                  "2026-10-23T16:00:31.091374+00:00"
+                ],
+                "stakes": [
+                  "39.19",
+                  "60.59"
+                ],
+                "cost": "99.87978",
+                "stake_principal": "99.78",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "99.93450",
+                "profit": "0.05472"
+              },
+              {
+                "event_id": "college-football-2026-10-24-northwesternwildcats-rutgersscarletknights",
+                "entered_at": "2026-10-24T15:57:14.943150+00:00",
+                "settled_at": "2026-10-24T20:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-24-northwesternwildcats-rutgersscarletknights",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "58.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "lowvig",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T15:57:14.943150+00:00",
+                  "2026-10-24T15:57:14.943150+00:00"
+                ],
+                "stakes": [
+                  "50.78",
+                  "48.82"
+                ],
+                "cost": "99.69960",
+                "stake_principal": "99.60",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "100.08100",
+                "profit": "0.38140"
+              },
+              {
+                "event_id": "college-football-2026-10-24-arizonastatesundevils-kansasstatewildcats",
+                "entered_at": "2026-10-24T19:47:40.186980+00:00",
+                "settled_at": "2026-10-24T23:50:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-24-arizonastatesundevils-kansasstatewildcats",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T19:47:40.186980+00:00",
+                  "2026-10-24T19:47:40.186980+00:00"
+                ],
+                "stakes": [
+                  "50.49",
+                  "49.50"
+                ],
+                "cost": "100.08999",
+                "stake_principal": "99.99",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.98000",
+                "profit": "0.89001"
+              },
+              {
+                "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                "entered_at": "2026-10-24T21:34:39.868160+00:00",
+                "settled_at": "2026-10-25T01:38:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                  "market_type": "total",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": "3.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T21:34:39.868160+00:00",
+                  "2026-10-24T21:34:39.868160+00:00"
+                ],
+                "stakes": [
+                  "53.15",
+                  "46.76"
+                ],
+                "cost": "100.00991",
+                "stake_principal": "99.91",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "101.46920",
+                "profit": "1.45929"
+              },
+              {
+                "event_id": "nhl-2026-10-24-columbusbluejackets-vegasgoldenknights",
+                "entered_at": "2026-10-24T23:07:48.975190+00:00",
+                "settled_at": "2026-10-25T03:10:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-24-columbusbluejackets-vegasgoldenknights",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T23:07:48.975190+00:00",
+                  "2026-10-24T23:07:48.975190+00:00"
+                ],
+                "stakes": [
+                  "55.00",
+                  "44.88"
+                ],
+                "cost": "99.97988",
+                "stake_principal": "99.88",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.08240",
+                "profit": "0.10252"
+              },
+              {
+                "event_id": "mls-2026-10-24-newyorkcityfc-orlandocitysc",
+                "entered_at": "2026-10-24T23:33:48.940497+00:00",
+                "settled_at": "2026-10-25T03:40:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-newyorkcityfc-orlandocitysc",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "draftkings",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T23:33:48.940497+00:00",
+                  "2026-10-24T23:33:48.940497+00:00",
+                  "2026-10-24T23:33:48.940497+00:00"
+                ],
+                "stakes": [
+                  "34.19",
+                  "24.60",
+                  "41.17"
+                ],
+                "cost": "100.05996",
+                "stake_principal": "99.96",
+                "execution_success": true,
+                "winning_outcome": "draw",
+                "payout": "100.86000",
+                "profit": "0.80004"
+              },
+              {
+                "event_id": "nba-2026-10-24-milwaukeebucks-philadelphia76ers",
+                "entered_at": "2026-10-24T23:37:48.952713+00:00",
+                "settled_at": "2026-10-25T03:41:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-24-milwaukeebucks-philadelphia76ers",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "williamhill_us",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T23:37:48.952713+00:00",
+                  "2026-10-24T23:37:48.952713+00:00"
+                ],
+                "stakes": [
+                  "14.33",
+                  "85.64"
+                ],
+                "cost": "100.06997",
+                "stake_principal": "99.97",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.30438356164383561643835616438358628",
+                "profit": "0.23441356164383561643835616438358628"
+              },
+              {
+                "event_id": "nba-2026-10-24-chicagobulls-washingtonwizards",
+                "entered_at": "2026-10-24T14:00:43.698560+00:00",
+                "settled_at": "2026-10-25T04:14:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-24-chicagobulls-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T14:00:43.698560+00:00",
+                  "2026-10-24T14:00:43.698560+00:00"
+                ],
+                "stakes": [
+                  "48.78",
+                  "50.98"
+                ],
+                "cost": "99.85976",
+                "stake_principal": "99.76",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "99.99900",
+                "profit": "0.13924"
+              },
+              {
+                "event_id": "nba-2026-10-24-goldenstatewarriors-phoenixsuns",
+                "entered_at": "2026-10-25T02:12:49.013130+00:00",
+                "settled_at": "2026-10-25T06:14:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-24-goldenstatewarriors-phoenixsuns",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "fanduel",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T02:12:49.013130+00:00",
+                  "2026-10-25T02:12:49.013130+00:00"
+                ],
+                "stakes": [
+                  "21.41",
+                  "78.51"
+                ],
+                "cost": "100.01992",
+                "stake_principal": "99.92",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "100.62549295774647887323943661971832534",
+                "profit": "0.60557295774647887323943661971832534"
+              },
+              {
+                "event_id": "nhl-2026-10-24-calgaryflames-detroitredwings",
+                "entered_at": "2026-10-25T02:12:49.013130+00:00",
+                "settled_at": "2026-10-25T06:15:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-24-calgaryflames-detroitredwings",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "5.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "draftkings"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T02:12:49.013130+00:00",
+                  "2026-10-25T02:12:49.013130+00:00"
+                ],
+                "stakes": [
+                  "52.99",
+                  "46.87"
+                ],
+                "cost": "99.95986",
+                "stake_principal": "99.86",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "100.30180",
+                "profit": "0.34194"
+              },
+              {
+                "event_id": "mls-2026-10-24-sandiegofc-seattlesoundersfc",
+                "entered_at": "2026-10-25T02:35:48.943530+00:00",
+                "settled_at": "2026-10-25T06:40:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-sandiegofc-seattlesoundersfc",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "betparx",
+                  "draftkings",
+                  "bovada"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T02:35:48.943530+00:00",
+                  "2026-10-25T02:35:48.943530+00:00",
+                  "2026-10-25T02:35:48.943530+00:00"
+                ],
+                "stakes": [
+                  "33.36",
+                  "24.41",
+                  "41.70"
+                ],
+                "cost": "99.56947",
+                "stake_principal": "99.47",
+                "execution_success": true,
+                "winning_outcome": "draw",
+                "payout": "100.08100",
+                "profit": "0.51153"
+              },
+              {
+                "event_id": "nfl-2026-10-25-baltimoreravens-cincinnatibengals",
+                "entered_at": "2026-10-23T17:00:47.802909+00:00",
+                "settled_at": "2026-10-25T21:05:00+00:00",
+                "market": {
+                  "event_id": "nfl-2026-10-25-baltimoreravens-cincinnatibengals",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "draftkings",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T17:00:47.802909+00:00",
+                  "2026-10-23T17:00:47.802909+00:00"
+                ],
+                "stakes": [
+                  "48.01",
+                  "51.88"
+                ],
+                "cost": "99.98989",
+                "stake_principal": "99.89",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "100.82100",
+                "profit": "0.83111"
+              },
+              {
+                "event_id": "nba-2026-10-25-losangeleslakers-utahjazz",
+                "entered_at": "2026-10-25T03:00:29.519395+00:00",
+                "settled_at": "2026-10-26T01:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-25-losangeleslakers-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "fanduel",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T03:00:29.519395+00:00",
+                  "2026-10-25T03:00:29.519395+00:00"
+                ],
+                "stakes": [
+                  "67.48",
+                  "32.03"
+                ],
+                "cost": "99.60951",
+                "stake_principal": "99.51",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "99.61333333333333333333333333333332048",
+                "profit": "0.00382333333333333333333333333332048"
+              },
+              {
+                "event_id": "nba-2026-10-25-detroitpistons-philadelphia76ers",
+                "entered_at": "2026-10-25T12:31:40.720760+00:00",
+                "settled_at": "2026-10-26T03:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-25-detroitpistons-philadelphia76ers",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T12:31:40.720760+00:00",
+                  "2026-10-25T12:31:40.720760+00:00"
+                ],
+                "stakes": [
+                  "46.95",
+                  "53.08"
+                ],
+                "cost": "100.13003",
+                "stake_principal": "100.03",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "100.47300",
+                "profit": "0.34297"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T11:00:34.740642+00:00",
+                "cash": "9900.02012",
+                "reserved_principal": "99.88",
+                "equity": "9999.90012"
+              },
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9800.03023",
+                "reserved_principal": "199.77",
+                "equity": "9999.80023"
+              },
+              {
+                "at": "2026-10-23T14:00:29.699836+00:00",
+                "cash": "9700.69099",
+                "reserved_principal": "299.01",
+                "equity": "9999.70099"
+              },
+              {
+                "at": "2026-10-23T15:00:35.566244+00:00",
+                "cash": "9600.80120",
+                "reserved_principal": "398.80",
+                "equity": "9999.60120"
+              },
+              {
+                "at": "2026-10-23T16:00:31.091374+00:00",
+                "cash": "9500.92142",
+                "reserved_principal": "498.58",
+                "equity": "9999.50142"
+              },
+              {
+                "at": "2026-10-23T17:00:47.802909+00:00",
+                "cash": "9400.93153",
+                "reserved_principal": "598.47",
+                "equity": "9999.40153"
+              },
+              {
+                "at": "2026-10-24T03:10:00+00:00",
+                "cash": "9500.41657950495049504950495049504950990",
+                "reserved_principal": "499.23",
+                "equity": "9999.64657950495049504950495049504950990"
+              },
+              {
+                "at": "2026-10-24T03:12:00+00:00",
+                "cash": "9601.31419855256954266855256954266854450",
+                "reserved_principal": "399.35",
+                "equity": "10000.66419855256954266855256954266854450"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "9707.40549855256954266855256954266854450",
+                "reserved_principal": "299.46",
+                "equity": "10006.86549855256954266855256954266854450"
+              },
+              {
+                "at": "2026-10-24T06:10:00+00:00",
+                "cash": "9810.42549855256954266855256954266857918",
+                "reserved_principal": "199.67",
+                "equity": "10010.09549855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T06:15:00+00:00",
+                "cash": "9910.35999855256954266855256954266857918",
+                "reserved_principal": "99.89",
+                "equity": "10010.24999855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T14:00:43.698560+00:00",
+                "cash": "9810.50023855256954266855256954266857918",
+                "reserved_principal": "199.65",
+                "equity": "10010.15023855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T15:57:14.943150+00:00",
+                "cash": "9710.80063855256954266855256954266857918",
+                "reserved_principal": "299.25",
+                "equity": "10010.05063855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T19:47:40.186980+00:00",
+                "cash": "9610.71064855256954266855256954266857918",
+                "reserved_principal": "399.24",
+                "equity": "10009.95064855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T20:05:00+00:00",
+                "cash": "9710.79164855256954266855256954266857918",
+                "reserved_principal": "299.64",
+                "equity": "10010.43164855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T21:34:39.868160+00:00",
+                "cash": "9610.78173855256954266855256954266857918",
+                "reserved_principal": "399.55",
+                "equity": "10010.33173855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T23:07:48.975190+00:00",
+                "cash": "9510.80185855256954266855256954266857918",
+                "reserved_principal": "499.43",
+                "equity": "10010.23185855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T23:33:48.940497+00:00",
+                "cash": "9410.74189855256954266855256954266857918",
+                "reserved_principal": "599.39",
+                "equity": "10010.13189855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T23:37:48.952713+00:00",
+                "cash": "9310.67192855256954266855256954266857918",
+                "reserved_principal": "699.36",
+                "equity": "10010.03192855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-24T23:50:00+00:00",
+                "cash": "9411.65192855256954266855256954266857918",
+                "reserved_principal": "599.37",
+                "equity": "10011.02192855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T01:38:00+00:00",
+                "cash": "9513.12112855256954266855256954266857918",
+                "reserved_principal": "499.46",
+                "equity": "10012.58112855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T02:12:49.013130+00:00",
+                "cash": "9413.10120855256954266855256954266857918",
+                "reserved_principal": "599.38",
+                "equity": "10012.48120855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T02:12:49.013130+00:00",
+                "cash": "9313.14134855256954266855256954266857918",
+                "reserved_principal": "699.24",
+                "equity": "10012.38134855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T02:35:48.943530+00:00",
+                "cash": "9213.57187855256954266855256954266857918",
+                "reserved_principal": "798.71",
+                "equity": "10012.28187855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T03:00:29.519395+00:00",
+                "cash": "9113.96236855256954266855256954266857918",
+                "reserved_principal": "898.22",
+                "equity": "10012.18236855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T03:10:00+00:00",
+                "cash": "9214.04476855256954266855256954266857918",
+                "reserved_principal": "798.34",
+                "equity": "10012.38476855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T03:40:00+00:00",
+                "cash": "9314.90476855256954266855256954266857918",
+                "reserved_principal": "698.38",
+                "equity": "10013.28476855256954266855256954266857918"
+              },
+              {
+                "at": "2026-10-25T03:41:00+00:00",
+                "cash": "9415.20915211421337828499092570705216546",
+                "reserved_principal": "598.41",
+                "equity": "10013.61915211421337828499092570705216546"
+              },
+              {
+                "at": "2026-10-25T04:14:00+00:00",
+                "cash": "9515.20815211421337828499092570705216546",
+                "reserved_principal": "498.65",
+                "equity": "10013.85815211421337828499092570705216546"
+              },
+              {
+                "at": "2026-10-25T06:14:00+00:00",
+                "cash": "9615.83364507195985715823036232677049080",
+                "reserved_principal": "398.73",
+                "equity": "10014.56364507195985715823036232677049080"
+              },
+              {
+                "at": "2026-10-25T06:15:00+00:00",
+                "cash": "9716.13544507195985715823036232677049080",
+                "reserved_principal": "298.87",
+                "equity": "10015.00544507195985715823036232677049080"
+              },
+              {
+                "at": "2026-10-25T06:40:00+00:00",
+                "cash": "9816.21644507195985715823036232677049080",
+                "reserved_principal": "199.40",
+                "equity": "10015.61644507195985715823036232677049080"
+              },
+              {
+                "at": "2026-10-25T12:31:40.720760+00:00",
+                "cash": "9716.08641507195985715823036232677049080",
+                "reserved_principal": "299.43",
+                "equity": "10015.51641507195985715823036232677049080"
+              },
+              {
+                "at": "2026-10-25T21:05:00+00:00",
+                "cash": "9816.90741507195985715823036232677049080",
+                "reserved_principal": "199.54",
+                "equity": "10016.44741507195985715823036232677049080"
+              },
+              {
+                "at": "2026-10-26T01:10:00+00:00",
+                "cash": "9916.52074840529319049156369566010381128",
+                "reserved_principal": "100.03",
+                "equity": "10016.55074840529319049156369566010381128"
+              },
+              {
+                "at": "2026-10-26T03:40:00+00:00",
+                "cash": "10016.99374840529319049156369566010381128",
+                "reserved_principal": "0",
+                "equity": "10016.99374840529319049156369566010381128"
+              }
+            ]
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10030.84174543003775003031266685801161770",
+            "ending_equity": "10030.84174543003775003031266685801161770",
+            "profit": "30.84174543003775003031266685801161770",
+            "total_cost_turnover": "2802.86006",
+            "stake_principal_turnover": "2800.06",
+            "stake_fees": "2.80006",
+            "trade_count": 14,
+            "open_positions": 0,
+            "roi_percent": "1.1003669384063987136879272830343023868269755857879",
+            "bankroll_return_percent": "0.30841745430037750030312666858011617700",
+            "max_drawdown_percent": "0.009986800",
+            "peak_reserved_principal": "1000.70",
+            "rejected_allocations": 11,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                "entered_at": "2026-10-23T14:00:29.699836+00:00",
+                "settled_at": "2026-10-24T03:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-minnesotatimberwolves-orlandomagic",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T14:00:29.699836+00:00",
+                  "2026-10-23T14:00:29.699836+00:00"
+                ],
+                "stakes": [
+                  "100.64",
+                  "99.15"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "200.28356435643564356435643564356436640",
+                "profit": "0.29377435643564356435643564356436640"
+              },
+              {
+                "event_id": "nba-2026-10-23-torontoraptors-washingtonwizards",
+                "entered_at": "2026-10-23T11:00:34.740642+00:00",
+                "settled_at": "2026-10-24T03:12:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-torontoraptors-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "espnbet",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T11:00:34.740642+00:00",
+                  "2026-10-23T11:00:34.740642+00:00"
+                ],
+                "stakes": [
+                  "136.72",
+                  "63.07"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "201.82476190476190476190476190476187872",
+                "profit": "1.83497190476190476190476190476187872"
+              },
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "102.01",
+                  "97.78"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "212.18260",
+                "profit": "12.19281"
+              },
+              {
+                "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                "entered_at": "2026-10-23T15:00:35.566244+00:00",
+                "settled_at": "2026-10-24T06:10:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-portlandtrailblazers-sacramentokings",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "espnbet"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T15:00:35.566244+00:00",
+                  "2026-10-23T15:00:35.566244+00:00"
+                ],
+                "stakes": [
+                  "165.38",
+                  "34.37"
+                ],
+                "cost": "199.94975",
+                "stake_principal": "199.75",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "206.21456790123456790123456790123463732",
+                "profit": "6.26481790123456790123456790123463732"
+              },
+              {
+                "event_id": "nba-2026-10-23-goldenstatewarriors-memphisgrizzlies",
+                "entered_at": "2026-10-23T16:00:31.091374+00:00",
+                "settled_at": "2026-10-24T06:15:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-goldenstatewarriors-memphisgrizzlies",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T16:00:31.091374+00:00",
+                  "2026-10-23T16:00:31.091374+00:00"
+                ],
+                "stakes": [
+                  "78.38",
+                  "121.18"
+                ],
+                "cost": "199.75956",
+                "stake_principal": "199.56",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "199.86900",
+                "profit": "0.10944"
+              },
+              {
+                "event_id": "college-football-2026-10-24-northwesternwildcats-rutgersscarletknights",
+                "entered_at": "2026-10-24T15:57:14.943150+00:00",
+                "settled_at": "2026-10-24T20:05:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-24-northwesternwildcats-rutgersscarletknights",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "58.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "lowvig",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T15:57:14.943150+00:00",
+                  "2026-10-24T15:57:14.943150+00:00"
+                ],
+                "stakes": [
+                  "102.07",
+                  "98.13"
+                ],
+                "cost": "200.40020",
+                "stake_principal": "200.20",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "201.16650",
+                "profit": "0.76630"
+              },
+              {
+                "event_id": "college-football-2026-10-24-arizonastatesundevils-kansasstatewildcats",
+                "entered_at": "2026-10-24T19:47:40.186980+00:00",
+                "settled_at": "2026-10-24T23:50:00+00:00",
+                "market": {
+                  "event_id": "college-football-2026-10-24-arizonastatesundevils-kansasstatewildcats",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T19:47:40.186980+00:00",
+                  "2026-10-24T19:47:40.186980+00:00"
+                ],
+                "stakes": [
+                  "100.98",
+                  "99.00"
+                ],
+                "cost": "200.17998",
+                "stake_principal": "199.98",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "201.96000",
+                "profit": "1.78002"
+              },
+              {
+                "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                "entered_at": "2026-10-24T21:34:39.868160+00:00",
+                "settled_at": "2026-10-25T01:38:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-intermiamicf-newyorkredbulls",
+                  "market_type": "total",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": "3.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T21:34:39.868160+00:00",
+                  "2026-10-24T21:34:39.868160+00:00"
+                ],
+                "stakes": [
+                  "106.46",
+                  "93.66"
+                ],
+                "cost": "200.32012",
+                "stake_principal": "200.12",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "203.24220",
+                "profit": "2.92208"
+              },
+              {
+                "event_id": "nhl-2026-10-24-columbusbluejackets-vegasgoldenknights",
+                "entered_at": "2026-10-24T23:07:48.975190+00:00",
+                "settled_at": "2026-10-25T03:10:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-24-columbusbluejackets-vegasgoldenknights",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "ballybet"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T23:07:48.975190+00:00",
+                  "2026-10-24T23:07:48.975190+00:00"
+                ],
+                "stakes": [
+                  "110.16",
+                  "89.89"
+                ],
+                "cost": "200.25005",
+                "stake_principal": "200.05",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "200.45470",
+                "profit": "0.20465"
+              },
+              {
+                "event_id": "mls-2026-10-24-newyorkcityfc-orlandocitysc",
+                "entered_at": "2026-10-24T23:33:48.940497+00:00",
+                "settled_at": "2026-10-25T03:40:00+00:00",
+                "market": {
+                  "event_id": "mls-2026-10-24-newyorkcityfc-orlandocitysc",
+                  "market_type": "moneyline",
+                  "period": "regulation",
+                  "settlement_rules": "assumed_regulation",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "draw",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "draftkings",
+                  "pinnacle"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T23:33:48.940497+00:00",
+                  "2026-10-24T23:33:48.940497+00:00",
+                  "2026-10-24T23:33:48.940497+00:00"
+                ],
+                "stakes": [
+                  "68.45",
+                  "49.25",
+                  "82.42"
+                ],
+                "cost": "200.32012",
+                "stake_principal": "200.12",
+                "execution_success": true,
+                "winning_outcome": "draw",
+                "payout": "201.92500",
+                "profit": "1.60488"
+              },
+              {
+                "event_id": "nba-2026-10-24-chicagobulls-washingtonwizards",
+                "entered_at": "2026-10-24T14:00:43.698560+00:00",
+                "settled_at": "2026-10-25T04:14:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-24-chicagobulls-washingtonwizards",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "bovada",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-24T14:00:43.698560+00:00",
+                  "2026-10-24T14:00:43.698560+00:00"
+                ],
+                "stakes": [
+                  "97.79",
+                  "102.20"
+                ],
+                "cost": "200.18999",
+                "stake_principal": "199.99",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "200.46950",
+                "profit": "0.27951"
+              },
+              {
+                "event_id": "nba-2026-10-24-goldenstatewarriors-phoenixsuns",
+                "entered_at": "2026-10-25T02:12:49.013130+00:00",
+                "settled_at": "2026-10-25T06:14:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-24-goldenstatewarriors-phoenixsuns",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "fanduel",
+                  "williamhill_us"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T02:12:49.013130+00:00",
+                  "2026-10-25T02:12:49.013130+00:00"
+                ],
+                "stakes": [
+                  "42.92",
+                  "157.39"
+                ],
+                "cost": "200.51031",
+                "stake_principal": "200.31",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "201.72521126760563380281690140845073526",
+                "profit": "1.21490126760563380281690140845073526"
+              },
+              {
+                "event_id": "nhl-2026-10-24-calgaryflames-detroitredwings",
+                "entered_at": "2026-10-25T02:12:49.013130+00:00",
+                "settled_at": "2026-10-25T06:15:00+00:00",
+                "market": {
+                  "event_id": "nhl-2026-10-24-calgaryflames-detroitredwings",
+                  "market_type": "total",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": "5.5",
+                  "outcome_ids": [
+                    "over",
+                    "under"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "draftkings"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T02:12:49.013130+00:00",
+                  "2026-10-25T02:12:49.013130+00:00"
+                ],
+                "stakes": [
+                  "106.25",
+                  "93.98"
+                ],
+                "cost": "200.43023",
+                "stake_principal": "200.23",
+                "execution_success": true,
+                "winning_outcome": "under",
+                "payout": "201.11720",
+                "profit": "0.68697"
+              },
+              {
+                "event_id": "nba-2026-10-25-detroitpistons-philadelphia76ers",
+                "entered_at": "2026-10-25T12:31:40.720760+00:00",
+                "settled_at": "2026-10-26T03:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-25-detroitpistons-philadelphia76ers",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "ballybet",
+                  "fanduel"
+                ],
+                "source_observed_at": [
+                  "2026-10-25T12:31:40.720760+00:00",
+                  "2026-10-25T12:31:40.720760+00:00"
+                ],
+                "stakes": [
+                  "94.05",
+                  "106.33"
+                ],
+                "cost": "200.58038",
+                "stake_principal": "200.38",
+                "execution_success": true,
+                "winning_outcome": "away",
+                "payout": "201.26700",
+                "profit": "0.68662"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T11:00:34.740642+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9600.02042",
+                "reserved_principal": "399.58",
+                "equity": "9999.60042"
+              },
+              {
+                "at": "2026-10-23T14:00:29.699836+00:00",
+                "cash": "9400.03063",
+                "reserved_principal": "599.37",
+                "equity": "9999.40063"
+              },
+              {
+                "at": "2026-10-23T15:00:35.566244+00:00",
+                "cash": "9200.08088",
+                "reserved_principal": "799.12",
+                "equity": "9999.20088"
+              },
+              {
+                "at": "2026-10-23T16:00:31.091374+00:00",
+                "cash": "9000.32132",
+                "reserved_principal": "998.68",
+                "equity": "9999.00132"
+              },
+              {
+                "at": "2026-10-24T03:10:00+00:00",
+                "cash": "9200.60488435643564356435643564356436640",
+                "reserved_principal": "798.89",
+                "equity": "9999.49488435643564356435643564356436640"
+              },
+              {
+                "at": "2026-10-24T03:12:00+00:00",
+                "cash": "9402.42964626119754832626119754832624512",
+                "reserved_principal": "599.10",
+                "equity": "10001.52964626119754832626119754832624512"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "9614.61224626119754832626119754832624512",
+                "reserved_principal": "399.31",
+                "equity": "10013.92224626119754832626119754832624512"
+              },
+              {
+                "at": "2026-10-24T06:10:00+00:00",
+                "cash": "9820.82681416243211622749576544956088244",
+                "reserved_principal": "199.56",
+                "equity": "10020.38681416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T06:15:00+00:00",
+                "cash": "10020.69581416243211622749576544956088244",
+                "reserved_principal": "0",
+                "equity": "10020.69581416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T14:00:43.698560+00:00",
+                "cash": "9820.50582416243211622749576544956088244",
+                "reserved_principal": "199.99",
+                "equity": "10020.49582416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T15:57:14.943150+00:00",
+                "cash": "9620.10562416243211622749576544956088244",
+                "reserved_principal": "400.19",
+                "equity": "10020.29562416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T19:47:40.186980+00:00",
+                "cash": "9419.92564416243211622749576544956088244",
+                "reserved_principal": "600.17",
+                "equity": "10020.09564416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T20:05:00+00:00",
+                "cash": "9621.09214416243211622749576544956088244",
+                "reserved_principal": "399.97",
+                "equity": "10021.06214416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T21:34:39.868160+00:00",
+                "cash": "9420.77202416243211622749576544956088244",
+                "reserved_principal": "600.09",
+                "equity": "10020.86202416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T23:07:48.975190+00:00",
+                "cash": "9220.52197416243211622749576544956088244",
+                "reserved_principal": "800.14",
+                "equity": "10020.66197416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T23:33:48.940497+00:00",
+                "cash": "9020.20185416243211622749576544956088244",
+                "reserved_principal": "1000.26",
+                "equity": "10020.46185416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-24T23:50:00+00:00",
+                "cash": "9222.16185416243211622749576544956088244",
+                "reserved_principal": "800.28",
+                "equity": "10022.44185416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T01:38:00+00:00",
+                "cash": "9425.40405416243211622749576544956088244",
+                "reserved_principal": "600.16",
+                "equity": "10025.56405416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T02:12:49.013130+00:00",
+                "cash": "9224.89374416243211622749576544956088244",
+                "reserved_principal": "800.47",
+                "equity": "10025.36374416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T02:12:49.013130+00:00",
+                "cash": "9024.46351416243211622749576544956088244",
+                "reserved_principal": "1000.70",
+                "equity": "10025.16351416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T03:10:00+00:00",
+                "cash": "9224.91821416243211622749576544956088244",
+                "reserved_principal": "800.65",
+                "equity": "10025.56821416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T03:40:00+00:00",
+                "cash": "9426.84321416243211622749576544956088244",
+                "reserved_principal": "600.53",
+                "equity": "10027.37321416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T04:14:00+00:00",
+                "cash": "9627.31271416243211622749576544956088244",
+                "reserved_principal": "400.54",
+                "equity": "10027.85271416243211622749576544956088244"
+              },
+              {
+                "at": "2026-10-25T06:14:00+00:00",
+                "cash": "9829.03792543003775003031266685801161770",
+                "reserved_principal": "200.23",
+                "equity": "10029.26792543003775003031266685801161770"
+              },
+              {
+                "at": "2026-10-25T06:15:00+00:00",
+                "cash": "10030.15512543003775003031266685801161770",
+                "reserved_principal": "0",
+                "equity": "10030.15512543003775003031266685801161770"
+              },
+              {
+                "at": "2026-10-25T12:31:40.720760+00:00",
+                "cash": "9829.57474543003775003031266685801161770",
+                "reserved_principal": "200.38",
+                "equity": "10029.95474543003775003031266685801161770"
+              },
+              {
+                "at": "2026-10-26T03:40:00+00:00",
+                "cash": "10030.84174543003775003031266685801161770",
+                "reserved_principal": "0",
+                "equity": "10030.84174543003775003031266685801161770"
+              }
+            ]
+          }
+        },
+        "roi_difference": {
+          "percentage_points": "0.15528604382358091514294431400654718566711047219491",
+          "relative_improvement_percent": "16.430979053081803677472889129319645332674268717764",
+          "reason": null
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 116,
+          "quote_rows": 169631,
+          "first_capture": "2026-10-23T04:00:31.633140+00:00",
+          "last_capture": "2026-10-26T02:07:01.176411+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 116,
+          "traded_event_count": 18,
+          "repetitions": 2000,
+          "valid_replicates": 2000,
+          "zero_turnover_replicates": 0,
+          "roi_difference_percentage_points_95_interval": [
+            -0.017349915515229058,
+            0.5424087500596365
+          ],
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      }
+    },
+    "execution_95_percent": {
+      "early_period": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "0.95",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 2880,
+        "market_snapshots_scanned": 6673,
+        "packets_with_candidates": 14,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": []
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10000",
+            "ending_equity": "10000",
+            "profit": "0",
+            "total_cost_turnover": "0",
+            "stake_principal_turnover": "0",
+            "stake_fees": "0",
+            "trade_count": 0,
+            "open_positions": 0,
+            "roi_percent": null,
+            "bankroll_return_percent": "0",
+            "max_drawdown_percent": "0",
+            "peak_reserved_principal": "0",
+            "rejected_allocations": 0,
+            "trades": [],
+            "equity_curve": []
+          }
+        },
+        "roi_difference": {
+          "percentage_points": null,
+          "relative_improvement_percent": null,
+          "reason": "Both policies need nonzero turnover"
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 76,
+          "quote_rows": 146739,
+          "first_capture": "2026-10-19T04:00:25.874512+00:00",
+          "last_capture": "2026-10-23T02:07:18.576788+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 76,
+          "traded_event_count": 0,
+          "repetitions": 2000,
+          "valid_replicates": 0,
+          "zero_turnover_replicates": 2000,
+          "roi_difference_percentage_points_95_interval": null,
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      },
+      "later_holdout": {
+        "schema_version": 1,
+        "config": {
+          "bankroll": "10000",
+          "execution": {
+            "success_probability": "0.95",
+            "failure_loss_fraction": "1"
+          },
+          "kelly_fraction": "0.25",
+          "fixed_fraction": "0.01",
+          "per_event_fraction": "0.02",
+          "aggregate_fraction": "0.10",
+          "terms": {
+            "min_stake": "1",
+            "max_stake": "1000",
+            "max_total_stake": "2000",
+            "stake_increment": "0.01",
+            "commission_rate": "0",
+            "stake_fee_rate": "0.001"
+          },
+          "max_age_seconds": 120,
+          "execution_delay_seconds": 1,
+          "seed": 1729
+        },
+        "event_time_packets": 3240,
+        "market_snapshots_scanned": 7498,
+        "packets_with_candidates": 28,
+        "policies": {
+          "fixed_fraction": {
+            "policy": "fixed_fraction",
+            "initial_bankroll": "10000",
+            "ending_cash": "10006.09140",
+            "ending_equity": "10006.09140",
+            "profit": "6.09140",
+            "total_cost_turnover": "99.99990",
+            "stake_principal_turnover": "99.90",
+            "stake_fees": "0.09990",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "6.0914060914060914060914060914060914060914060914061",
+            "bankroll_return_percent": "0.06091400",
+            "max_drawdown_percent": "0.00099900",
+            "peak_reserved_principal": "99.90",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "51.01",
+                  "48.89"
+                ],
+                "cost": "99.99990",
+                "stake_principal": "99.90",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "106.09130",
+                "profit": "6.09140"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9900.00010",
+                "reserved_principal": "99.90",
+                "equity": "9999.90010"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "10006.09140",
+                "reserved_principal": "0",
+                "equity": "10006.09140"
+              }
+            ]
+          },
+          "fractional_kelly": {
+            "policy": "fractional_kelly",
+            "initial_bankroll": "10000",
+            "ending_cash": "10012.19281",
+            "ending_equity": "10012.19281",
+            "profit": "12.19281",
+            "total_cost_turnover": "199.98979",
+            "stake_principal_turnover": "199.79",
+            "stake_fees": "0.19979",
+            "trade_count": 1,
+            "open_positions": 0,
+            "roi_percent": "6.0967162373639174279846986188644930323693024528902",
+            "bankroll_return_percent": "0.121928100",
+            "max_drawdown_percent": "0.001997900",
+            "peak_reserved_principal": "199.79",
+            "rejected_allocations": 0,
+            "trades": [
+              {
+                "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                "entered_at": "2026-10-23T13:00:32.435122+00:00",
+                "settled_at": "2026-10-24T05:40:00+00:00",
+                "market": {
+                  "event_id": "nba-2026-10-23-neworleanspelicans-utahjazz",
+                  "market_type": "moneyline",
+                  "period": "full_game",
+                  "settlement_rules": "assumed_full_game_including_overtime",
+                  "line": null,
+                  "outcome_ids": [
+                    "away",
+                    "home"
+                  ]
+                },
+                "books": [
+                  "pinnacle",
+                  "betparx"
+                ],
+                "source_observed_at": [
+                  "2026-10-23T13:00:32.435122+00:00",
+                  "2026-10-23T13:00:32.435122+00:00"
+                ],
+                "stakes": [
+                  "102.01",
+                  "97.78"
+                ],
+                "cost": "199.98979",
+                "stake_principal": "199.79",
+                "execution_success": true,
+                "winning_outcome": "home",
+                "payout": "212.18260",
+                "profit": "12.19281"
+              }
+            ],
+            "equity_curve": [
+              {
+                "at": "2026-10-23T13:00:32.435122+00:00",
+                "cash": "9800.01021",
+                "reserved_principal": "199.79",
+                "equity": "9999.80021"
+              },
+              {
+                "at": "2026-10-24T05:40:00+00:00",
+                "cash": "10012.19281",
+                "reserved_principal": "0",
+                "equity": "10012.19281"
+              }
+            ]
+          }
+        },
+        "roi_difference": {
+          "percentage_points": "0.0053101459578260218932925274584016262778963614841",
+          "relative_improvement_percent": "0.087174387623207539601251504840827525302394910656639",
+          "reason": null
+        },
+        "assumptions": [
+          "Paper execution only; source prices do not establish accepted bets, real limits or achievable returns.",
+          "Both policies share quotes, fees, limits, positive modeled expected-profit gate and per-event seeded execution outcomes.",
+          "A successful execution fills all legs at the recorded price through the configured delay; failure loses the configured fraction of committed cost.",
+          "One position per event per policy, no repeated reinvestment in overlapping observations of the same event.",
+          "A comparison position uses at least two distinct traditional sportsbooks.",
+          "Cash pays principal and stake fees at entry. Equity carries pending principal at cost; fees are expensed immediately, with no mark-to-market valuation.",
+          "Principal remains locked until the supplied settlement event; a two-way moneyline tie refunds principal but not stake fees.",
+          "ROI denominator is cumulative committed cost including stake fees; bankroll return has a separate initial-capital denominator.",
+          "Relative ROI lift is undefined when baseline ROI is zero/negative or either policy has no turnover."
+        ],
+        "cohort": {
+          "events": 116,
+          "quote_rows": 169631,
+          "first_capture": "2026-10-23T04:00:31.633140+00:00",
+          "last_capture": "2026-10-26T02:07:01.176411+00:00"
+        },
+        "paired_uncertainty": {
+          "event_count": 116,
+          "traded_event_count": 1,
+          "repetitions": 2000,
+          "valid_replicates": 1275,
+          "zero_turnover_replicates": 725,
+          "roi_difference_percentage_points_95_interval": [
+            0.005310145957824336,
+            0.005310145957825724
+          ],
+          "method": "Paired nonparametric bootstrap by event, including zero-trade events; not by quote or snapshot.",
+          "limitation": "Conditional on this one-week sample, fixed scenario/seed and modeled fills; not uncertainty about real execution or guaranteed performance."
+        }
+      }
+    }
+  },
+  "settlement_time_assumption": "Actual grading times are absent. Scores are released only at final scheduled start plus the fixed modeled delay; no bankroll is released at kickoff.",
+  "evaluation_split": "Early events start before the cutoff. Later holdout events start after it and use only captures at/after cutoff. Parameters are not fitted on either cohort.",
+  "exclusions": "Only exact game/team score joins, valid pregame captures, complete traditional-book boards and moneyline/half-point totals. Missing results are excluded, never guessed.",
+  "label_warning": "Paper ROI on a score-qualified subset, not realized returns across the whole 64,273-snapshot archive. No target percentage is imposed.",
+  "provenance": {
+    "dataset": "US Sports Betting Odds: Free Sample Week",
+    "publisher": "The Odds Gap",
+    "source": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week",
+    "revision": "b9a4988c2d052dc3511368fdaae0ff4313af3a19",
+    "license": "CC-BY-NC-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "attribution": "Historical odds data from The Odds Gap (theoddsgap.com), sample week October 19\u201325, 2026.",
+    "files": [
+      {
+        "name": "README.md",
+        "bytes": 1753,
+        "sha256": "5c6cd802a1ef27a86e9da251de09648004b7dad8c8f18975be0a0bc228385af0",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/README.md"
+      },
+      {
+        "name": "data_dictionary.md",
+        "bytes": 36067,
+        "sha256": "14cd7b40a9a6e39ecdebb3f6f7820f9ebfa63f1064bff90dca00ddbe3afa967b",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/data_dictionary.md"
+      },
+      {
+        "name": "game_lines-part-0.parquet",
+        "bytes": 4534445,
+        "sha256": "521875b63aae8504570f92a69b1657a8e6bb01e8cdc80245dba81322461f08e3",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_lines-part-0.parquet"
+      },
+      {
+        "name": "game_lines-part-1.parquet",
+        "bytes": 4686640,
+        "sha256": "a0ceb42fc8c6550bc500219a808c09349dafab1edc9c09824276dadde97299f1",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_lines-part-1.parquet"
+      },
+      {
+        "name": "game_summary.parquet",
+        "bytes": 48600,
+        "sha256": "147845e504cd49b17f10dfa6c0ab10d00faf7a860f0277526d9eacf337882ca9",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/game_summary.parquet"
+      },
+      {
+        "name": "team_results.parquet",
+        "bytes": 20559,
+        "sha256": "38632dd33b5d4fc6f2f6c6d37df3537e27d666f7c45b86db8b4a67dd8af3f3c9",
+        "url": "https://huggingface.co/datasets/theoddsgap/us-sports-betting-odds-sample-week/resolve/b9a4988c2d052dc3511368fdaae0ff4313af3a19/team_results.parquet"
+      }
+    ]
+  },
+  "input_selection": {
+    "raw_quote_rows": 2267666,
+    "rows_after_basic_filters": 1315890,
+    "accepted_quote_rows": 1293266,
+    "excluded_quote_rows": 974400,
+    "ambiguous_event_ids": [],
+    "events_with_schedule_revisions": 137
+  },
+  "protocol_sha256": "140727d643d9fd82b1a0af29271aecdeb71600f3793d0982b78599a76716dfbe"
+}

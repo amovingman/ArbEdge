@@ -48,9 +48,16 @@ A hand-checked test demonstrates why these distinctions matter: doubling a
 10-unit, 5%-return stake to 20 units doubles profit but leaves turnover ROI at 5%.
 That is increased capital deployment, not a 100% improvement in ROI.
 
-The archive runner will freeze the configuration and chronological evaluation
-cutoff before inspecting strategy results, use exact game/team identities for
-outcomes, disclose missing labels and model settlement delay (the archive does
-not provide verified grading times). Report early and later evaluation periods,
-execution sensitivity and event-level paired uncertainty. Do not tune these
-choices until an attractive percentage appears.
+The [protocol](../data/historical/oddsgap/comparison-protocol.json) was frozen in
+6032da5 before evaluating archive strategy results. `make roi-comparison` runs
+the primary 99%-execution case and fixed 100%/95% sensitivities across early and
+later event cohorts. The later cohort uses only captures at/after the cutoff;
+no parameters are fitted to either cohort. Scores settle at the result file's scheduled
+start plus a modeled four hours because verified grading times are absent.
+
+The [complete results](../artifacts/milestone-7/README.md) show almost identical
+primary holdout turnover ROI, based on four positions per policy. They do not
+establish an 18% improvement. The event-level paired bootstrap includes zero-trade
+events and reports zero-turnover replicates as undefined. Its interval is
+conditional on one week and the chosen execution scenario/seed; it is not a
+confidence statement about achievable real-world fills or profits.

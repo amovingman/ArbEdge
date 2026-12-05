@@ -32,3 +32,11 @@ Reproduce with the [README quickstart](../README.md),
 [measurement protocol](MEASUREMENTS.md).
 Do not shorten the performance bullet into a claim of 15 real live sportsbooks,
 sub-200 ms provider-to-client delivery, risk-free profit or real trading returns.
+
+Milestone 7 research extension audits 64,273 distinct cross-book market snapshots
+(moneylines and half-point totals) from 15 source sportsbook IDs in a free
+noncommercial archive. A settlement-aware fixed-fraction/Kelly comparison uses
+14,171 score-qualified evaluation frames after a chronological split. Primary
+later-period turnover ROI is approximately 2.998% for both policies, with four
+positions each. This supports the implementation and dataset-scale claims, not
+an 18% ROI improvement. [Full research evidence](../artifacts/milestone-7/README.md).

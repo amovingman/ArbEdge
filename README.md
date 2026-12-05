@@ -142,12 +142,17 @@ Only 26,786 snapshots across 192 events have compatible score records.
 ```sh
 make history-fetch  # immutable free files; no key, no payment
 make history-audit  # hashes, exclusions, distinct counts and outcome coverage
+make roi-comparison # primary and sensitivity paper comparisons; requires fetched data
 ```
 
 Raw downloads stay outside Git and Docker. [Audit JSON](artifacts/milestone-7/data-audit.json)
-records coverage and limitations. The [paper ROI accounting engine](docs/ROI_COMPARISON.md) is implemented and
-the comparison protocol is frozen before archive results are inspected. The
-archive evaluation runner is next; no 18% improvement is established. The keyless viewer continues to use
+records coverage and limitations. The [paper ROI comparison](docs/ROI_COMPARISON.md) runs with a protocol frozen
+before strategy results were inspected. `make roi-comparison` evaluates 14,171
+market snapshots after score matching and a strict chronological split. The
+primary later-period result is approximately 2.998% turnover ROI for both modes,
+with four positions each; **no 18% improvement is established**. All scenarios,
+trade ledgers, drawdowns and limitations are in the
+[research results](artifacts/milestone-7/README.md). The keyless viewer continues to use
 the small attributed SharpAPI archive independently.
 
 ## Replay smoke

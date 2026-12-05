@@ -1,0 +1,17 @@
+{
+  "python": "3.12.8 (main, Jan  5 2025, 06:55:30) [Clang 19.1.6 ]",
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "scipy": "1.18.1",
+  "pyarrow": "26.0.1",
+  "python_source_and_lock_sha256": "4d47ca8a7369469edbb0b4c4d5517b9ce7906f97501262c803741fe9280741b2",
+  "protocol_frozen_at_commit": "6032da5507fe5f3cb18577e6ede4d1f54c191b88",
+  "executed_source_files": {
+    "app/roi.py": "1fd08d4d1794bea26f91929926d57027cb67afeec0fc7967e0b940d43b65912d",
+    "app/roi_backtest.py": "191e4ff1579e8b70556bbcad75adcf00f4e463bc44dbfc5e22101104def67f08",
+    "app/history_data.py": "6e5b487ef1ae5d6596012f6d87e169b7a71b87d970627ff2367a36850c158d46",
+    "data/historical/oddsgap/comparison-protocol.json": "140727d643d9fd82b1a0af29271aecdeb71600f3793d0982b78599a76716dfbe"
+  },
+  "note": "Archive runner first evaluated before its item commit; the source hashes identify the executed implementation, which is published with the result."
+}
