@@ -48,3 +48,11 @@ mlb-history-audit:
 .PHONY: mlb-roi-comparison
 mlb-roi-comparison:
 	$(PYTHON) -m app.mlb_experiment
+
+.PHONY: roi-loss-diagnosis expanded-history expanded-roi
+roi-loss-diagnosis:
+	$(PYTHON) -m app.roi_diagnostics
+expanded-history:
+	$(PYTHON) -m app.expanded_history
+expanded-roi:
+	$(PYTHON) -m app.expanded_experiment

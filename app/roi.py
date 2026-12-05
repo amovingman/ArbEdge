@@ -93,11 +93,12 @@ class PaperLedger:
     """No re-entry per event; pending stake principal stays locked until settlement."""
 
     def __init__(self, mode: Literal["fixed_fraction", "fractional_kelly"], config: ComparisonConfig,
-                 *, minimum_net_return: Decimal = Decimal(0)):
+                 *, minimum_net_return: Decimal = Decimal(0), allocation_refinements: int = 0):
         if not minimum_net_return.is_finite() or not 0 <= minimum_net_return <= 1:
             raise ValueError("Minimum net return must be finite and between zero and one")
         self.mode, self.config = mode, config
         self.minimum_net_return = minimum_net_return
+        self.allocation_refinements = allocation_refinements
         self.cash = config.bankroll
         self.pending: dict[str, _Position] = {}
         self.entered: set[str] = set()
@@ -180,7 +181,7 @@ class PaperLedger:
         )
         receipt = allocate_portfolio(eligible, PaperConfig(policy=policy, books={
             leg.sportsbook_id: self.config.terms for candidate in eligible for leg in candidate.legs
-        }))
+        }), max_refinements=self.allocation_refinements)
         self.rejected_allocations += sum(attempt.status != "accepted" for attempt in receipt.attempts)
         for plan in receipt.allocations:
             expected = risk.success_probability * plan.worst_profit - (

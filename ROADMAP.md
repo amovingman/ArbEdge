@@ -89,7 +89,7 @@ Optional future live activation needs a privately supplied provider key and sepa
 ## Milestone 9 · Loss attribution and broader pregame recovery
 
 - [x] Attribute the negative larger-data result by trade and execution scenario; add exact probability-weighted analysis for sparse replays without replacing the frozen Milestone 8 result.
-- [ ] Add opt-in conservative rounding-budget refinement and freeze an expanded 24-hour pregame replay, with identical quote freshness, costs, execution probability and failure severity. Keep legacy behavior reproducible and test final risk/capital invariants.
+- [x] Add opt-in conservative rounding-budget refinement and freeze an expanded 24-hour pregame replay, with identical quote freshness, costs, execution probability and failure severity. Keep legacy behavior reproducible and test final risk/capital invariants.
 - [ ] Evaluate the full larger archive with all frozen seeds and both allocator modes; publish candidate inputs, exclusions, profit/turnover/ROI/drawdown, model risk and hosted CI. Keep the default policy unchanged unless independent acceptance supports promotion.
 
 **Scope.** The earlier 475 matched games have already been inspected. New earlier quotes on those games are a retrospective expansion, not a fresh holdout. The first-hour result and its negative seed mean stay frozen. This milestone targets a defensible positive paper result by improving available entries and allocation, not by changing assumed fill probability, reducing failure losses, deleting losing seeds or ignoring fees. A positive retrospective result will need new games before it supports a general improvement claim.
@@ -186,6 +186,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-05 | Completed Milestone 9 loss attribution and exact sparse execution analysis. | 434 functional tests and lint pass with real PostgreSQL/Redis; the Milestone 8 report reproduces unchanged. All six Kelly cash-dependent paths have probability mass one. Under the original 99%/full-loss assumptions, expected profit is 1.651657 on expected turnover 401.321561 (+0.411554%); this differs from the preserved −7.084032% five-seed result and is not a measured improvement. Expanded 24-hour replay/refinement plan and 105 seeds are frozen before earlier-window returns are inspected. Hosted verification pending. |
 
+| 2026-12-05 | Implemented the frozen Milestone 9 opt-in refinement and expanded replay before evaluating earlier-window returns. | 438 functional tests and lint pass with real PostgreSQL/Redis. Real-source regression confirms a rejected rounded plan can be reduced and accepted within its recalculated Kelly budget, stake increments and caps. Legacy behavior and the exact Milestone 8 report remain unchanged. Expanded cache tests cover chronology, original quote clocks, deduplication/conflicts and all-seed reporting. The 24-hour/105-seed experiment is preregistered; new returns are not yet inspected. Hosted verification pending. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -218,4 +220,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 8 wider historical evaluation | Complete on 73d0d2e. Free archive: 149,734,016 raw source rows, 475 matched regular games, 461 with usable prices, 28,035 derived market frames and 13 usable books. Eight development variants fail the frozen selection gates; baseline retained. Test Kelly mean turnover ROI −7.084032% across five prescribed execution seeds, only 2–3 trades per seed. All item commits passed Quality/Compose/Performance. Exact offline reproduction, complete variants, uncertainty and exclusions: [artifacts/milestone-8](artifacts/milestone-8/README.md). |
 
-**Next action.** Complete Milestone 9 loss attribution, then freeze the opt-in refinement and 24-hour replay before evaluating expanded-window returns.
+**Next action.** Publish the verified Milestone 9 opt-in allocator and expanded replay, then run the frozen 24-hour/105-seed comparison without adjusting costs, failure assumptions or seed inclusion.

@@ -77,3 +77,12 @@ is checked by `tests/test_mlb_evidence.py` in CI without a network download.
 .venv/bin/python -m app.mlb_cache
 .venv/bin/python -m app.mlb_experiment
 ```
+
+Milestone 9's `expanded-protocol.json` separately freezes an opt-in 24-hour
+pregame expansion and conservative Kelly budget refinement. It retains the
+original risk/cost/freshness settings and all 105 prescribed execution seeds,
+including the original five. The expanded games have already been inspected;
+this is retrospective research and does not promote the default paper policy.
+Commands: `make expanded-history`, then `make expanded-roi`. Raw/cache files
+remain ignored; attributed positive-frame inputs and all seed results will be
+published after evaluation.

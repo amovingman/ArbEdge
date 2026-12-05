@@ -113,8 +113,11 @@ def budget_decision(
         )
 
 
-def allocate_portfolio(candidates: tuple[Candidate, ...], config: PaperConfig) -> PortfolioResult:
+def allocate_portfolio(candidates: tuple[Candidate, ...], config: PaperConfig, *,
+                       max_refinements: int = 0) -> PortfolioResult:
     """Greedily reserve one actionable candidate per event in detector rank order."""
+    if not 0 <= max_refinements <= 32:
+        raise ValueError("Budget refinements must be between zero and 32")
     with localcontext(Context(prec=50)):
         policy = config.policy
         event_exposure = dict(policy.existing_event_exposure)
@@ -157,21 +160,30 @@ def allocate_portfolio(candidates: tuple[Candidate, ...], config: PaperConfig) -
                     reason="No positive rounded allocation within the modeled risk budget",
                 ))
                 continue
-            plan = allocate(candidate, StakeRequest(budget=decision.budget, books=terms, legs=limits))
-            if plan.status != "actionable":
-                attempts.append(PaperAttempt(
-                    plan=plan, decision=decision, status="allocation_rejected", reason=plan.reason,
-                ))
-                continue
-            actual_roi = plan.worst_profit / plan.total_cost
-            actual_decision = budget_decision(
-                actual_roi, policy, event_used=event_used, total_used=total_used,
-            )
-            if plan.total_cost > actual_decision.budget:
+            accepted = False
+            for refinement in range(max_refinements + 1):
+                plan = allocate(candidate, StakeRequest(budget=decision.budget, books=terms, legs=limits))
+                if plan.status != "actionable":
+                    attempts.append(PaperAttempt(
+                        plan=plan, decision=decision, status="allocation_rejected", reason=plan.reason,
+                    ))
+                    break
+                actual_roi = plan.worst_profit / plan.total_cost
+                actual_decision = budget_decision(
+                    actual_roi, policy, event_used=event_used, total_used=total_used,
+                )
+                if plan.total_cost <= actual_decision.budget:
+                    accepted = True
+                    break
                 attempts.append(PaperAttempt(
                     plan=plan, decision=actual_decision, status="risk_rejected",
                     reason="Rounded allocation exceeds the budget recomputed from its realized modeled return",
                 ))
+                if refinement < max_refinements:
+                    decision = actual_decision.model_copy(update={
+                        "budget": min(decision.budget, actual_decision.budget) * Decimal("0.95"),
+                    })
+            if not accepted:
                 continue
             allocations.append(plan)
             attempts.append(PaperAttempt(
