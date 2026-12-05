@@ -11,3 +11,5 @@ __pycache__
 .env.*
 artifacts
 data/historical/oddsgap/raw
+data/historical/smartstake/raw
+data/historical/smartstake/cache

@@ -1,0 +1,58 @@
+# Wider MLB tick archive
+
+Attribution: **SmartStake (2026). SmartStake MLB Mainline Odds (2026). Hugging
+Face, CC BY 4.0.** [Pinned public source](https://huggingface.co/datasets/SmartStake/mlb-mainlines/tree/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8).
+Official final scores and game timing: [MLB Stats API](https://statsapi.mlb.com).
+The manifest records every downloaded file's URL, size and SHA-256. Raw files
+and generated caches are ignored and excluded from Docker.
+
+The publisher's 67-book/mixed-market archive covers June 30–August 7, 2026.
+The 37 Parquet partitions contain 149,734,016 original rows. This experiment
+selects full-game moneylines and totals from an explicit 15-traditional-book
+allowlist. Exchanges, contract markets, first-five-inning/first-inning markets
+and run lines are excluded. Half-point totals require identical lines and both
+sides; moneylines require both home/away sides. Main-line movements replace the
+previous side's line rather than leaving stale old-line prices available.
+
+Matching requires exact normalized home/away team identity and a unique official
+scheduled start within 30 minutes of a recorded schedule. Multiple source IDs
+for the same official game fail closed. Only final regular-season games with
+official first-pitch/duration fields and non-tied final scores are used. Of 507
+source game IDs in selected markets/books, 475 uniquely match; 461 have usable
+complete price frames. The independent result source is pinned by response hash;
+future official corrections require a new explicit audit.
+
+Replay uses a fixed UTC minute grid in the last hour before the currently
+advertised start, with a 120-second quote-age bound. Every update through each
+clock tick is applied first. Suspensions, deletions, alternate-status changes,
+zero limits and conflicting equal-time records cannot leave old prices active.
+Unrelated alternate-line updates do not remove a valid main line. Both sides of
+a bookmaker board must be complete and compatible, and at least two such books
+must be present in a market. Original decimal prices and capture times remain
+unchanged. No interpolation, backward fill or indefinite carry is used.
+
+The [audit](../../../artifacts/milestone-8/data-audit.json) records 22,249 event
+frames / 28,035 market frames across 461 games, with 13 books actually present.
+These are **derived grid evaluations**, not new independent observations. Raw
+source rows, matched games, usable games, grid ticks and cross-book frames are
+separate units. A price-only opportunity cache contains 42 candidate event
+frames / 51 assignments and never includes final scores or closing features.
+
+Settlement uses official first pitch plus game duration, reported delays and a
+fixed five-minute grading proxy. This is better tied to game timing than the
+earlier generic four-hour delay, but actual bookmaker grading remains unknown.
+Posted limits are retained for audit; cross-book currencies and accepted limits
+are unverified, so common paper stake caps remain assumptions. The modeled 99%
+complete-execution probability is not estimated from these records.
+
+`selection-protocol.json` fixes chronological cohorts, a small entry-control
+grid, minimum sample/retention rules and separate development/test seeds before
+returns are evaluated. `comparison-config.json` freezes the common bankroll,
+fee, solver, limit and risk settings. The earlier Milestone 7 week has already
+been inspected and is not reused as an untouched test set.
+
+```sh
+.venv/bin/python -m app.mlb_history fetch
+.venv/bin/python -m app.mlb_history prepare
+.venv/bin/python -m app.mlb_cache
+```

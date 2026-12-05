@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "counts": {
+    "unique_event_frames": 22249,
+    "unique_market_frames": 28035,
+    "candidate_event_frames": 42,
+    "candidate_assignments": 51
+  },
+  "diagnostics": {
+    "conflicting_equal_time_keys": 45570,
+    "unavailable_updates_seen": 785729,
+    "grid_ticks_considered": 27815,
+    "evaluation_event_frames": 22249,
+    "evaluation_market_frames": 28035
+  },
+  "games_with_usable_price_frames": 461,
+  "books_observed": [
+    "bet365",
+    "betmgm",
+    "betonline",
+    "bovada",
+    "caesars",
+    "circa",
+    "draftkings",
+    "fanatics",
+    "fanduel",
+    "hard_rock",
+    "mybookie",
+    "pinnacle",
+    "thescore"
+  ],
+  "matched_regular_games": 475,
+  "source_counts": {
+    "raw_rows": 149734016,
+    "selected_full_game_traditional_book_ticks": 17337403,
+    "ticks_in_entry_window_and_warmup": 1362312
+  },
+  "matching_exclusions": {
+    "no_unique_official_match_within_30_minutes": 32,
+    "duplicate_provider_id_for_official_game": 0
+  },
+  "result_exclusions": {
+    "missing_or_ambiguous_score_or_timing": 7,
+    "not_final_regular_season": 1
+  },
+  "candidate_cache_sha256": "c925bbd814d85bc51acf9542fd24448daa6eb15e8e00c8722d82583044513173",
+  "preparation_sha256": "6ce2e0a602605d2a0d3237890a9d43f0e5bb6b0d928281d9e91f9bcc4a5e1a82",
+  "protocol_sha256": "de7b48395147af2935b893306ea55ec996dfeed8901ba9829fc8e1bb7d840f12",
+  "replay_source_sha256": "ce5693188594f61d9c524b0bfbc9ce2be30c61fd98507c9c66e829ab07731aa0",
+  "cache_builder_sha256": "c9989840f1c27565d2a2a9acbef17a6b406e901c5cd771fbbc069ebd51f5e781",
+  "period": "June 30\u2013August 7, 2026 source game dates",
+  "unit_warning": "These minute-grid frames are derived evaluations carrying original ticks for at most 120 seconds, not new independent historical observations.",
+  "price_only_cache": "No scores, closing lines or future prices are used for candidate construction."
+}

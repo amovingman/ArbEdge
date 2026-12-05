@@ -78,6 +78,14 @@ Optional future live activation needs a privately supplied provider key and sepa
 
 **Status.** Data audit complete: The Odds Gap free sample week (October 19–25, 2026), pinned Hugging Face revision b9a4988c2d052dc3511368fdaae0ff4313af3a19. 2,267,666 raw quote rows → 1,293,266 accepted quotes → 556,293 complete bookmaker boards → **64,273 cross-book market snapshots** at 1,874 distinct scan timestamps, across 503 events and 15 source sportsbook IDs. Moneylines: 30,366 frames; half-point totals: 33,907. Score-matched subset: **26,786 frames / 192 events**. This is not 50,000 full-feed polls or 50,000 settled games. CC BY-NC 4.0 permits noncommercial research with attribution; raw files remain outside Git. The accounting engine and frozen-protocol archive comparison are implemented. Evaluation uses 14,171 score-qualified market snapshots after the chronological split. Primary holdout: four positions per mode, fixed ROI 2.998016% versus Kelly ROI 2.997960%, −0.000056 percentage points. No 18% improvement is established. Archive runner 3b33731 passed all hosted workflows; the requested acquisition and initial comparison are complete.
 
+## Milestone 8 · Wider historical evaluation and causal entry selection
+
+- [x] Pin and audit a larger independent timestamped archive with final results, checking event identity, source revisions, duplicates, suspension/removal updates and usable score-linked coverage. Keep the existing Milestone 7 result frozen.
+- [ ] Add causal entry-quality controls and a preregistered development/validation/test procedure. Compare net ROI together with trade count, turnover, profit and drawdown; choose parameters only on development data and require adequate traded-event coverage before promoting a variant.
+- [ ] Run the frozen baseline and selected variant on untouched historical games, with common costs/limits and multiple execution seeds. Publish uncertainty, exclusions, all candidates and hosted CI; report no reliable improvement if the evidence does not support one.
+
+**Status.** Larger data/replay audit complete. SmartStake MLB Mainline Odds, June 30–August 7, 2026, CC BY 4.0, immutable revision 2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8: 149,734,016 raw rows, 17,337,403 selected full-game traditional-book ticks, 1,362,312 ticks in the entry window/warmup. Official MLB scores/timing match 475 regular games; 461 have usable prices. Replay yields 22,249 event frames / 28,035 market frames, retaining original quote clocks, with 13 books actually present. Forty-two frames contain cross-book candidates (51 assignments). Grid frames are derived evaluations, not new raw observations. All costs, entry-window controls, candidate grid, chronological splits, minimum 20 development trades and seed lists are fixed before evaluating returns. No wider-data improvement has been measured yet.
+
 ## Project skills
 
 The GitHub skills below are installed for ArbEdge under `.agents/skills`. The source links point to the installed revisions.
@@ -156,6 +164,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Published and verified all three Milestone 7 items. | Acquisition/audit 3a4ec4d, ROI engine/protocol 6032da5 and archive evaluation 3b33731 each passed Quality, Compose and Performance/replay. Final [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47478419920), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47478419892) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47478419896) passed, including 396 functional and eight browser checks. Milestone 7 is complete. The evidence supports dataset scale and the comparison implementation, not an 18% improvement or 50,000 score-qualified evaluation frames. |
 
+| 2026-12-05 | Completed Milestone 8 larger archive/result matching and causal replay audit. | Pinned 37 free partitions and official MLB result/timing response, excluded ambiguous identities and unavailable states, and verified 461 usable scored games. Seventeen new tests cover original clocks/future updates, suspension/removal/reinstatement, line replacement, equal-time conflict/order behavior, freshness, official matching/timing, duplicate frames, score-free caching and hash rejection. The larger audit is separate from the frozen Milestone 7 result. Publishing/hosted verification is pending. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -186,4 +196,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 7 free data and ROI comparison | Complete. 64,273 audited cross-book market snapshots from 15 source sportsbook IDs; 26,786 score-matched and 14,171 chronologically evaluated. Primary later turnover ROI: 2.998016% fixed versus 2.997960% Kelly, four positions each. All item commits passed hosted CI; final [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47478419920), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47478419892) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47478419896) passed on 3b33731. Source hashes, frozen protocol, scenarios and limitations: artifacts/milestone-7. |
 
-**Next action.** The requested free-data acquisition and initial ROI comparison are complete. A broader ROI claim would require more score-linked observations, longer independent evaluation periods and verified execution/settlement assumptions. Do not claim an 18% lift or a 50,000-snapshot settled ROI comparison from the present evidence.
+**Next action.** Publish the verified Milestone 8 larger-data audit, then implement the frozen entry-selection experiment and evaluate development before any validation/test decision.

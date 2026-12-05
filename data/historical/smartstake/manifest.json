@@ -1,0 +1,282 @@
+{
+  "dataset": "SmartStake MLB Mainline Odds (2026)",
+  "publisher": "SmartStake",
+  "revision": "2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8",
+  "source": "https://huggingface.co/datasets/SmartStake/mlb-mainlines",
+  "license": "CC-BY-4.0",
+  "attribution": "SmartStake (2026). SmartStake MLB Mainline Odds (2026). Hugging Face. CC BY 4.0. Final scores: MLB Stats API.",
+  "score_source": "https://statsapi.mlb.com",
+  "files": [
+    {
+      "name": "2026-06-30.parquet",
+      "source_path": "game_date=2026-06-30/part-000.parquet",
+      "bytes": 1964003,
+      "sha256": "6fa15ac8d267f17e2d0157b8f93bc3f5f872f6128faa0e3cfb917c9846cc4f81",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-06-30/part-000.parquet"
+    },
+    {
+      "name": "2026-07-01.parquet",
+      "source_path": "game_date=2026-07-01/part-000.parquet",
+      "bytes": 11853334,
+      "sha256": "1791d9a6c92336308a06b49353f24b57ab205eb1883c664811d9ffc2f1743a56",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-01/part-000.parquet"
+    },
+    {
+      "name": "2026-07-02.parquet",
+      "source_path": "game_date=2026-07-02/part-000.parquet",
+      "bytes": 7841515,
+      "sha256": "205701c779fe926fc7bfd00f25eef1b3d0794bcb497ecbe0ab19539e0f678baf",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-02/part-000.parquet"
+    },
+    {
+      "name": "2026-07-03.parquet",
+      "source_path": "game_date=2026-07-03/part-000.parquet",
+      "bytes": 12700143,
+      "sha256": "8e197e04fd86e797a37d3f37a62e00443fffac30e6fc19ce61539c2a4c42e100",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-03/part-000.parquet"
+    },
+    {
+      "name": "2026-07-04.parquet",
+      "source_path": "game_date=2026-07-04/part-000.parquet",
+      "bytes": 10359046,
+      "sha256": "d6b026734b68278a1c1b44415d3f8a87c949ebd7bb28e8fb3ace5c1855c4f846",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-04/part-000.parquet"
+    },
+    {
+      "name": "2026-07-05.parquet",
+      "source_path": "game_date=2026-07-05/part-000.parquet",
+      "bytes": 7862257,
+      "sha256": "3600ec6ce297e533cca61ee951d59f85c8a1a3bdcf1edcfb5b6d03dc0522079c",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-05/part-000.parquet"
+    },
+    {
+      "name": "2026-07-06.parquet",
+      "source_path": "game_date=2026-07-06/part-000.parquet",
+      "bytes": 7777438,
+      "sha256": "fefe93aaa8d0b2d33a1a3bad26a56fe5c30c01a0dde3ddc389cf2c08289516f9",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-06/part-000.parquet"
+    },
+    {
+      "name": "2026-07-07.parquet",
+      "source_path": "game_date=2026-07-07/part-000.parquet",
+      "bytes": 8882600,
+      "sha256": "a22c0e2fd7cd676d339b6591733da646f5bbb17dfd21f58ff83319a9873f0e58",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-07/part-000.parquet"
+    },
+    {
+      "name": "2026-07-08.parquet",
+      "source_path": "game_date=2026-07-08/part-000.parquet",
+      "bytes": 12081083,
+      "sha256": "ab8bc94866512d2b12ed3846920c953051f0a5fb4ad0ee6c06294503b84ae967",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-08/part-000.parquet"
+    },
+    {
+      "name": "2026-07-09.parquet",
+      "source_path": "game_date=2026-07-09/part-000.parquet",
+      "bytes": 9671646,
+      "sha256": "eff5e6280b5ba9d8c7ec8fcbb0b996d7a87c2d9ec83a948310d783ff62b07600",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-09/part-000.parquet"
+    },
+    {
+      "name": "2026-07-10.parquet",
+      "source_path": "game_date=2026-07-10/part-000.parquet",
+      "bytes": 13981611,
+      "sha256": "34d4204ecd307662b8717e6248e1bd9c5db84f4ab637e9df2266cc38ed3eb5b9",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-10/part-000.parquet"
+    },
+    {
+      "name": "2026-07-11.parquet",
+      "source_path": "game_date=2026-07-11/part-000.parquet",
+      "bytes": 8124599,
+      "sha256": "aab9428ff15cbf0e07d5c09351630186c879b658d6602b63b07dd1d30dd6e641",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-11/part-000.parquet"
+    },
+    {
+      "name": "2026-07-12.parquet",
+      "source_path": "game_date=2026-07-12/part-000.parquet",
+      "bytes": 10885877,
+      "sha256": "abd362dec69807a53856ba6db6a0c40b9ab4775326dca84962d6b945684afdd2",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-12/part-000.parquet"
+    },
+    {
+      "name": "2026-07-14.parquet",
+      "source_path": "game_date=2026-07-14/part-000.parquet",
+      "bytes": 240324,
+      "sha256": "6ba9b159f6852bb9c2da856c3f17f08df412bcef6fd2ec9148d773884bd1230f",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-14/part-000.parquet"
+    },
+    {
+      "name": "2026-07-16.parquet",
+      "source_path": "game_date=2026-07-16/part-000.parquet",
+      "bytes": 1420703,
+      "sha256": "178970c904c7f5bed9eff30e94f82ba809644a8df996d131729e676a4723347c",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-16/part-000.parquet"
+    },
+    {
+      "name": "2026-07-17.parquet",
+      "source_path": "game_date=2026-07-17/part-000.parquet",
+      "bytes": 13795941,
+      "sha256": "a2c5d9204e8513759613e8698d9b0715f7ac9c3939c99c825d6788e570a4e97c",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-17/part-000.parquet"
+    },
+    {
+      "name": "2026-07-18.parquet",
+      "source_path": "game_date=2026-07-18/part-000.parquet",
+      "bytes": 15334760,
+      "sha256": "d26c01ada6ed6c07047b36d37fed04a1811d05491efa4361fb80a4017ee2ee57",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-18/part-000.parquet"
+    },
+    {
+      "name": "2026-07-19.parquet",
+      "source_path": "game_date=2026-07-19/part-000.parquet",
+      "bytes": 12486503,
+      "sha256": "708b7dd9dc9b2ebd79f598d5a980ccb506348a0aa697ca6ce884849c698ae96d",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-19/part-000.parquet"
+    },
+    {
+      "name": "2026-07-20.parquet",
+      "source_path": "game_date=2026-07-20/part-000.parquet",
+      "bytes": 17642660,
+      "sha256": "136f8bb3d17f5a4bf7926549ead67a5005acff685f04a1db8649d97b972bef07",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-20/part-000.parquet"
+    },
+    {
+      "name": "2026-07-21.parquet",
+      "source_path": "game_date=2026-07-21/part-000.parquet",
+      "bytes": 13861626,
+      "sha256": "760f1d78c72082408eb80531e86e2aa86821550c86f9cae0a9986e91a4d3ae72",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-21/part-000.parquet"
+    },
+    {
+      "name": "2026-07-22.parquet",
+      "source_path": "game_date=2026-07-22/part-000.parquet",
+      "bytes": 14396930,
+      "sha256": "7ee65b4a958790b7fde48ae7b356dba2c964daf8f57ca00f273ba8291db9b294",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-22/part-000.parquet"
+    },
+    {
+      "name": "2026-07-23.parquet",
+      "source_path": "game_date=2026-07-23/part-000.parquet",
+      "bytes": 4080428,
+      "sha256": "a659a46d3dabfeb867d38ed0a07de60b16496206b34b09db505b0217acc4b5e4",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-23/part-000.parquet"
+    },
+    {
+      "name": "2026-07-24.parquet",
+      "source_path": "game_date=2026-07-24/part-000.parquet",
+      "bytes": 26388256,
+      "sha256": "2ff51e3c6a16db956110270523ab9fb021b6232fe6d80d5497fe4477e7eec90a",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-24/part-000.parquet"
+    },
+    {
+      "name": "2026-07-25.parquet",
+      "source_path": "game_date=2026-07-25/part-000.parquet",
+      "bytes": 16301254,
+      "sha256": "ccdd61f290e22935b75eba78a048aade249e9d34c1742590ef3af73188665091",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-25/part-000.parquet"
+    },
+    {
+      "name": "2026-07-26.parquet",
+      "source_path": "game_date=2026-07-26/part-000.parquet",
+      "bytes": 14282923,
+      "sha256": "c94e13fbaef5541718874e4dbf3f487dd638434cba379139750f8a316367c541",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-26/part-000.parquet"
+    },
+    {
+      "name": "2026-07-27.parquet",
+      "source_path": "game_date=2026-07-27/part-000.parquet",
+      "bytes": 17006932,
+      "sha256": "a59bd219cce0e8c3f9c0990926d9baa417e19ddb4c1ddf3658bc1b6c0b514da8",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-27/part-000.parquet"
+    },
+    {
+      "name": "2026-07-28.parquet",
+      "source_path": "game_date=2026-07-28/part-000.parquet",
+      "bytes": 21952001,
+      "sha256": "1fbacd051ee4323b758027319720a6145e6e359342c774aef2178a179e3119c0",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-28/part-000.parquet"
+    },
+    {
+      "name": "2026-07-29.parquet",
+      "source_path": "game_date=2026-07-29/part-000.parquet",
+      "bytes": 17743244,
+      "sha256": "e6dcf3e8cd1d39f72765282453bc1549b10255dc24dd5782d2f34cfdf641ac7c",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-29/part-000.parquet"
+    },
+    {
+      "name": "2026-07-30.parquet",
+      "source_path": "game_date=2026-07-30/part-000.parquet",
+      "bytes": 10173509,
+      "sha256": "987bbd5dbafa62589e3774aab82052652ab4dd4484d93a129bdae3cb6de43e8f",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-30/part-000.parquet"
+    },
+    {
+      "name": "2026-07-31.parquet",
+      "source_path": "game_date=2026-07-31/part-000.parquet",
+      "bytes": 29873365,
+      "sha256": "1f0fb0494140b4d1854ace435fb9f65ad50a4242aaa89ba51c9c2a45cfc258d2",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-07-31/part-000.parquet"
+    },
+    {
+      "name": "2026-08-01.parquet",
+      "source_path": "game_date=2026-08-01/part-000.parquet",
+      "bytes": 36270510,
+      "sha256": "dcc3bbc2a0fe0eed1c1ac78a80dd80a3ffd4ab8d2d305ba0ca5591d0f8220629",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-01/part-000.parquet"
+    },
+    {
+      "name": "2026-08-02.parquet",
+      "source_path": "game_date=2026-08-02/part-000.parquet",
+      "bytes": 22150440,
+      "sha256": "bbe1281f07b9f205b966bd700adabb073eba5875bf2386196a27820c0d549463",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-02/part-000.parquet"
+    },
+    {
+      "name": "2026-08-03.parquet",
+      "source_path": "game_date=2026-08-03/part-000.parquet",
+      "bytes": 10196552,
+      "sha256": "48b72fe9c34ed5b69765b92849c8fcf11e8ace6ec3de02f4524050b7c417383c",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-03/part-000.parquet"
+    },
+    {
+      "name": "2026-08-04.parquet",
+      "source_path": "game_date=2026-08-04/part-000.parquet",
+      "bytes": 27084026,
+      "sha256": "9941081bf1be9adc3dbe8e7eb449d06f9315a707363ea8f9c92983af36ec5a17",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-04/part-000.parquet"
+    },
+    {
+      "name": "2026-08-05.parquet",
+      "source_path": "game_date=2026-08-05/part-000.parquet",
+      "bytes": 16261651,
+      "sha256": "5e73cea8c03479c7e4ab65c349ecf6982632b7e503e4d83124180eda02036ce6",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-05/part-000.parquet"
+    },
+    {
+      "name": "2026-08-06.parquet",
+      "source_path": "game_date=2026-08-06/part-000.parquet",
+      "bytes": 11512668,
+      "sha256": "c0a73a9f03092fb301d7e581a671edabea2591776acb3c55946c3e33fb4fdb05",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-06/part-000.parquet"
+    },
+    {
+      "name": "2026-08-07.parquet",
+      "source_path": "game_date=2026-08-07/part-000.parquet",
+      "bytes": 2021738,
+      "sha256": "df1b45b41d568b2d97ce0b073cf676d2e1be5db31445b5335da4bc9408b65102",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/game_date=2026-08-07/part-000.parquet"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4494,
+      "sha256": "68fdc7e9b15e5c9e523249fb11688063ccf2dd6e517ef764561ea92ea7acb32d",
+      "url": "https://huggingface.co/datasets/SmartStake/mlb-mainlines/resolve/2f2bbc6e315e93a32bf417fc2e53be7bc84e14d8/README.md"
+    },
+    {
+      "name": "mlb-schedule.json",
+      "bytes": 700230,
+      "sha256": "f684967fc82d5b575074f1e5922140cfa902b78a27cc63f1ebcf7d723783dccc",
+      "url": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&startDate=2026-06-30&endDate=2026-08-07&hydrate=gameInfo"
+    }
+  ]
+}

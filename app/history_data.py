@@ -28,8 +28,8 @@ def manifest() -> dict:
     return json.loads((ROOT / "manifest.json").read_text())
 
 
-def verify(directory: Path) -> dict:
-    info = manifest()
+def verify(directory: Path, *, info: dict | None = None) -> dict:
+    info = manifest() if info is None else info
     for file in info["files"]:
         path = directory / file["name"]
         if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != file["sha256"]:
@@ -37,9 +37,10 @@ def verify(directory: Path) -> dict:
     return info
 
 
-def fetch(directory: Path) -> None:
+def fetch(directory: Path, *, info: dict | None = None) -> None:
     directory.mkdir(parents=True, exist_ok=True)
-    for file in manifest()["files"]:
+    info = manifest() if info is None else info
+    for file in info["files"]:
         target = directory / file["name"]
         if target.exists():
             if hashlib.sha256(target.read_bytes()).hexdigest() != file["sha256"]:
@@ -59,7 +60,7 @@ def fetch(directory: Path) -> None:
             temporary.replace(target)
         finally:
             temporary.unlink(missing_ok=True)
-    verify(directory)
+    verify(directory, info=info)
 
 
 def prepare_prices(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:

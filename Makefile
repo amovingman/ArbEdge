@@ -36,3 +36,11 @@ history-audit:
 	$(PYTHON) -m app.history_data audit
 roi-comparison:
 	$(PYTHON) -m app.roi_backtest
+
+.PHONY: mlb-history-fetch mlb-history-prepare mlb-history-audit
+mlb-history-fetch:
+	$(PYTHON) -m app.mlb_history fetch
+mlb-history-prepare:
+	$(PYTHON) -m app.mlb_history prepare
+mlb-history-audit:
+	$(PYTHON) -m app.mlb_cache

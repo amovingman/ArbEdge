@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "development_end": "2026-07-13T00:00:00Z",
+  "validation_end": "2026-07-24T00:00:00Z",
+  "replay_step_seconds": 60,
+  "entry_window_seconds": 3600,
+  "freshness_seconds": 120,
+  "execution_delay_seconds": 1,
+  "net_return_floors": [
+    "0",
+    "0.02",
+    "0.03",
+    "0.04"
+  ],
+  "confirmation_ticks": [
+    1,
+    2
+  ],
+  "minimum_development_trades": 20,
+  "minimum_retained_trade_fraction": "0.5",
+  "development_seeds": [
+    1729,
+    2718,
+    3141,
+    5772,
+    8119
+  ],
+  "test_seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ],
+  "bootstrap_repetitions": 2000,
+  "selection_metric": "Mean modeled turnover ROI across development seeds; validation cannot change the selected parameters. If no variant qualifies, retain baseline.",
+  "notes": [
+    "Use only regular-season games with uniquely matched official results.",
+    "The earlier Milestone 7 week is already inspected and is not an untouched test set.",
+    "Report trade counts, profit, turnover, drawdown and uncertainty; a higher conditional ROI with fewer trades is not automatically a better portfolio."
+  ],
+  "settlement_grace_seconds": 300,
+  "settlement_clock": "Official first pitch + game duration + reported delay duration + 300-second modeled grading grace. Exclude games lacking these official fields."
+}

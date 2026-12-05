@@ -155,6 +155,23 @@ trade ledgers, drawdowns and limitations are in the
 [research results](artifacts/milestone-7/README.md). The keyless viewer continues to use
 the small attributed SharpAPI archive independently.
 
+## Wider MLB evaluation
+
+Milestone 8 adds a separately pinned [SmartStake MLB tick archive](data/historical/smartstake/README.md)
+under CC BY 4.0, matched to official MLB scores and game timing. The audit finds
+461 games with usable prices and 28,035 derived minute-grid market frames across
+June 30–August 7, 2026. Original quote clocks, suspensions, deletions and line
+changes are preserved; grid frames are not counted as new raw observations.
+
+```sh
+make mlb-history-fetch    # about 496 MB, free; raw files stay outside Git/Docker
+make mlb-history-prepare  # official identity and score/timing matching
+make mlb-history-audit    # causal replay and price-only opportunity cache
+```
+
+Entry-selection controls and untouched-game evaluation are in progress under a
+frozen protocol. No wider-sample ROI improvement has been established yet.
+
 ## Replay smoke
 
 `make smoke` loads `tests/fixtures/pregame.json`, validates the versioned quote
