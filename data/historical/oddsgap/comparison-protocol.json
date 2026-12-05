@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "evaluation_split_at": "2026-10-23T04:00:00Z",
+  "settlement_delay_seconds": 14400,
+  "bootstrap_repetitions": 2000,
+  "comparison": {
+    "bankroll": "10000",
+    "execution": {
+      "success_probability": "0.99",
+      "failure_loss_fraction": "1"
+    },
+    "kelly_fraction": "0.25",
+    "fixed_fraction": "0.01",
+    "per_event_fraction": "0.02",
+    "aggregate_fraction": "0.10",
+    "terms": {
+      "min_stake": "1",
+      "max_stake": "1000",
+      "max_total_stake": "2000",
+      "stake_increment": "0.01",
+      "commission_rate": "0",
+      "stake_fee_rate": "0.001"
+    },
+    "max_age_seconds": 120,
+    "execution_delay_seconds": 1,
+    "seed": 1729
+  }
+}

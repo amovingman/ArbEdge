@@ -73,10 +73,10 @@ Optional future live activation needs a privately supplied provider key and sepa
 ## Milestone 7 · Historical scale and ROI comparison
 
 - [x] Verify a free historical archive with at least 50,000 distinct usable market-board observations. Pin its revision, hashes and license; report quote rows, bookmaker-board snapshots, cross-book market snapshots and scan timestamps separately. Exclude prediction markets/exchanges and audit chronology, outcomes, duplicates and settlement assumptions before claiming coverage.
-- [ ] Build a reproducible paper portfolio comparison of fixed-fraction and fractional Kelly-style allocation using the same information, constraints and execution scenarios. Track cash, reserved capital, settlements, fees, ROI on turnover, bankroll return and drawdown. Verify accounting and no-lookahead behavior against hand-calculated cases.
+- [x] Build a reproducible paper portfolio comparison of fixed-fraction and fractional Kelly-style allocation using the same information, constraints and execution scenarios. Track cash, reserved capital, settlements, fees, ROI on turnover, bankroll return and drawdown. Verify accounting and no-lookahead behavior against hand-calculated cases.
 - [ ] Run the comparison on the audited archive with a frozen chronological evaluation split, report exclusions and sensitivity, and publish measured results and hosted CI. No 18% improvement is an acceptance target; report the result actually measured.
 
-**Status.** Data audit complete: The Odds Gap free sample week (October 19–25, 2026), pinned Hugging Face revision b9a4988c2d052dc3511368fdaae0ff4313af3a19. 2,267,666 raw quote rows → 1,293,266 accepted quotes → 556,293 complete bookmaker boards → **64,273 cross-book market snapshots** at 1,874 distinct scan timestamps, across 503 events and 15 source sportsbook IDs. Moneylines: 30,366 frames; half-point totals: 33,907. Score-matched subset: **26,786 frames / 192 events**. This is not 50,000 full-feed polls or 50,000 settled games. CC BY-NC 4.0 permits noncommercial research with attribution; raw files remain outside Git. Paper ROI implementation is next; no ROI improvement is measured.
+**Status.** Data audit complete: The Odds Gap free sample week (October 19–25, 2026), pinned Hugging Face revision b9a4988c2d052dc3511368fdaae0ff4313af3a19. 2,267,666 raw quote rows → 1,293,266 accepted quotes → 556,293 complete bookmaker boards → **64,273 cross-book market snapshots** at 1,874 distinct scan timestamps, across 503 events and 15 source sportsbook IDs. Moneylines: 30,366 frames; half-point totals: 33,907. Score-matched subset: **26,786 frames / 192 events**. This is not 50,000 full-feed polls or 50,000 settled games. CC BY-NC 4.0 permits noncommercial research with attribution; raw files remain outside Git. The tested accounting engine and pre-result comparison protocol are implemented; the archive evaluation runner is next. No archive ROI improvement is measured.
 
 ## Project skills
 
@@ -146,6 +146,10 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 7 pinned free archive acquisition and audit. | Immutable public files pass SHA-256 validation; 13 new tests cover snapshot units, duplicate rejection, incomplete/soccer boards, total-line boundaries, pregame availability, schedule revisions, mirrored score validation and bounded/idempotent downloads. Audit verifies 64,273 cross-book snapshots; only 26,786 have compatible score records. Raw data is ignored and Docker-excluded. Larger counts do not establish 18% ROI or current odds. Hosted publishing verification is pending. |
 
+| 2026-12-04 | Verified hosted CI for Milestone 7 acquisition/audit commit 3a4ec4d. | [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47476819054), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47476819065) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47476819043) passed. All 371 functional tests and eight hosted browser checks pass; raw licensed downloads are not committed. |
+
+| 2026-12-04 | Completed the Milestone 7 matched-policy paper ROI accounting engine. | Twenty new tests check hand-calculated turnover ROI versus bankroll growth, locked capital and settlement ordering, fees/rounding, actual score payouts, two-way voids, half-point totals, deterministic shared execution failures, expected-profit gates, idempotency, chronology, future data and undefined relative lift. Both modes use the same solver/limits/fees; one position per event. comparison-protocol.json freezes seed 1729, 99% assumed complete execution, 0.1% stake fee, 4-hour modeled settlement delay and October 23 04:00 UTC evaluation cutoff before archive results are inspected. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -174,4 +178,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Keyless historical viewer | Complete on d91b8da. Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47473648397), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47473648365) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47473648404) passed. Thirteen historical ticks reproduce the frozen backtest; 358 functional/eight browser checks and real stream recovery pass. Attribution, explicit recording date, independent seeking and paper assumptions are visible. Evidence: artifacts/historical-viewer. |
 
-**Next action.** Publish the completed Milestone 7 acquisition/audit item and verify hosted CI while building the fixed-fraction/Kelly paper ROI comparison. The result-qualified subset is smaller than overall odds coverage.
+**Next action.** Publish the verified ROI accounting engine, then run the frozen archive comparison on score-qualified data and report exclusions/sensitivity. No 18% improvement is established.

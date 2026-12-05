@@ -145,8 +145,9 @@ make history-audit  # hashes, exclusions, distinct counts and outcome coverage
 ```
 
 Raw downloads stay outside Git and Docker. [Audit JSON](artifacts/milestone-7/data-audit.json)
-records coverage and limitations. The ROI comparison is being implemented;
-no 18% improvement is currently established. The keyless viewer continues to use
+records coverage and limitations. The [paper ROI accounting engine](docs/ROI_COMPARISON.md) is implemented and
+the comparison protocol is frozen before archive results are inspected. The
+archive evaluation runner is next; no 18% improvement is established. The keyless viewer continues to use
 the small attributed SharpAPI archive independently.
 
 ## Replay smoke
