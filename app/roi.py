@@ -127,13 +127,17 @@ class PaperLedger:
         self.curve.append({"at": at.isoformat(), "cash": str(self.cash),
                            "reserved_principal": str(self.reserved), "equity": str(self.equity)})
 
+    def execution_succeeds(self, event: str) -> bool:
+        """Overridable for exact scenario analysis; default retains frozen seeded draws."""
+        return execution_success(event, self.config)
+
     def settle_through(self, at: datetime, results: dict[str, Settlement]):
         ready = sorted((results[event].settled_at, event) for event in self.pending
                        if results[event].settled_at <= at)
         for moment, event in ready:
             position = self.pending.pop(event)
             plan = position.plan
-            success = execution_success(event, self.config)
+            success = self.execution_succeeds(event)
             payout = successful_payout(plan, results[event]) if success else (
                 plan.total_cost * (1 - self.config.execution.failure_loss_fraction)
             )

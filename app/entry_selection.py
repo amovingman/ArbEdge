@@ -42,9 +42,9 @@ class Confirmations:
 
 
 def run_policy(records: list[dict], results: dict[str, Settlement], config: ComparisonConfig,
-               controls: EntryControls, *, mode="fractional_kelly") -> dict:
+               controls: EntryControls, *, mode="fractional_kelly", ledger_factory=PaperLedger) -> dict:
     with localcontext(Context(prec=50)):
-        ledger = PaperLedger(mode, config, minimum_net_return=controls.minimum_net_return)
+        ledger = ledger_factory(mode, config, minimum_net_return=controls.minimum_net_return)
         confirmation = Confirmations(controls.confirmation_ticks)
         previous = None
         for record in records:
