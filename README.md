@@ -191,7 +191,9 @@ assumptions, original Kelly averages **+1.117093% net turnover ROI** across all
 money. The original five seeds average +1.438271% on this expanded whole period,
 including losing seed 401. This does not replace the earlier −7.084032% result.
 
-The opt-in smaller-stake retry averages +0.998344%, so it does not improve
+On the same original 204-game period and 105 seeds, the expanded window returns
++0.928063% versus −0.194696% for the original window. Uncertainty is wide and
+this remains retrospective. The opt-in smaller-stake retry averages +0.998344%, so it does not improve
 controlled ROI and is not promoted. Extra earlier quotes on inspected games are
 retrospective research, not independent confirmation or live profits. See the
 [loss diagnosis and complete comparison](artifacts/milestone-9/README.md),

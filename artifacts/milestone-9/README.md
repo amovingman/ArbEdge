@@ -102,3 +102,36 @@ This is a **positive retrospective paper backtest**, not a fresh holdout or a
 live-profit claim. Actual accepted limits, bookmaker-specific grading, liquidity
 and execution probabilities remain unmeasured. Independent future games and
 measured execution data are the next requirements for a general ROI claim.
+
+A supplemental [matched-period control](later-cohort-summary.json) uses exactly
+the original 204-game later cohort and capture cutoff, the unchanged legacy
+allocator, and the same 105 seeds on each window:
+
+| Entry window, same 204 games | 105-seed mean turnover ROI | Original five-seed mean | Trades per run |
+| --- | ---: | ---: | ---: |
+| Original last hour | −0.194696% | −7.084032% | 2–3 |
+| Expanded last 24 hours | **+0.928063%** | **+0.869248%** | 16 |
+
+This comparison isolates the expanded entry window; it does not add the earlier
+development games or change execution assumptions. The descriptive difference
+is +1.122759 percentage points. Its conditional paired event/seed bootstrap 95%
+interval remains very wide, [−11.704493, +9.375887] points, with 1,745 valid and
+255 undefined no-turnover replicates. A positive mean is not statistically
+conclusive improvement. No further parameters were chosen from these controls.
+
+All [original-window control runs](original-window-control.json.gz) and
+[expanded later-period control runs](later-cohort-control.json.gz) are published,
+including losses. They use `app.mlb_experiment.split_cohorts` with the original
+`selection-protocol.json`, then `run_policy` / `expanded_experiment.evaluate`
+with the common config and fixed seed list. The full-window and same-period
+results therefore have separate auditable inputs, denominators and scopes.
+
+Each roadmap item passed all three hosted workflows: diagnosis `cb3beb7`,
+allocator/replay `350199f`, and result release `06027cd`. Final result
+[Quality](https://github.com/amovingman/ArbEdge/actions/runs/47486961593),
+[Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47486961598)
+and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47486961619)
+passed, including 439 functional and eight browser checks. Independent accounting
+reconciliation covers all 8,324 trade records in the primary 315 policy/seed
+runs: exact fees, profit/turnover, unique events, pregame entry and modeled
+full-loss failures.
