@@ -1,0 +1,133 @@
+from datetime import timedelta
+from decimal import Decimal
+
+import psycopg
+import pytest
+from fastapi.testclient import TestClient
+from test_storage import BASE, NOW
+
+from app.cache import RedisCache
+from app.main import create_app
+from app.schemas import Quote
+from app.service import OpportunityService
+
+pytestmark = pytest.mark.integration
+
+
+@pytest.fixture
+def api(store, source, monkeypatch):
+    import os
+
+    clock = [NOW]
+    store.publish(source, BASE, cursor=0, label="Synthetic fixture", now=NOW)
+    cache = RedisCache(os.environ.get("ARBEDGE_TEST_REDIS_URL", "redis://127.0.0.1:1"))
+    service = OpportunityService(store, cache, source=source, clock=lambda: clock[0])
+    with TestClient(create_app(service)) as client:
+        yield client, service, clock
+
+
+def receive_kind(socket, kind):
+    for _ in range(5):
+        message = socket.receive_json()
+        if message["type"] == kind:
+            return message
+    pytest.fail(f"No {kind} received")
+
+
+def test_current_health_and_history_endpoints(api):
+    client, service, _ = api
+    payload = client.get("/api/opportunities").json()
+    assert payload["sequence"] == 1
+    assert len(payload["opportunities"]) == 1
+    assert Decimal(payload["opportunities"][0]["preview"]["worst_profit"]) == 5
+    assert client.get("/api/health").json()["postgres"]
+    history = client.get("/api/history?limit=1").json()
+    assert history["entries"][0]["opportunity_count"] == 1
+    assert client.get("/api/history?limit=0").status_code == 422
+    assert client.get("/api/history?before=1").json()["entries"] == []
+    assert service.cache.read(service.source, 1) is not None
+
+
+def test_initial_snapshot_delta_expiry_and_reconnect(api):
+    client, _, clock = api
+    with client.websocket_connect("/ws/opportunities") as socket:
+        initial = socket.receive_json()
+        assert initial["type"] == "snapshot"
+        identifier = initial["opportunities"][0]["id"]
+        clock[0] = NOW + timedelta(seconds=61)
+        delta = receive_kind(socket, "delta")
+        assert delta["previous_sequence"] == 1
+        assert delta["sequence"] == 2
+        assert delta["removed"] == [identifier]
+        assert delta["source"]["freshness"] == "stale"
+    with client.websocket_connect("/ws/opportunities?after=1") as socket:
+        message = socket.receive_json()
+        assert message["type"] == "snapshot"
+        assert message["resync"]
+        assert message["sequence"] == 2
+        assert message["opportunities"] == []
+
+
+def test_explicit_resync_and_missed_revisions(api, store, source):
+    client, _, clock = api
+    with client.websocket_connect("/ws/opportunities") as socket:
+        assert socket.receive_json()["sequence"] == 1
+        for cursor in (1, 2):
+            moment = NOW + timedelta(seconds=cursor)
+            quotes = tuple(Quote.model_validate({
+                **quote.model_dump(), "quoted_at": moment, "observed_at": moment,
+            }) for quote in BASE.quotes)
+            snapshot = BASE.model_copy(update={
+                "snapshot_id": f"update-{cursor}", "captured_at": moment, "quotes": quotes,
+            })
+            store.publish(source, snapshot, cursor=cursor, label="Synthetic fixture", now=moment)
+        clock[0] = NOW + timedelta(seconds=2)
+        socket.send_json({"type": "resync"})
+        message = receive_kind(socket, "snapshot")
+        assert message["sequence"] == 3
+        assert message["resync"]
+        assert len(message["opportunities"]) == 1
+
+
+def test_redis_loss_does_not_interrupt_opportunities_or_clients(api, monkeypatch):
+    import redis
+
+    client, service, _ = api
+    def unavailable(*args, **kwargs):
+        raise redis.ConnectionError("Redis disconnected")
+    monkeypatch.setattr(service.cache.client, "get", unavailable)
+    monkeypatch.setattr(service.cache.client, "eval", unavailable)
+    monkeypatch.setattr(service.cache.client, "ping", unavailable)
+    assert client.get("/api/opportunities").status_code == 200
+    assert client.get("/api/health").json()["status"] == "degraded"
+    with client.websocket_connect("/ws/opportunities") as socket:
+        assert len(socket.receive_json()["opportunities"]) == 1
+
+
+def test_database_loss_and_recovery_on_same_websocket(api, monkeypatch):
+    client, service, _ = api
+    original = service.store.expire
+    def unavailable(*args, **kwargs):
+        raise psycopg.OperationalError("Database disconnected")
+    with client.websocket_connect("/ws/opportunities") as socket:
+        assert socket.receive_json()["type"] == "snapshot"
+        monkeypatch.setattr(service.store, "expire", unavailable)
+        assert client.get("/api/opportunities").status_code == 503
+        assert client.get("/api/health").status_code == 503
+        message = receive_kind(socket, "status")
+        assert message["state"] == "unavailable"
+        monkeypatch.setattr(service.store, "expire", original)
+        socket.send_json({"type": "resync"})
+        recovered = receive_kind(socket, "snapshot")
+        assert recovered["sequence"] == 1
+        assert recovered["resync"]
+
+
+def test_client_disconnect_does_not_affect_another_client(api):
+    client, _, _ = api
+    with client.websocket_connect("/ws/opportunities") as first:
+        assert first.receive_json()["sequence"] == 1
+        with client.websocket_connect("/ws/opportunities") as second:
+            assert second.receive_json()["sequence"] == 1
+        first.send_json({"type": "resync"})
+        assert receive_kind(first, "snapshot")["sequence"] == 1

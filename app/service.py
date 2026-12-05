@@ -1,0 +1,98 @@
+"""Current opportunity views rebuilt from durable stream state."""
+
+import hashlib
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+
+from app.cache import RedisCache
+from app.detection import scan
+from app.staking import StakeRequest, allocate
+from app.storage import PostgresStore, StoredFrame
+
+
+def frame_metadata(frame: StoredFrame, now: datetime) -> dict:
+    age = max(0, (now - frame.received_at).total_seconds())
+    return {
+        "id": frame.source, "label": frame.label, "mode": frame.mode, "cursor": frame.cursor,
+        "last_received_at": frame.received_at.isoformat(),
+        "logical_time": (frame.clock_at + timedelta(seconds=age)).isoformat(),
+        "age_seconds": round(age, 1),
+        "freshness": "stale" if age > frame.checkpoint.max_age_seconds else "fresh",
+        "max_age_seconds": frame.checkpoint.max_age_seconds,
+    }
+
+
+def build_view(frame: StoredFrame, now: datetime) -> dict:
+    opportunities = []
+    terms = frame.paper_config.books if frame.paper_config else {}
+    for candidate in scan(
+        frame.snapshot, at=frame.snapshot.captured_at,
+        max_age=timedelta(seconds=frame.checkpoint.max_age_seconds),
+    ):
+        identity = candidate.market.model_dump_json() + repr(tuple(
+            leg.sportsbook_id for leg in candidate.legs
+        ))
+        preview = allocate(candidate, StakeRequest(budget="100", books=terms))
+        details = preview.model_dump(mode="json", exclude={"candidate"})
+        opportunities.append({
+            **candidate.model_dump(mode="json"),
+            "id": hashlib.sha256(identity.encode()).hexdigest()[:24],
+            "theoretical_return": str(candidate.theoretical_return),
+            "preview": details, "preview_budget": "100",
+        })
+    return {
+        "sequence": frame.sequence, "source": frame_metadata(frame, now),
+        "server_time": now.isoformat(), "quote_count": len(frame.snapshot.quotes),
+        "quotes": frame.snapshot.model_dump(mode="json"),
+        "opportunities": opportunities,
+        "paper_allocation": frame.paper_result.model_dump(mode="json") if frame.paper_result else None,
+    }
+
+
+class OpportunityService:
+    def __init__(
+        self, store: PostgresStore, cache: RedisCache, *, source: str = "demo",
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+    ):
+        self.store = store
+        self.cache = cache
+        self.source = source
+        self.clock = clock
+
+    def current(self) -> dict:
+        now = self.clock()
+        frame = self.store.expire(self.source, now=now)
+        if frame is None:
+            return {
+                "sequence": 0, "source": {
+                    "id": self.source, "mode": "recorded", "label": "Waiting for the worker",
+                    "freshness": "waiting", "age_seconds": None, "cursor": None,
+                    "last_received_at": None, "logical_time": None, "max_age_seconds": 60,
+                },
+                "server_time": now.isoformat(), "quote_count": 0, "quotes": None,
+                "opportunities": [], "paper_allocation": None,
+            }
+        view = self.cache.read(self.source, frame.sequence)
+        if view is None:
+            view = build_view(frame, now)
+            self.cache.write(self.source, view)
+        view["source"] = frame_metadata(frame, now)
+        view["server_time"] = now.isoformat()
+        return view
+
+    def history(self, *, limit: int, before: int | None) -> dict:
+        frames = self.store.history(self.source, limit=limit, before=before)
+        rows = []
+        for frame in frames:
+            opportunities = scan(
+                frame.snapshot, at=frame.snapshot.captured_at,
+                max_age=timedelta(seconds=frame.checkpoint.max_age_seconds),
+            )
+            rows.append({
+                "sequence": frame.sequence, "cursor": frame.cursor,
+                "as_of": frame.snapshot.captured_at.isoformat(),
+                "quote_count": len(frame.snapshot.quotes),
+                "opportunity_count": len(opportunities),
+                "paper_new_exposure": str(frame.paper_result.new_exposure) if frame.paper_result else "0",
+            })
+        return {"source": self.source, "entries": rows, "next_before": rows[-1]["sequence"] if rows else None}

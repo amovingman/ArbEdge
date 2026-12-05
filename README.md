@@ -216,3 +216,30 @@ cost by event and `existing_book_stakes` with principal by sportsbook when
 continuing a prior session. Reservations remain active for the session.
 Milestone 4 adds persistent storage. The sample execution probabilities above
 are illustrative configuration values.
+
+## Persistent opportunity service
+
+PostgreSQL records each source snapshot, ingestion watermark checkpoint, replay
+cursor, paper exposure checkpoint, and stream revision in one transaction.
+Duplicate snapshot IDs are idempotent. Conflicting content and regressing
+cursors are rejected. Expirations create durable revisions without releasing
+paper reservations.
+
+Redis caches the latest normalized odds and opportunity view with an expiry.
+The durable revision is checked before a cache view is used. Cache misses and
+Redis outages rebuild from PostgreSQL. Late cache writes cannot overwrite a
+newer revision.
+
+`GET /api/opportunities` returns the current view. `GET /api/history` lists
+revision summaries with `limit` and `before` pagination. `GET /api/health`
+reports PostgreSQL, Redis, and source freshness. `GET /health` remains the
+process liveness endpoint.
+
+`/ws/opportunities` starts with a complete snapshot, then sends numbered deltas
+with upserts and removed IDs. A skipped revision, reconnect, or client
+`{"type":"resync"}` request receives a complete snapshot. Heartbeats carry
+source age. Redis failures preserve PostgreSQL delivery, and a database
+interruption reports an unavailable state until recovery.
+
+Integration tests run with `ARBEDGE_TEST_DATABASE_URL` and
+`ARBEDGE_TEST_REDIS_URL`. The hosted Quality workflow supplies both services.

@@ -2,7 +2,6 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from uuid import uuid4
 
 import pytest
 
@@ -15,25 +14,6 @@ from app.storage import PostgresStore
 pytestmark = pytest.mark.integration
 BASE = ReplayFixture.model_validate_json(Path("tests/fixtures/pregame.json").read_text()).cases[0].snapshot
 NOW = datetime(2026, 12, 4, 17, tzinfo=UTC)
-
-
-@pytest.fixture
-def store():
-    dsn = os.environ.get("ARBEDGE_TEST_DATABASE_URL")
-    if not dsn:
-        pytest.skip("Set ARBEDGE_TEST_DATABASE_URL for real PostgreSQL acceptance")
-    value = PostgresStore(dsn)
-    value.initialize()
-    return value
-
-
-@pytest.fixture
-def source(store):
-    name = f"test-{uuid4().hex}"
-    yield name
-    with store.connect() as connection:
-        for table in ("arbedge_events", "arbedge_snapshots", "arbedge_streams"):
-            connection.execute(f"DELETE FROM {table} WHERE source = %s", (name,))
 
 
 def publish(store, source, snapshot=BASE, cursor=0, **kwargs):

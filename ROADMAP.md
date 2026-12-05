@@ -41,7 +41,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 ## Milestone 4 · Persistence, API, and live dashboard
 
 - [x] Store timestamped odds snapshots and replay checkpoints in PostgreSQL. Cache latest odds and opportunity state in Redis with freshness and expiry rules. Verify duplicate writes, restart recovery, and state rebuild.
-- [ ] Add FastAPI endpoints for current opportunities, history, and service health. Send an initial snapshot and sequenced deltas over WebSockets, including expirations. Verify reconnection, a missed-update resync, and independent recovery when Redis or a client disconnects.
+- [x] Add FastAPI endpoints for current opportunities, history, and service health. Send an initial snapshot and sequenced deltas over WebSockets, including expirations. Verify reconnection, a missed-update resync, and independent recovery when Redis or a client disconnects.
 - [ ] Design an opportunity table with filters, an expandable stake breakdown, data-source and freshness indicators, and distinct connected, stale, reconnecting, and empty states. Validate desktop and mobile layouts, keyboard use, and readable numerical displays against real replay output.
 - [ ] Wire API, worker, PostgreSQL, and Redis through Docker Compose. Add pytest integration and Compose smoke jobs to GitHub Actions, including a replay-to-WebSocket test. Record the CI run for the release revision.
 
@@ -101,6 +101,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 4 durable snapshots, ingestion and paper checkpoints, revisions, and disposable Redis cache. | 321 functional tests pass with real PostgreSQL and Redis. Seven new persistence tests cover duplicate/concurrent writes, conflicts, cursor and tombstone recovery, paper exposure after restart, expiry revisions, cache loss, and late cache writers. |
 
+| 2026-12-04 | Completed Milestone 4 REST opportunity/history/health views and sequenced WebSocket delivery. | 327 functional tests and lint passed with PostgreSQL and Redis. Socket tests cover initial state, expiry removals, reconnect/missed-update resync, Redis loss, database failure/recovery, and independent clients. The dashboard will prioritize opportunity inspection with the user-selected darker monitor direction. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -117,7 +119,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 3 continuous allocation | 257 functional tests and lint passed locally. Hosted [Quality run 47452823249](https://github.com/amovingman/ArbEdge/actions/runs/47452823249) passed for ad084ad. |
 | Milestone 3 rounded allocation | 289 functional tests and lint passed locally, including rounding loss, shared-book limits, infeasible increments, fallback selection, and solver failure paths. Hosted [Quality run 47453082918](https://github.com/amovingman/ArbEdge/actions/runs/47453082918) passed for f219319. |
 | Milestone 3 acceptance | 314 functional tests and lint passed locally. Tests include 24 exhaustive stake grids, binary log-growth sizing, cap accounting, missing risk inputs, rounding rechecks, and replay/live CLI paper sessions. Hosted [Quality run 47453882186](https://github.com/amovingman/ArbEdge/actions/runs/47453882186) passed for feb74c9, including 314 functional tests, smoke, lint, and both development benchmarks. |
-| Milestone 4 persistence | 321 functional tests and lint passed against real local PostgreSQL and Redis. Hosted CI pending push. |
+| Milestone 4 persistence | 321 functional tests and lint passed against real local PostgreSQL and Redis. Hosted [Quality run 47454998849](https://github.com/amovingman/ArbEdge/actions/runs/47454998849) passed for 9608a8b. |
+| Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted CI pending push. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
