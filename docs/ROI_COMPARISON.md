@@ -12,7 +12,8 @@ separately. Replaying a price more often does not create new source observations
 
 `app.roi.compare(packets, settlements, config)` is the accounting engine. A packet
 holds all compatible markets for one event at one original observation time.
-Packets must be chronological. Repeated IDs are idempotent; conflicting content
+Packets must be chronological. The archive runner orders equal-time events by
+stable game ID, and ranks compatible market choices within each event packet. Repeated IDs are idempotent; conflicting content
 or regressing time fails. Each policy takes at most one position per event, using
 at least two distinct books. It cannot repeatedly bet the same carried arb.
 

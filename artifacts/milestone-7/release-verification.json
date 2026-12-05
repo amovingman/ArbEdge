@@ -1,0 +1,83 @@
+{
+  "implementation_releases": [
+    {
+      "commit": "3a4ec4d31163fd53bb7ea7264c2d46297e9994f6",
+      "functional_tests": 371,
+      "browser_checks": 8,
+      "runs": [
+        {
+          "name": "Quality",
+          "id": 47476819054,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47476819054"
+        },
+        {
+          "name": "Compose acceptance",
+          "id": 47476819065,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47476819065"
+        },
+        {
+          "name": "Performance and historical replay",
+          "id": 47476819043,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47476819043"
+        }
+      ]
+    },
+    {
+      "commit": "6032da5507fe5f3cb18577e6ede4d1f54c191b88",
+      "functional_tests": 391,
+      "browser_checks": 8,
+      "runs": [
+        {
+          "name": "Quality",
+          "id": 47477707342,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47477707342"
+        },
+        {
+          "name": "Compose acceptance",
+          "id": 47477707340,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47477707340"
+        },
+        {
+          "name": "Performance and historical replay",
+          "id": 47477707323,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47477707323"
+        }
+      ]
+    },
+    {
+      "commit": "3b33731487570f8037d47fea771eb2f26fad1a58",
+      "functional_tests": 396,
+      "browser_checks": 8,
+      "runs": [
+        {
+          "name": "Quality",
+          "id": 47478419920,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47478419920"
+        },
+        {
+          "name": "Compose acceptance",
+          "id": 47478419892,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47478419892"
+        },
+        {
+          "name": "Performance and historical replay",
+          "id": 47478419896,
+          "conclusion": "success",
+          "url": "https://github.com/amovingman/ArbEdge/actions/runs/47478419896"
+        }
+      ]
+    }
+  ],
+  "raw_data_committed": false,
+  "initial_roi_comparison_complete": true,
+  "evidence_supports_18_percent_roi_lift": false,
+  "scope": "64,273 audited market snapshots; 26,786 score-matched; 14,171 in the chronological evaluation; paper execution assumptions only."
+}

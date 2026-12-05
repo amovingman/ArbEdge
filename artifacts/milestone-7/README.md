@@ -73,3 +73,7 @@ make roi-comparison
 
 The existing keyless dashboard remains the separate small SharpAPI viewer.
 This offline research pipeline does not place bets or alter that viewer.
+
+All three implementation-item commits passed hosted CI. Release 3b33731 passed
+[Quality](https://github.com/amovingman/ArbEdge/actions/runs/47478419920), [Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47478419892) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47478419896), including 396 functional and eight browser checks. See
+`release-verification.json` for all item commits and run URLs.

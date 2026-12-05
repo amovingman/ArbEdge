@@ -10,7 +10,7 @@ recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md
 | Dense synthetic scan | 1,000 markets; 500 two-way + 500 three-way; 15 simulated books per market; 37,500 quotes; 1.8 million combinations | **145.970 ms p95**, 88.752 ms p50, 160.611 ms p99 |
 | Sparse synthetic scan | Same 1,000 markets/15 books; 22,888 quotes; 359,159 available combinations | **83.897 ms p95** |
 | Historical static sample | 2 three-way markets; 60 accepted quotes; 11 books overall, 10 per market, at most 9 simultaneously fresh | **104 detections → 52 episodes → 50 modeled feasible episodes** |
-| Release verification | Real PostgreSQL/Redis, Compose recovery and browser tests | **358 functional tests + 8 browser checks**; hosted Quality, Compose and performance/replay passed on d91b8da |
+| Release verification | Real PostgreSQL/Redis, Compose recovery and browser tests | **396 functional tests + 8 browser checks**; hosted Quality, Compose and performance/replay passed on 3b33731 |
 
 Timing uses a clean release revision on Apple M3, 20 warmups and 200 timed
 iterations per workload. It includes grouping, enumeration, filtering,
