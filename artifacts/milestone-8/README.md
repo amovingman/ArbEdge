@@ -45,7 +45,11 @@ using profits. Twenty development trades per execution seed remained required.
 Capture times must also fall inside the cohort; zero boundary frames were
 excluded in this run. Cash, exposure and confirmation history reset per cohort.
 Candidate games are not necessarily actionable after execution-risk, rounding,
-freshness, delay, fee and minimum-stake checks.
+freshness, delay, fee and minimum-stake checks. Of 51 original assignments, 45
+fail even the gross expected-return upper bound: the frozen 99% complete-fill /
+full-cost-failure model requires a gross return above 1.010101%. Six assignments
+across four games pass these static prechecks; they still face allocation and
+net-cost checks. This diagnostic does not change the execution assumptions.
 
 Eight development variants combine minimum net returns of 0/2/3/4% with one/two
 consecutive grid confirmations. The 0% and 2% one-tick variants each produce
@@ -112,3 +116,11 @@ book-specific rules are not verified. The data are historical; this is not a
 live feed, evidence of accepted bets or a measured 18% ROI lift. Future research
 needs more independently collected **actionable games**, with a newly frozen
 protocol and new holdout before choosing another strategy.
+
+All three roadmap items were committed separately: audit `a47e98f`, frozen
+experiment `f42dbc1`, and full evaluation `73d0d2e`. Each passed all three hosted
+workflows. Final evaluation [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47483129255),
+[Compose/browser/recovery](https://github.com/amovingman/ArbEdge/actions/runs/47483129163)
+and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47483129151)
+passed, including 432 functional tests, eight browser checks and reproduction
+of the exact published report from the compact historical inputs.
