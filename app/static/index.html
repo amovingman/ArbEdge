@@ -29,6 +29,7 @@
       <button class="tab" id="history-tab" aria-pressed="false">
         Snapshot history
       </button>
+      <button class="tab" id="quotes-tab" aria-pressed="false" hidden>Sportsbook prices</button>
       <span class="source-mode" id="source-mode">Recorded source</span>
     </nav>
     <main id="main">
@@ -41,7 +42,7 @@
           </p>
         </div>
         <div class="as-of">
-          <span>Latest snapshot</span><time id="as-of">Waiting for odds</time>
+          <span id="snapshot-label">Latest snapshot</span><time id="as-of">Waiting for odds</time>
         </div>
       </section>
       <div class="source-line">
@@ -49,6 +50,26 @@
           >Connecting to the opportunity stream</span
         ><span id="freshness" class="numeric">—</span>
       </div>
+      <section id="archive-controls" class="archive-controls" aria-label="Historical replay" hidden>
+        <div class="archive-heading">
+          <h2>Historical sportsbook odds</h2>
+          <span>Recorded July 13, 2026 · Not current prices</span>
+        </div>
+        <div class="archive-timeline">
+          <button id="archive-previous" type="button">Previous</button>
+          <label class="archive-clock">Replay time <time id="archive-time"></time>
+            <input id="archive-step" type="range" min="0" max="0" step="1" value="0" />
+          </label>
+          <button id="archive-next" type="button">Next</button>
+          <output id="archive-position" for="archive-step"></output>
+        </div>
+        <p id="archive-status" role="status"></p>
+        <p class="archive-credit">Odds data from <a href="https://github.com/Sharp-API/SharpAPI-Sample-Data/tree/2302a686a75ad7e1e65463d4920478c94104fd7a">SharpAPI</a>, 2026. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 11 sportsbooks, 2 markets.</p>
+        <details class="archive-assumptions">
+          <summary>Source and paper assumptions</summary>
+          <p class="archive-note">Quotes appear only after capture and expire after 120 replay seconds. This publisher-supplied static sample does not establish price survival or accepted bets; event authenticity is not independently verified. Filtered to pregame soccer 1X2 with assumed regulation settlement. Paper previews include a 0.1% stake fee.</p>
+        </details>
+      </section>
       <section id="opportunities-view" aria-label="Current opportunities">
         <dl class="metrics">
           <div>
@@ -60,11 +81,11 @@
             <dd id="book-count">—</dd>
           </div>
           <div>
-            <dt>Current quotes</dt>
+            <dt id="quotes-label">Current quotes</dt>
             <dd id="quote-count">—</dd>
           </div>
           <div>
-            <dt>Stream revision</dt>
+            <dt id="revision-label">Stream revision</dt>
             <dd id="revision">—</dd>
           </div>
         </dl>
@@ -137,6 +158,17 @@
             aria-label="Paper stake breakdown"
           ></aside>
         </div>
+      </section>
+      <section id="quotes-view" hidden aria-labelledby="quotes-heading">
+        <div class="section-heading"><h2 id="quotes-heading">Recorded sportsbook prices</h2></div>
+        <p>Decimal odds available at the selected replay time. Capture time is the source's observation time; independent quote-update times are unavailable.</p>
+        <div class="quote-scroll" tabindex="0" role="region" aria-label="Sportsbook prices table">
+          <table class="history-table">
+            <thead><tr><th>Event / sportsbook</th><th class="numeric">Home</th><th class="numeric">Draw</th><th class="numeric">Away</th><th>Captured (UTC)</th></tr></thead>
+            <tbody id="quote-rows"></tbody>
+          </table>
+        </div>
+        <p id="quotes-status" role="status"></p>
       </section>
       <section id="history-view" hidden aria-label="Snapshot history">
         <div class="section-heading">

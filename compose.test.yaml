@@ -1,5 +1,17 @@
 # Isolated synthetic data for automated acceptance only; never used by `make up`.
 services:
+  archive:
+    image: arbedge:development
+    pull_policy: never
+    environment:
+      ARBEDGE_FEED_MODE: historical
+    ports:
+      - "127.0.0.1:8090:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
   api:
     ports: !override
       - "127.0.0.1:8089:8000"

@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sans",
+        "createdAt": "2026-12-05T03:21:58.938Z",
+        "reason": "Existing DESIGN.md explicitly names Public Sans; detector tokenizes the family name."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "plex mono",
+        "createdAt": "2026-12-05T03:21:58.951Z",
+        "reason": "Existing DESIGN.md explicitly names IBM Plex Mono for numerical measurements."
+      }
+    ]
+  }
+}

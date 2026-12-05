@@ -23,9 +23,9 @@ def frame_metadata(frame: StoredFrame, now: datetime) -> dict:
     }
 
 
-def build_view(frame: StoredFrame, now: datetime) -> dict:
+def build_view(frame: StoredFrame, now: datetime, *, preview_terms: dict | None = None) -> dict:
     opportunities = []
-    terms = frame.paper_config.books if frame.paper_config else {}
+    terms = preview_terms if preview_terms is not None else frame.paper_config.books if frame.paper_config else {}
     for rank, candidate in enumerate(scan(
         frame.snapshot, at=frame.snapshot.captured_at,
         max_age=timedelta(seconds=frame.checkpoint.max_age_seconds),

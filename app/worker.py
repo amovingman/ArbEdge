@@ -20,13 +20,17 @@ from app.storage import PostgresStore
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", choices=("recorded", "live"), default="live")
+    parser.add_argument("--mode", choices=("historical", "recorded", "live"), default=os.environ.get("ARBEDGE_FEED_MODE", "historical"))
     parser.add_argument("--paths", type=Path, nargs="*", default=[])
     parser.add_argument("--live-config", type=Path, default=live_config_path())
     parser.add_argument("--paper-config", type=Path)
     parser.add_argument("--interval", type=float, default=float(os.environ.get("ARBEDGE_POLL_INTERVAL", "60")))
     parser.add_argument("--max-age", type=int, default=int(os.environ.get("ARBEDGE_MAX_AGE", "120")))
     args = parser.parse_args()
+    if args.mode == "historical":
+        print("Historical viewer uses the local archive; provider polling is disabled.", flush=True)
+        while True:
+            time.sleep(60)
     if args.interval <= 0 or args.max_age < 0:
         parser.error("Interval must be positive and maximum age nonnegative")
     if args.mode == "recorded" and not args.paths:

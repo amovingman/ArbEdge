@@ -9,8 +9,8 @@ Local acceptance on December 4, 2026:
   recovery passed (`recovery-results.json`).
 - Lint, nine replay scenarios and both development benchmark checks passed.
 
-`production-setup.png` and `production-source.json` describe the actual default
-application on port 8088 with no provider key: four configured sportsbook names,
+`production-setup.png` and `production-source.json` describe the earlier integration default
+application (before the user selected the historical viewer) on port 8088 with no provider key: four configured sportsbook names,
 zero observed books/quotes and zero opportunities. Provider HTTP is **unverified**.
 
 The other screenshots and `browser-results.json`, `compose-results.json` and
@@ -21,4 +21,5 @@ behavior, not current sportsbook coverage. No credentials are included.
 The retired video, its source/audio/captures/editor and render workflow were
 removed. The old hosted MP4 artifact (15910080400) was deleted. Git history remains.
 
-Hosted release verification will be recorded after publishing.
+Hosted Quality, Compose acceptance and Performance/replay all passed on
+34c7bfaab4711dfe28e6764d1d2f400b45a3bc5f. See ROADMAP.md for linked runs.

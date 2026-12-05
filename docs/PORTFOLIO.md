@@ -25,9 +25,8 @@ actual arb duration, bet acceptance or realized investment returns.
 PostgreSQL preserves snapshots, cursor and paper-exposure checkpoints. Redis is
 a disposable cache; FastAPI sends initial state, sequenced WebSocket updates,
 expirations and resyncs to the dark opportunity dashboard. The release verifies
-353 functional tests and five local browser checks, including real service
-recovery; hosted follow-up is pending. The production dashboard is configured for actual provider sportsbook
-feeds. The former portfolio video has been removed at the user’s request.
+358 functional tests and eight local browser checks, including real service
+recovery; hosted follow-up is pending. The default dashboard inspects the attributed historical sportsbook archive without credentials, with an explicit paused replay clock. Optional current odds need a provider key. The former portfolio video has been removed at the user’s request.
 
 Reproduce with the [README quickstart](../README.md),
 [measurement protocol](MEASUREMENTS.md).

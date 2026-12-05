@@ -10,7 +10,7 @@ recorded odds. Implementation and acceptance criteria are tracked in [ROADMAP.md
 | Dense synthetic scan | 1,000 markets; 500 two-way + 500 three-way; 15 simulated books per market; 37,500 quotes; 1.8 million combinations | **145.970 ms p95**, 88.752 ms p50, 160.611 ms p99 |
 | Sparse synthetic scan | Same 1,000 markets/15 books; 22,888 quotes; 359,159 available combinations | **83.897 ms p95** |
 | Historical static sample | 2 three-way markets; 60 accepted quotes; 11 books overall, 10 per market, at most 9 simultaneously fresh | **104 detections → 52 episodes → 50 modeled feasible episodes** |
-| Current local verification | Real PostgreSQL/Redis, Compose recovery and browser tests | **353 functional tests + 5 browser checks**; hosted follow-up pending |
+| Current local verification | Real PostgreSQL/Redis, Compose recovery and browser tests | **358 functional tests + 8 browser checks**; hosted follow-up pending |
 
 Timing uses a clean release revision on Apple M3, 20 warmups and 200 timed
 iterations per workload. It includes grouping, enumeration, filtering,
@@ -25,33 +25,55 @@ sample cannot establish actual arb lifetimes, accepted bets or realized returns.
 [Data provenance](data/historical/sharpapi/README.md) ·
 [Portfolio statement](docs/PORTFOLIO.md)
 
-## Run with actual sportsbooks
-
-The default feed is NBA pregame moneylines from **DraftKings, FanDuel, BetMGM,
-and BetRivers** through The Odds API. Coverage and opportunities come only from
-the returned quotes; an arbitrage is not guaranteed. Book IDs, provider titles,
-team names, quote times and event start times are preserved. Started events and
-stale prices are removed.
+## Run the keyless historical viewer
 
 ```sh
-cp -n .env.example .env
-# Edit .env locally and set ODDS_API_KEY to your provider key.
 docker compose up --build -d --wait
 ```
 
-Open [ArbEdge](http://localhost:8088). Without a key, the dashboard shows setup
-instructions and zero quotes. It does not generate substitute prices. Once you
-add or change the key, run `docker compose up -d --force-recreate api worker`.
-Keys stay in the worker/API environment and never reach the browser or Git.
-The read-only quote service does not place bets.
+Open [ArbEdge](http://localhost:8088). The default viewer needs **no account,
+API key or downloads**. It reads the included, attributed SharpAPI archive,
+recorded July 13, 2026: 60 accepted quotes, 11 sportsbook names and two soccer
+1X2 markets. The publisher describes real captured odds; event authenticity and
+individual settlement rules have not been independently verified.
+
+Use Previous, Next or the keyboard-accessible time slider to inspect 13 recorded
+replay times. The initial board has 48 eligible quotes from nine books and 52
+alternative book assignments. The Sportsbook prices tab shows the underlying
+decimal prices; Opportunities shows paper stake breakdowns with a 0.1% stake fee.
+Source assumptions and attribution are visible alongside the replay controls.
+
+The clock stays at your selected historical time, and the URL preserves your
+selection. Rows appear only after their original capture time and expire after
+120 replay seconds. These are historical prices, not current betting
+opportunities; the static archive cannot establish actual price survival or bets.
+Selections are independent between browsers. Historical mode reads local files
+and keeps immutable views in process; it does not write replay selections to
+PostgreSQL or call a sportsbook provider. Live/stream modes retain durable
+PostgreSQL/Redis recovery.
+
+With Python dependencies installed, `.venv/bin/python -m uvicorn app.main:app`
+also serves the historical viewer directly, without database services.
+
+## Optional current sportsbook feed
+
+The live configuration targets NBA pregame moneylines from **DraftKings,
+FanDuel, BetMGM and BetRivers** through The Odds API. To enable it, copy
+`.env.example` to `.env`, set `ARBEDGE_FEED_MODE=live` and add `ODDS_API_KEY`
+privately. Then run `docker compose up -d --force-recreate api worker`.
+The key never reaches the browser or Git. The read-only service does not place bets.
+
+Actual coverage and opportunities depend on returned quotes; no arbitrage is
+guaranteed. Book IDs, provider titles, team names, quote times and event start
+times are preserved. Started events and stale prices are removed. Live mode
+without a key shows setup instructions and zero substitute quotes. Actual live
+HTTP remains unverified without a key.
 
 A paid plan is optional: [The Odds API's free Starter plan](https://the-odds-api.com/)
 currently provides 500 credits per month and still requires an account/key.
 At the default one-minute cadence, a one-credit poll would spend 500 credits in
 about eight hours of continuous polling. Run it only when needed or adjust the
-interval to your allowance. Without any account, `make backtest` uses the included
-real historical sportsbook sample without credentials or downloads; those prices
-are historical and are not displayed as current opportunities.
+interval to your allowance.
 
 The default interval is 60 seconds and quote age limit is 120 seconds, configurable
 in `.env`. Each poll consumes provider credits according to your subscription.
@@ -316,19 +338,22 @@ Integration tests run with `ARBEDGE_TEST_DATABASE_URL` and
 
 ## Isolated stack acceptance
 
-The tests use synthetic fixtures on a separate Compose project and port 8089.
+Stream regression tests use synthetic fixtures on a separate Compose project and
+port 8089. A separate read-only archive service on port 8090 verifies the real
+historical viewer without credentials.
 They never fetch or relabel synthetic data as live sportsbook quotes.
 
 ```sh
 export COMPOSE_FILE=compose.yaml:compose.test.yaml
 export COMPOSE_PROJECT_NAME=arbedge-acceptance
 export ARBEDGE_TEST_APP_URL=http://127.0.0.1:8089
+export ARBEDGE_ARCHIVE_APP_URL=http://127.0.0.1:8090
 docker compose up --build -d --wait
 .venv/bin/python tests/compose_acceptance.py
 .venv/bin/python tests/compose_recovery.py
-.venv/bin/python -m pytest tests/test_dashboard.py -q
+.venv/bin/python -m pytest tests/test_dashboard.py tests/test_archive_dashboard.py -q
 docker compose down
-unset COMPOSE_FILE COMPOSE_PROJECT_NAME ARBEDGE_TEST_APP_URL
+unset COMPOSE_FILE COMPOSE_PROJECT_NAME ARBEDGE_TEST_APP_URL ARBEDGE_ARCHIVE_APP_URL
 ```
 
 The override requires Compose 2.24.4+ for port replacement. Install Chromium for

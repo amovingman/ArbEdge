@@ -8,15 +8,18 @@ from fastapi import FastAPI, HTTPException, Query, WebSocket, WebSocketDisconnec
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from app.archive import HistoricalService
 from app.cache import RedisCache
 from app.feed import source_metadata, source_name
 from app.service import OpportunityService
 from app.storage import PostgresStore
 
 
-def create_app(service: OpportunityService | None = None) -> FastAPI:
+def create_app(service: OpportunityService | HistoricalService | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application):
+        if application.state.service is None and os.environ.get("ARBEDGE_FEED_MODE", "historical") == "historical":
+            application.state.service = await asyncio.to_thread(HistoricalService)
         if application.state.service is None and os.environ.get("DATABASE_URL"):
             store = PostgresStore(os.environ["DATABASE_URL"])
             await asyncio.to_thread(store.initialize)
@@ -25,13 +28,13 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
                 source=source_name(), runtime_metadata=source_metadata(),
             )
         yield
-        if application.state.service is not None:
+        if isinstance(application.state.service, OpportunityService):
             application.state.service.cache.client.close()
 
     application = FastAPI(title="ArbEdge", version="0.1.0", lifespan=lifespan)
     application.state.service = service
 
-    def backend() -> OpportunityService:
+    def backend() -> OpportunityService | HistoricalService:
         if application.state.service is None:
             raise HTTPException(503, "Configure DATABASE_URL and start the sportsbook worker")
         return application.state.service
@@ -43,6 +46,8 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
     @application.get("/api/health")
     def service_health():
         current_service = backend()
+        if isinstance(current_service, HistoricalService):
+            return {"status": "ok", "storage": "local_archive", "source": current_service.current()["source"]}
         try:
             current = current_service.current()
         except psycopg.Error:
@@ -55,9 +60,14 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
         }
 
     @application.get("/api/opportunities")
-    def opportunities():
+    def opportunities(step: int | None = Query(None, ge=0)):
         try:
-            return backend().current()
+            service = backend()
+            if step is not None and not isinstance(service, HistoricalService):
+                raise HTTPException(400, "Seeking is available only in historical mode")
+            return service.current(step) if isinstance(service, HistoricalService) else service.current()
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
         except psycopg.Error as exc:
             raise HTTPException(503, "PostgreSQL is unavailable. Reconnect to retry.") from exc
 

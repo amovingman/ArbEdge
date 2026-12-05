@@ -19,6 +19,8 @@ let reconnectTimer;
 let reconnectDelay = 1000;
 let generation = 0;
 let historyBefore = null;
+let archiveRequest = 0;
+let archive = null;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -37,6 +39,7 @@ function signed(value) {
   return (amount >= 0 ? "+" : "") + number.format(amount);
 }
 function clock(value) {
+  if (value && state.source?.mode === "historical") return new Date(value).toISOString().slice(11, 19) + " UTC";
   return value
     ? new Date(value).toLocaleTimeString([], {
         hour: "2-digit",
@@ -48,7 +51,7 @@ function clock(value) {
 }
 function logicalNow() {
   return state.source?.logical_time
-    ? Date.parse(state.source.logical_time) + Date.now() - state.received
+    ? Date.parse(state.source.logical_time) + (state.source.clock_running === false ? 0 : Date.now() - state.received)
     : Date.now();
 }
 function age(item) {
@@ -72,6 +75,11 @@ function setConnection(label, kind) {
 }
 function updateStatus() {
   if (!state.source) return;
+  if (state.source.mode === "historical") {
+    setConnection(state.connected ? "Historical archive" : "Archive unavailable", state.connected ? "historical" : "unavailable");
+    $("freshness").textContent = "Replay clock paused";
+    return;
+  }
   const seconds =
     (state.source.age_seconds ?? 0) + (Date.now() - state.received) / 1000;
   const stale =
@@ -317,7 +325,7 @@ function render() {
     });
   $("opportunity-count").textContent = String(items.length);
   const sourceExpired =
-    state.source &&
+    state.source && state.source.clock_running !== false &&
     (state.source.age_seconds ?? 0) + (Date.now() - state.received) / 1000 >
       state.source.max_age_seconds;
   $("book-count").textContent = sourceExpired
@@ -338,6 +346,7 @@ function render() {
       (state.opportunities.length > 0 && items.length === 0);
     let title = "No arbitrage at this snapshot";
     let message = "New opportunities appear automatically as quotes arrive.";
+    if (state.source?.mode === "historical") message = "Choose another replay time or inspect the recorded sportsbook prices.";
     if (!state.source) {
       title = "Connecting to the stream";
       message = "Current opportunities will appear here.";
@@ -399,17 +408,17 @@ function apply(message) {
   state.book_count = message.book_count ?? state.book_count;
   $("source-label").textContent = message.source.label;
   $("source-mode").textContent =
-    message.source.configured === false ? "Provider setup required" : message.source.mode === "live" ? "Live provider" : "Recorded source";
+    message.source.mode === "historical" ? "Historical · No key needed" : message.source.configured === false ? "Provider setup required" : message.source.mode === "live" ? "Live provider" : "Recorded source";
   $("footer-source").textContent =
     message.source.mode === "live"
       ? "Provider quotes · paper analysis"
-      : "Recorded odds · paper analysis";
-  $("as-of").textContent = clock(message.source.last_received_at);
+      : message.source.mode === "historical" ? "Historical prices · paper analysis" : "Recorded odds · paper analysis";
+  $("as-of").textContent = message.source.mode === "historical" ? utcTime(message.source.logical_time) : clock(message.source.last_received_at);
   if (message.type !== "heartbeat") render();
   else updateStatus();
 }
 
-function connect() {
+async function connect() {
   generation += 1;
   const current = generation;
   clearTimeout(reconnectTimer);
@@ -421,6 +430,20 @@ function connect() {
     state.sequence < 0 ? "Connecting" : "Reconnecting",
     "reconnecting",
   );
+  try {
+    const requested = new URLSearchParams(location.search).get("step");
+    let response = await fetch("/api/opportunities" + (requested !== null ? "?step=" + encodeURIComponent(requested) : ""));
+    if (response.status === 422 && requested !== null) response = await fetch("/api/opportunities");
+    if (current !== generation) return;
+    if (response.ok) {
+      const data = await response.json();
+      if (data.source.mode === "historical") {
+        await loadArchive(undefined, data);
+        return;
+      }
+    }
+  } catch { /* The live socket handles backend outages and reconnects. */ }
+  if (current !== generation) return;
   const protocol = location.protocol === "https:" ? "wss:" : "ws:";
   socket = new WebSocket(
     protocol +
@@ -491,12 +514,84 @@ function changeView(view) {
   state.view = view;
   $("opportunities-view").hidden = view !== "opportunities";
   $("history-view").hidden = view !== "history";
-  for (const name of ["opportunities", "history"]) {
+  $("quotes-view").hidden = view !== "quotes";
+  for (const name of ["opportunities", "history", "quotes"]) {
     $(name + "-tab").classList.toggle("active", name === view);
     $(name + "-tab").setAttribute("aria-pressed", String(name === view));
   }
   if (view === "history") loadHistory();
 }
+function utcTime(value) {
+  return new Date(value).toISOString().replace("T", " ").slice(0, 19) + " UTC";
+}
+function renderQuotes(data) {
+  const grouped = new Map();
+  for (const quote of data.quotes?.quotes || []) {
+    const key = quote.market.event_id + "/" + quote.sportsbook_id;
+    if (!grouped.has(key)) grouped.set(key, {event: quote.market.event_id, book: quote.sportsbook_id, at: quote.observed_at, odds: {}});
+    grouped.get(key).odds[quote.outcome_id] = quote.decimal_odds;
+  }
+  $("quote-rows").replaceChildren();
+  for (const row of [...grouped.values()].sort((a, b) => (a.event + a.book).localeCompare(b.event + b.book))) {
+    const tr = node("tr");
+    const event = data.quotes.events[row.event];
+    const name = node("td", data.quotes.book_names[row.book] || row.book);
+    name.append(node("span", event.home_team + " vs " + event.away_team, "quote-event"));
+    tr.append(name, ...["home", "draw", "away"].map(outcome => node("td", row.odds[outcome] || "—", "numeric")), node("td", utcTime(row.at)));
+    $("quote-rows").append(tr);
+  }
+  $("quotes-status").textContent = grouped.size ? grouped.size + " sportsbook boards at this replay time." : "No quotes are available at this replay time.";
+}
+async function loadArchive(step, supplied) {
+  const request = ++archiveRequest;
+  $("archive-status").textContent = "Loading historical snapshot…";
+  $("archive-previous").disabled = $("archive-next").disabled = true;
+  try {
+    let data = supplied;
+    if (!data) {
+      const response = await fetch("/api/opportunities?step=" + step);
+      if (!response.ok) throw new Error("Snapshot unavailable");
+      data = await response.json();
+    }
+    if (request !== archiveRequest) return;
+    archive = data.archive;
+    state.sequence = -1;
+    state.selected = undefined;
+    apply({...data, type: "snapshot"});
+    $("archive-controls").hidden = false;
+    $("quotes-tab").hidden = false;
+    $("snapshot-label").textContent = "Selected replay time";
+    $("quotes-label").textContent = "Recorded quotes";
+    $("revision-label").textContent = "Replay snapshot";
+    $("reconnect").textContent = "Reload archive";
+    $("archive-step").max = archive.total_steps - 1;
+    $("archive-step").value = archive.step;
+    $("archive-step").setAttribute("aria-valuetext", utcTime(data.source.logical_time));
+    $("archive-time").textContent = utcTime(data.source.logical_time);
+    $("archive-position").textContent = (archive.step + 1) + " / " + archive.total_steps;
+    $("archive-previous").disabled = archive.step === 0;
+    $("archive-next").disabled = archive.step === archive.total_steps - 1;
+    $("archive-status").textContent = "";
+    $("archive-step").disabled = false;
+    document.querySelector("#history-view .history-note").textContent = "Recorded replay snapshots, with availability and expiry evaluated against the selected historical clock.";
+    renderQuotes(data);
+    history.replaceState(null, "", "?step=" + archive.step);
+  } catch {
+    if (request !== archiveRequest) return;
+    state.connected = false;
+    $("archive-status").textContent = "Historical snapshot is unavailable. Select Reload archive to retry.";
+    if (archive) {
+      $("archive-step").value = archive.step;
+      $("archive-previous").disabled = archive.step === 0;
+      $("archive-next").disabled = archive.step === archive.total_steps - 1;
+    }
+    updateStatus();
+  }
+}
+$("archive-step").onchange = () => loadArchive(Number($("archive-step").value));
+$("archive-previous").onclick = () => loadArchive(archive.step - 1);
+$("archive-next").onclick = () => loadArchive(archive.step + 1);
+$("quotes-tab").onclick = () => changeView("quotes");
 for (const id of ["search", "market-filter", "min-return"])
   $(id).addEventListener("input", render);
 $("clear-filters").onclick = () => {

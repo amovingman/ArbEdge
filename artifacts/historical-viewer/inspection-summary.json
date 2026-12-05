@@ -1,0 +1,53 @@
+{
+  "tool": "taste-skill inspect --app",
+  "findings": [
+    {
+      "level": "WARN",
+      "id": "tiny-text",
+      "width": 1440,
+      "message": "72% of the text is under 13px.",
+      "fix": "Data and labels read at 13\u201314px; keep 11\u201312px for sublines and axis ticks.",
+      "alsoAt": [
+        768,
+        390
+      ]
+    },
+    {
+      "level": "WARN",
+      "id": "no-data-hue",
+      "width": 1440,
+      "message": "The screen has a chart but no hue on any of its data (0.0% coloured pixels).",
+      "fix": "Put the style's one chart hue (or the brand's) on the screen's main data element: today's line, the booked bars, the current period, the cover margin. Keep the chrome neutral; the hue still stays under the style's colour budget."
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "horizontal_overflow": 0,
+      "fonts_loaded": [
+        "public sans",
+        "ibm plex mono"
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 768,
+      "horizontal_overflow": 0,
+      "fonts_loaded": [
+        "public sans",
+        "ibm plex mono"
+      ],
+      "console_errors": []
+    },
+    {
+      "width": 390,
+      "horizontal_overflow": 0,
+      "fonts_loaded": [
+        "public sans",
+        "ibm plex mono"
+      ],
+      "console_errors": []
+    }
+  ],
+  "note": "CDP JPEG captures had green stripe corruption in this environment; visual review uses Playwright PNGs. The no-data-hue warning treats the replay slider as a chart. Compact secondary labels account for the small-text warning."
+}

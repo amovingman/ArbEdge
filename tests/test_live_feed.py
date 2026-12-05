@@ -63,7 +63,7 @@ def test_metadata_participates_in_snapshot_idempotency(provider_payload, live_co
 def test_worker_without_a_key_does_not_connect_or_publish(monkeypatch, capsys):
     from app import worker
 
-    monkeypatch.setattr("sys.argv", ["worker"])
+    monkeypatch.setattr("sys.argv", ["worker", "--mode", "live"])
     monkeypatch.delenv("ODDS_API_KEY", raising=False)
     monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
     monkeypatch.setattr(worker.PostgresStore, "initialize", lambda _: pytest.fail("Unexpected DB write"))
@@ -79,7 +79,7 @@ def test_worker_latches_exhausted_quota_without_more_requests(monkeypatch, provi
     from app import worker
 
     snapshot = source_for(provider_payload, live_config).fetch()
-    monkeypatch.setattr("sys.argv", ["worker"])
+    monkeypatch.setattr("sys.argv", ["worker", "--mode", "live"])
     monkeypatch.setenv("ODDS_API_KEY", "test-key")
     monkeypatch.setenv("DATABASE_URL", "postgresql://unused")
     calls = []

@@ -1,0 +1,70 @@
+{
+  "source": "Frozen Milestone 5 backtest.json, original reference revision 83976fb; scan summary only.",
+  "scans": [
+    {
+      "at": "2026-07-13T01:37:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:38:00+00:00",
+      "fresh_quotes": 6,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:39:00+00:00",
+      "fresh_quotes": 6,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:40:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:41:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:42:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:43:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:44:00+00:00",
+      "fresh_quotes": 6,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:45:00+00:00",
+      "fresh_quotes": 6,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:46:00+00:00",
+      "fresh_quotes": 48,
+      "raw_detections": 52
+    },
+    {
+      "at": "2026-07-13T01:47:00+00:00",
+      "fresh_quotes": 48,
+      "raw_detections": 52
+    },
+    {
+      "at": "2026-07-13T01:48:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    },
+    {
+      "at": "2026-07-13T01:49:00+00:00",
+      "fresh_quotes": 0,
+      "raw_detections": 0
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–5 remain verified. The user retired Milestone 6's portfolio video; its source, assets, editor and render workflow have been removed. The default application now targets actual NBA sportsbook odds from DraftKings, FanDuel, BetMGM and BetRivers through The Odds API. No provider key is configured locally, so the dashboard shows setup instructions and zero substitute quotes. Live activation remains pending a user-supplied key. The prior 15-book scan measurements describe synthetic benchmark inputs, and historical results describe the separate attributed archive.
+**Status as of December 4, 2026.** Milestones 0–5 remain verified. The user retired Milestone 6's video, which has been deleted along with its tooling. The user chose a keyless historical sportsbook viewer: the default application now reads the attributed July 13, 2026 archive, preserves original prices/timestamps and exposes a paused replay clock. Optional current NBA odds configuration remains available for DraftKings, FanDuel, BetMGM and BetRivers, but live HTTP is unverified without a key. The 15-book latency measurements remain synthetic; historical coverage is measured separately. Historical-viewer local acceptance is passing; final hosted verification is in progress.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -66,7 +66,9 @@ active deliverable.
 ## Actual sportsbook feed follow-up
 
 - [x] Replace the fictional production feed with a concrete real-bookmaker configuration, remove the retired video, and preserve metadata and pregame expiry through storage/API/dashboard. Show missing-key setup without inventing quotes; verify regressions in an isolated synthetic test stack.
-- [ ] Activate with a locally supplied provider key and record actual returned event/book/quote coverage. Do not equate mocked tests or configured book counts with observed coverage.
+- [ ] Ship the user-selected keyless historical viewer with original quote timestamps, independent replay seeking, source attribution, sportsbook prices and paper stakes; verify availability/expiry, mobile/keyboard behavior and hosted CI.
+
+Optional future live activation needs a privately supplied provider key and separately measured returned event/book/quote coverage. It is not required for the user-selected historical viewer. Configured book counts and mocked tests are not observed live coverage.
 
 ## Project skills
 
@@ -130,6 +132,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Verified the actual-book configuration and keyless setup locally; reviewed no-key alternatives. | 353 functional tests pass against real PostgreSQL/Redis; five browser checks, WebSocket/reconnect and service recovery pass. Production without a key shows zero observed quotes/books. A free provider account offers 500 monthly credits; the included real historical archive needs no account. ESPN's exclusive DraftKings feed is insufficient by itself for independent cross-book comparisons. No live provider coverage has been measured. |
 
+| 2026-12-04 | User selected the keyless historical sportsbook viewer; default mode now reads the included archive. | Local 358 functional/eight browser checks pass. Thirteen independently selectable replay times match all 104 frozen backtest detections, with unchanged original prices/timestamps and 120-second modeled freshness. Default board has 48 quotes, nine fresh books and 52 alternative assignments. Attribution, historical labels, raw price inspection and paper assumptions are visible. Final UI acceptance, UTC quote labels and isolated Compose recovery pass. Hosted acceptance is pending publication. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -154,6 +158,6 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Historical data coverage and opportunity counts | Pinned SharpAPI CC BY 4.0 sample: 2 three-way markets, 60 accepted quotes, 11 books overall/10 per market, maximum 9 simultaneously fresh. 104 detections → 52 episodes → 50 modeled feasible. Full provenance, exclusions, scan coverage and assumptions: data/historical/sharpapi and artifacts/milestone-5/backtest.json. Static capture cannot measure actual durations or returns. |
 | Milestone 5 release | Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47463320752), [Compose acceptance](https://github.com/amovingman/ArbEdge/actions/runs/47463320857), and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47463320754) passed on 83976fb. Reference timing uses that clean revision; short hosted timing is diagnostic, with no latency threshold. |
 | Portfolio video | Retired and deleted at the user’s request. No active video deliverable. |
-| Actual sportsbook configuration | Local 353 functional/five browser checks and real Compose recovery pass. Setup screenshot, public metadata and synthetic acceptance results are scoped in artifacts/live-feed/README.md. Hosted follow-up pending; configured books are not observed coverage. |
+| Actual sportsbook configuration | Local 353 functional/five browser checks and real Compose recovery pass. Setup screenshot, public metadata and synthetic acceptance results are scoped in artifacts/live-feed/README.md. Hosted [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47472250116), [Compose](https://github.com/amovingman/ArbEdge/actions/runs/47472250172) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47472250154) passed for 34c7bfa; configured books are not observed live coverage. |
 
-**Next action.** Verify hosted CI for the retired-demo/actual-book integration release. The user has no key and is choosing between a free provider account for current odds and a keyless historical viewer. Actual live activation remains unverified until credentials are supplied privately; no substitute quotes are generated.
+**Next action.** Publish the verified historical viewer and verify hosted CI. No credentials are needed for this chosen mode.
