@@ -162,3 +162,57 @@ rates without an additional settlement-rounding model.
 
 `select_allocation(candidates, request)` tries ranked candidates until an
 actionable allocation is found and retains the attempt results.
+
+### Bankroll policy and paper sessions
+
+```sh
+.venv/bin/python -m app.ingest --paper-config paper.json replay snapshot-1.json snapshot-2.json
+.venv/bin/python -m app.ingest --paper-config paper.json live live-config.json --polls 3
+```
+
+A paper configuration can use this illustrative model and policy.
+
+```json
+{
+  "policy": {
+    "bankroll": "1000",
+    "execution": {
+      "success_probability": "0.999",
+      "failure_loss_fraction": "1"
+    },
+    "mode": "fractional_kelly",
+    "kelly_fraction": "0.25",
+    "fixed_fraction": "0.01",
+    "per_event_fraction": "0.02",
+    "aggregate_fraction": "0.10"
+  },
+  "books": {},
+  "legs": {}
+}
+```
+
+The execution model is binary. Complete execution earns the allocation's
+worst-case net return `r`. Execution failure loses fraction `L` of committed
+cost, with supplied success probability `p`. Full Kelly sizing clamps
+`(p*r - (1-p)*L) / (r*L)` to [0, 1], then applies `kelly_fraction`.
+Zero-loss boundaries are handled explicitly. Missing execution inputs produce
+zero new exposure.
+
+Each decision includes the fixed-fraction comparison budget. Setting `mode`
+to `fixed_fraction` selects that policy. Both targets deduct existing event
+exposure and obey event, aggregate, available-bankroll, and sportsbook caps.
+The realized modeled return after stake increments is used to recheck the
+risk budget before acceptance. All execution inputs and default book-term
+assumptions accompany the output.
+
+Selection follows detector rank and accepts one candidate per event per
+evaluation. Failed candidates remain in the attempt log so lower-ranked
+combinations can be considered. `PaperSession` reserves exposure across polls
+and returns the original receipt for duplicate snapshot IDs. Output snapshot
+IDs identify repeated receipts.
+
+Session exposure is held in memory. Seed `existing_event_exposure` with committed
+cost by event and `existing_book_stakes` with principal by sportsbook when
+continuing a prior session. Reservations remain active for the session.
+Milestone 4 adds persistent storage. The sample execution probabilities above
+are illustrative configuration values.

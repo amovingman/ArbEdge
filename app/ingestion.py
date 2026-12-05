@@ -8,6 +8,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from threading import Lock
+from typing import TYPE_CHECKING
 
 import httpx
 from pydantic import Field
@@ -16,6 +17,9 @@ from app.detection import scan
 from app.odds import eligible_quotes
 from app.schemas import Contract, MarketKey, Quote, Snapshot
 from app.sources import SnapshotSource
+
+if TYPE_CHECKING:
+    from app.bankroll import PaperSession
 
 QuoteKey = tuple[MarketKey, str, str]
 
@@ -170,7 +174,7 @@ def poll_once(
 
 def snapshot_summary(
     snapshot: Snapshot, *, include_candidates: bool = False, batch_size: int = 32768,
-    max_age: timedelta = timedelta(seconds=60),
+    max_age: timedelta = timedelta(seconds=60), paper_session: "PaperSession | None" = None,
 ) -> str:
     summary = {
         "snapshot": snapshot.model_dump(mode="json"),
@@ -178,12 +182,15 @@ def snapshot_summary(
         "markets": len({quote.market for quote in snapshot.quotes}),
         "probabilities": [str(quote.implied_probability) for quote in snapshot.quotes],
     }
-    if include_candidates:
+    if include_candidates or paper_session is not None:
+        candidates = scan(
+            snapshot, at=snapshot.captured_at, max_age=max_age, batch_size=batch_size,
+        )
         summary["candidates"] = [
             {**candidate.model_dump(mode="json"),
              "theoretical_return": str(candidate.theoretical_return)}
-            for candidate in scan(
-                snapshot, at=snapshot.captured_at, max_age=max_age, batch_size=batch_size,
-            )
+            for candidate in candidates
         ]
+        if paper_session is not None:
+            summary["paper_allocation"] = paper_session.allocate(snapshot, candidates).model_dump(mode="json")
     return json.dumps(summary)

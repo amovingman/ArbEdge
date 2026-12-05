@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–2 are complete. Milestone 3 continuous allocation is verified locally, with increment validation and bankroll policy in progress. All 243 functional tests pass locally and in hosted Quality CI. The NumPy detector agrees with the scalar oracle across replay fixtures, seeded sparse markets, shuffled inputs, and numerical boundary cases. Live HTTP uses mocked responses. Release latency and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0–2 are complete. Milestone 3 local acceptance is complete, with 314 functional tests passing. Continuous and increment allocation commits passed hosted CI. Final bankroll-policy CI is pending push. Live HTTP uses mocked responses, and execution probabilities are supplied simulation assumptions. Release latency and historical measurements are pending.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -34,7 +34,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 - [x] Implement a SciPy `linprog` model that maximizes minimum net payout across all outcomes. Enforce the total stake budget, per-leg bounds, and aggregate sportsbook caps. Use fees and limits when supplied and record the assumptions used when replay inputs omit them.
 - [x] Round to valid stake increments and recalculate every outcome's net profit. Surface infeasible allocations explicitly and require positive worst-case profit after rounding and modeled costs before labeling a candidate actionable in simulation.
-- [ ] Add a configurable fractional Kelly-style budget for paper allocation using explicit assumptions for execution failure and its payoff. Cap per-event and aggregate exposure. Compare to a fixed-fraction baseline and surface model assumptions with the output.
+- [x] Add a configurable fractional Kelly-style budget for paper allocation using explicit assumptions for execution failure and its payoff. Cap per-event and aggregate exposure. Compare to a fixed-fraction baseline and surface model assumptions with the output.
 
 **Acceptance.** Small cases match hand calculations or exhaustive grids. Every accepted allocation obeys caps, stake increments, and budget. Tests cover binding limits, rounding loss, missing limits, higher-ranked infeasible combinations, and zero exposure when the execution-risk model supplies insufficient inputs.
 
@@ -99,6 +99,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 3 increment refinement and exact post-solver validation. | 289 functional tests and lint passed, including 24 exhaustive grid comparisons. A mixed-integer refinement preserves valid increments, exact checks reject constraint violations, and ranked selection falls back when leading combinations cannot produce positive profit. |
 
+| 2026-12-04 | Completed Milestone 3 binary execution-risk sizing, fixed-fraction comparison, and paper sessions. | 314 functional tests, lint, nine replay smoke cases, and both development benchmark checks passed. Ranked selection accepts one candidate per event per evaluation. Existing exposure is deducted from policy targets, and replay/concurrent reservations are idempotent. Execution assumptions are explicit, with zero new exposure when missing. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -113,9 +115,10 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 2 candidate metrics | 150 functional tests and lint passed locally, including near-boundary two-way/three-way cases and scan CLI output. Hosted [Quality run 47451954343](https://github.com/amovingman/ArbEdge/actions/runs/47451954343) passed for 8c0cf3f. |
 | Detector correctness and integration CI | Milestone 2 local acceptance passes with 243 functional tests and two development benchmark smoke checks. All nine replay fixtures compare vectorized results with the scalar oracle. Hosted [Quality run 47452226455](https://github.com/amovingman/ArbEdge/actions/runs/47452226455) passed for 76709c5, including 243 functional tests, smoke, lint, and both development benchmarks. |
 | Milestone 3 continuous allocation | 257 functional tests and lint passed locally. Hosted [Quality run 47452823249](https://github.com/amovingman/ArbEdge/actions/runs/47452823249) passed for ad084ad. |
-| Milestone 3 rounded allocation | 289 functional tests and lint passed locally, including rounding loss, shared-book limits, infeasible increments, fallback selection, and solver failure paths. Hosted CI pending push. |
+| Milestone 3 rounded allocation | 289 functional tests and lint passed locally, including rounding loss, shared-book limits, infeasible increments, fallback selection, and solver failure paths. Hosted [Quality run 47453082918](https://github.com/amovingman/ArbEdge/actions/runs/47453082918) passed for f219319. |
+| Milestone 3 acceptance | 314 functional tests and lint passed locally. Tests include 24 exhaustive stake grids, binary log-growth sizing, cap accounting, missing risk inputs, rounding rechecks, and replay/live CLI paper sessions. Final hosted CI pending push. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Start Milestone 3 constrained stake allocation with SciPy, using the ranked candidates and retained quote provenance.
+**Next action.** Start Milestone 4 persistence, FastAPI opportunity endpoints, WebSocket delivery, and the live dashboard.

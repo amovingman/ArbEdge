@@ -14,6 +14,7 @@ from app.sources import LiveConfig, OddsAPISource, RecordedSource
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--paper-config", type=Path, help="Paper bankroll and sportsbook terms")
     parser.add_argument("--scan", action="store_true", help="Include ranked arbitrage candidates")
     parser.add_argument("--batch-size", type=int, default=32768)
     parser.add_argument("--max-age-seconds", type=int, default=60)
@@ -31,6 +32,11 @@ def main() -> None:
         parser.error("Batch size must be positive")
     state = CurrentOdds(max_age=timedelta(seconds=args.max_age_seconds))
     try:
+        paper_session = None
+        if args.paper_config is not None:
+            from app.bankroll import PaperConfig, PaperSession
+
+            paper_session = PaperSession(PaperConfig.model_validate_json(args.paper_config.read_text()))
         if args.mode == "replay":
             source = RecordedSource(args.paths)
             for _ in args.paths:
@@ -38,7 +44,7 @@ def main() -> None:
                 state.ingest(snapshot, at=snapshot.captured_at)
                 print(snapshot_summary(
                     state.snapshot(at=snapshot.captured_at), include_candidates=args.scan,
-                    batch_size=args.batch_size, max_age=state.max_age,
+                    batch_size=args.batch_size, max_age=state.max_age, paper_session=paper_session,
                 ), flush=True)
         else:
             if args.polls < 1 or args.interval_seconds < 1:
@@ -50,7 +56,7 @@ def main() -> None:
                 for index in range(args.polls):
                     print(snapshot_summary(
                         poll_once(provider, state), include_candidates=args.scan,
-                        batch_size=args.batch_size, max_age=state.max_age,
+                        batch_size=args.batch_size, max_age=state.max_age, paper_session=paper_session,
                     ), flush=True)
                     if provider.quota.get("x-requests-remaining") == "0":
                         break
