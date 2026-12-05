@@ -1,4 +1,4 @@
-"""Check reachable Git history and text/gzip blobs without printing private values."""
+"""Check published refs and HEAD text/gzip history without printing private values."""
 
 import gzip
 import re
@@ -12,9 +12,12 @@ PERSONAL_EMAIL = re.compile(rb"[A-Z0-9._%+-]+@(?:gmail\.com|outlook\.com|hotmail
 
 
 def main():
-    identities = set(subprocess.check_output(["git", "log", "--all", "--format=%ae%n%ce"]).splitlines())
+    refs = subprocess.check_output(["git", "for-each-ref", "--format=%(refname)",
+                                    "refs/heads", "refs/remotes", "refs/tags"]).decode().splitlines()
+    revisions = ["HEAD", *refs]
+    identities = set(subprocess.check_output(["git", "log", "--format=%ae%n%ce", *revisions]).splitlines())
     bad_identities = sum(value.rpartition(b"@")[2].lower() in PERSONAL_PROVIDERS for value in identities)
-    objects = subprocess.check_output(["git", "rev-list", "--objects", "--all"]).splitlines()
+    objects = subprocess.check_output(["git", "rev-list", "--objects", *revisions]).splitlines()
     findings = []
     checked = 0
     for row in objects:

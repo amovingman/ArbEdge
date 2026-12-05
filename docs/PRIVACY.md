@@ -11,8 +11,10 @@ selection, stakes, profit, ROI, drawdown or evaluation assumptions. Correspondin
 report/acceptance digests are updated. Both frozen historical-result acceptance
 tests remain required.
 
-`python tests/check_privacy.py` inspects all locally reachable commit identities
-and UTF-8/gzip Git objects without printing private values. Hosted Quality
+`python tests/check_privacy.py` inspects branch/tag refs and current HEAD commit
+identities and UTF-8/gzip Git objects without printing private values. Local
+tool-owned snapshots and protected offline backups are outside the published
+repository scope and are left intact. Hosted Quality
 checks out full history and runs the same audit. Use a GitHub no-reply identity
 for future commits; never merge an old, unclean clone into the rewritten branch.
 
