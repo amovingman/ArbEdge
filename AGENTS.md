@@ -19,6 +19,7 @@ ArbEdge detects two-way and three-way sportsbook arbitrage, models stake allocat
 
 - After completing and verifying each roadmap checklist item, commit its implementation and roadmap evidence, push it to `amovingman/ArbEdge`, and verify the hosted CI result.
 - Use the repository's GitHub no-reply commit identity. Report source labels must be repository-relative, with no personal home-directory paths. Run `python tests/check_privacy.py` before publishing.
+- The owner authorized making `amovingman/ArbEdge` public only after the remaining GitHub cached-copy privacy cleanup is verified complete. Keep it private until then; once verified, the visibility change is already authorized.
 
 - Keep the latency claim tied to the roadmap benchmark. **p95 below 200 ms on the 15-sportsbook workload** is a target until measured. Record the revision, hardware, fixture, and timing boundary. Report actual historical sportsbook coverage and opportunity counts separately.
 - Use pytest and, where applicable, the Docker Compose smoke workflow to verify changes. When publishing is authorized, confirm the ArbEdge remote, keep secrets and data without redistribution permission out of release artifacts, and verify GitHub Actions on the published revision.

@@ -102,6 +102,7 @@ Optional future live activation needs a privately supplied provider key and sepa
 - [x] Rewrite personal author/committer metadata and local paths across reachable history, publish the rewritten branch, and verify a fresh remote clone.
 - [x] Remove legacy Actions records that retain personal author email, then verify fresh full-history privacy and application CI.
 - [ ] Check whether GitHub still serves cached pre-rewrite commits; complete its server-side removal process if required.
+- [ ] After server-side removal is verified, change `amovingman/ArbEdge` visibility to public. The owner explicitly authorized this conditional visibility change; keep the repository private until the condition is satisfied.
 
 **Scope.** The repository is private. This cleanup is authorized by the owner and does not change any measured ROI. Old Actions links may stop resolving when email-bearing records are removed. The checked-in historical evidence remains, and fresh CI validates the cleaned release. Details: [privacy cleanup](docs/PRIVACY.md).
 
@@ -243,4 +244,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 9 positive retrospective replay | Complete on 06027cd. Original Kelly averages +1.117093% net turnover ROI across 105 fixed seeds, 25–27 positions/run and 473 usable games. There are 26 losing scenarios. Same original 204-game period: expanded +0.928063% versus original-window −0.194696% over identical 105 seeds; uncertainty remains wide. Retry +0.998344% fails to improve controlled ROI and remains opt-in. Frozen old result preserved; all source/scenario/control artifacts and acceptance evidence: [artifacts/milestone-9](artifacts/milestone-9/README.md). |
 
-**Next action.** Complete GitHub’s server-side removal of cached pre-rewrite commit objects through Support. Published branches and reachable history are clean; do not mark the cached-copy removal complete until GitHub confirms it or the old objects become unavailable.
+**Next action.** Obtain authorization to send the prepared Support request and complete GitHub’s cached-copy purge. Verify the old personal-data objects are unavailable, then make ArbEdge public under the owner’s existing authorization and confirm the resulting visibility. Until then, keep it private.
