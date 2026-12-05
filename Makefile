@@ -16,3 +16,15 @@ down:
 	docker compose down
 compose-smoke:
 	$(PYTHON) tests/compose_acceptance.py
+
+.PHONY: release-benchmark performance-smoke backtest component-latencies
+release-benchmark:
+	$(PYTHON) -m app.benchmark --output artifacts/milestone-5/benchmark.json
+performance-smoke:
+	$(PYTHON) -m pytest tests/test_detection.py tests/test_workloads.py tests/test_backtest.py -q
+	$(PYTHON) -m app.benchmark --warmup 1 --repetitions 3 --output artifacts/performance-smoke/benchmark.json
+	$(PYTHON) -m app.backtest --config data/historical/sharpapi/replay-config.json --output artifacts/performance-smoke/backtest.json
+backtest:
+	$(PYTHON) -m app.backtest --config data/historical/sharpapi/replay-config.json --output artifacts/milestone-5/backtest.json
+component-latencies:
+	$(PYTHON) -m app.latencies --output artifacts/milestone-5/component-latencies.json

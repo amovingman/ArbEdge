@@ -33,15 +33,30 @@ make test
 The health endpoint is available at `/health` and API documentation at `/docs`.
 The lockfile pins application and development dependencies.
 
-## Development benchmark
+## Benchmark and historical replay
 
 ```sh
-make benchmark
+make release-benchmark   # 20 warmups + 200 measured full scans per workload
+make backtest            # pinned historical data, no credentials or downloads
+make performance-smoke   # correctness + short diagnostic benchmark
 ```
 
-This measures the in-process health request and a small three-way fixture scan. Milestone 5
-defines the detector workload and latency measurement required for the
-15-book, p95 below 200 ms target. Detector measurements are pending.
+The reference Apple M3 run measures the complete normalized-input-to-ranked-output
+boundary across 1,000 markets and 15 simulated books per market. Raw timings,
+fixture/output hashes, memory, hardware and source revision/hash are recorded in
+[benchmark.json](artifacts/milestone-5/benchmark.json).
+[Measurement methodology](docs/MEASUREMENTS.md) documents timing boundaries and
+the separate component probes. `make benchmark` retains the tiny development
+microbenchmarks. Hosted performance CI uploads short-run evidence without a
+hardware-dependent latency gate.
+
+The attributed historical static sample covers **11 books overall, 10 per market,
+two three-way markets**. Replay finds **104 raw detections, 52 unique assignment
+episodes and 50 modeled feasible episodes** under explicit costs, freshness and
+execution assumptions. [Backtest result](artifacts/milestone-5/backtest.json) and
+[data provenance/limitations](data/historical/sharpapi/README.md) record exclusions
+and per-scan coverage. Static captures cannot establish real arb lifetimes or
+realized returns. Overlapping candidates are alternative paper allocations.
 
 ## Replay smoke
 
@@ -66,8 +81,8 @@ The optional provider implementation targets The Odds API's pregame `h2h`
 endpoint, including soccer's draw. It filters selected books, excludes started
 events, and requires explicit period, settlement rules, and outcome count for
 each configured book. Verify those rules for the selected sport and books.
-Actual coverage is determined by the returned quotes. The 15-book benchmark
-remains a target.
+Actual coverage is determined by the returned quotes. The 15-book latency measurement uses synthetic workloads; historical and live
+coverage are reported independently.
 
 Provider review on December 4, 2026 found quota headers and market/region-based
 credits. Historical snapshots require a paid plan and have five-minute cadence

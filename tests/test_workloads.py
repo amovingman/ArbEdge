@@ -20,7 +20,7 @@ def test_frozen_workload_hash_coverage_and_nonempty_output(sparse):
     assert actual == {k: v for k, v in expected.items() if k != "sha256"}
     assert actual["two_way_markets"] == actual["three_way_markets"] == 500
     assert all(market["books"] == 15 for market in actual["per_market"])
-    assert scan(snapshot, at=snapshot.captured_at)
+    assert len(scan(snapshot, at=snapshot.captured_at)) == (396 if sparse else 718)
 
 
 @pytest.mark.parametrize("sparse", [False, True])

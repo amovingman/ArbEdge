@@ -35,16 +35,24 @@ def source_hash() -> str:
 
 
 def environment() -> dict:
+    if sys.platform == "darwin":
+        memory = command("sysctl", "-n", "hw.memsize")
+        memory = int(memory) if memory.isdigit() else memory
+        cpu = command("sysctl", "-n", "machdep.cpu.brand_string")
+    else:
+        pages, size = command("getconf", "_PHYS_PAGES"), command("getconf", "PAGE_SIZE")
+        memory = int(pages) * int(size) if pages.isdigit() and size.isdigit() else "unavailable"
+        cpu = platform.processor()
+        if not cpu and Path("/proc/cpuinfo").exists():
+            cpu = next((line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
+                        if line.startswith("model name")), "unavailable")
     return {
         "base_revision": command("git", "rev-parse", "HEAD"),
         "worktree_status": command("git", "status", "--porcelain"),
         "python_source_and_lock_sha256": source_hash(),
         "python": sys.version, "numpy": np.__version__, "platform": platform.platform(),
         "machine": platform.machine(), "logical_cpus": os.cpu_count(),
-        "cpu": command("sysctl", "-n", "machdep.cpu.brand_string")
-        if sys.platform == "darwin" else platform.processor(),
-        "memory_bytes": command("sysctl", "-n", "hw.memsize")
-        if sys.platform == "darwin" else command("getconf", "_PHYS_PAGES"),
+        "cpu": cpu, "memory_bytes": memory,
         "gc_enabled": gc.isenabled(),
     }
 

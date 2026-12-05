@@ -76,3 +76,51 @@ acceptance. Quote update timestamps, real limits, settlement-rule verification,
 execution success rates and settled outcomes are unavailable. Explicit defaults
 and these limitations travel with the machine-readable result. No overlapping
 candidate profits are summed into a fictitious portfolio return.
+
+## Reproduce from the repository root
+
+Install the pinned requirements into Python 3.12 using the README development
+instructions, then run:
+
+```sh
+make release-benchmark
+make backtest
+make performance-smoke
+python -m app.workloads > /tmp/arbedge-workloads.json
+cmp /tmp/arbedge-workloads.json tests/fixtures/benchmark-workloads.json
+```
+
+The first two commands write complete JSON into `artifacts/milestone-5`. The
+short smoke command writes to `artifacts/performance-smoke`, verifies the scalar
+oracle/market boundaries, frozen input hashes/counts, no-lookahead replay,
+episode deduplication and deterministic historical CLI results. The hosted
+`Performance and historical replay` workflow uploads those two short-run JSON
+files. It deliberately has no strict wall-clock pass/fail assertion. A short
+run always sets `release_protocol=false` and `target_met=false`.
+
+After bringing up the local Compose stack and a dedicated test database:
+
+```sh
+export ARBEDGE_TEST_DATABASE_URL=postgresql://arbedge:arbedge-local@127.0.0.1:55434/arbedge
+make component-latencies
+```
+
+The DSN above is an example for the isolated reference-machine test PostgreSQL
+container, not a port published by the default Compose stack. Supply your own
+reachable dedicated test DSN. The probe creates a unique source and cleans up
+only that source's rows. `python -m app.latencies --ws-url ... --output ...`
+selects another running socket server. The default is localhost:8088.
+
+Git metadata names the base revision and worktree status at measurement time.
+The SHA-256 of all `app/**/*.py` paths/bytes plus `requirements.lock` identifies
+the measured Python implementation even when an item commit subsequently adds
+its result JSON. A final clean-revision reference run is recorded with release
+acceptance. Changing unrelated documentation cannot turn short hosted timings
+into release evidence. Timing variation between runs is expected; raw samples
+and percentiles remain available.
+
+Evidence supports the scoped statement: **“Vectorized two/three-way scan across
+15 simulated sportsbooks and 1,000 markets, measured p95 below 200 ms on Apple
+M3.”** Historical replay counts describe the separate small attributed static
+sample. No claim of 15-book real-time provider coverage, accepted bets or realized
+profit follows from these measurements.

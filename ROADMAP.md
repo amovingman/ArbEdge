@@ -52,7 +52,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 - [x] Freeze a seeded benchmark workload with 1,000 unique event-market groups, split evenly between two-way and three-way markets, and 15 distinct simulated sportsbooks represented per group. Include a second sparse-quote workload. Record fixture hashes, optimizer settings where relevant, revision, machine, Python and NumPy versions, warmup, and repetitions.
 - [x] Time the normalized-input-to-ranked-output scan loop with a monotonic clock, including grouping, vectorized enumeration, filtering, and result materialization. Report p50, p95, p99, peak memory, sportsbook and market counts, quote counts, and evaluated combinations. Use at least 20 warmup and 200 timed iterations for the release run. Measure provider, persistence, optimization, and WebSocket latencies separately.
 - [x] Replay a real historical dataset chronologically with a fixed scan cadence, freshness window, and execution assumptions. Use only quotes available at each replay time. Record dataset provenance and realized coverage, including per-market sportsbook coverage. Report raw detections, unique opportunity episodes, modeled feasible episodes, and duration and margin distributions. Deduplicate by market and leg sportsbooks over continuous observations, and report dataset cadence when interpreting episode duration.
-- [ ] Publish benchmark and replay commands, configurations, and machine-readable summaries. Label paper return and execution assumptions in the backtest. Leave the 15-book and below-200-ms portfolio claim pending until the measured evidence supports it, and identify the type of workload the claim describes.
+- [x] Publish benchmark and replay commands, configurations, and machine-readable summaries. Label paper return and execution assumptions in the backtest. Leave the 15-book and below-200-ms portfolio claim pending until the measured evidence supports it, and identify the type of workload the claim describes.
 
 **Acceptance.** The documented full workload meets p95 <200 ms on the recorded reference machine. The historical run independently reports actual sportsbook and market counts and reproducible opportunity counts. Performance CI runs a correctness and benchmark smoke check on hosted runners. The release timing comes from the documented reference run.
 
@@ -110,6 +110,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 5 chronological replay of the attributed CC BY 4.0 SharpAPI static historical sample. | 60 compatible rows, two 1X2 markets, 11 unique books (10 per market; maximum 9 simultaneously fresh), 104 raw detections, 52 assignment episodes, 50 modeled feasible episodes. No lookahead; static-board freshness and duration assumptions are explicit. Source has one capture per book, so actual arb lifetimes and realized returns remain unknown. Replay correctness and deterministic CLI checks pass. |
 
+| 2026-12-04 | Published Milestone 5 reproduction commands, complete protocol/results and hosted performance-smoke workflow. | Local performance smoke passes 148 correctness/replay tests plus a full-size short benchmark; nine original replay scenarios pass. Synthetic versus historical coverage and paper execution assumptions are explicit. Hosted Quality/Compose passed for timing item 1dd4f30; historical item b100ffe passed Quality with Compose acceptance being finalized. Final release workflows and clean-revision reference measurements remain to verify. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -134,4 +136,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Historical data coverage and opportunity counts | Pinned SharpAPI CC BY 4.0 sample: 2 three-way markets, 60 accepted quotes, 11 books overall/10 per market, maximum 9 simultaneously fresh. 104 detections → 52 episodes → 50 modeled feasible. Full provenance, exclusions, scan coverage and assumptions: data/historical/sharpapi and artifacts/milestone-5/backtest.json. Static capture cannot measure actual durations or returns. |
 | Dashboard acceptance and rendered video | Pending |
 
-**Next action.** Finish Milestone 5 reproducibility commands, hosted performance smoke, and final release evidence.
+**Next action.** Verify hosted Milestone 5 release workflows and record a clean-revision reference benchmark before closing acceptance.
