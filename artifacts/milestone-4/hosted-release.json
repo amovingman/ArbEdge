@@ -1,0 +1,22 @@
+{
+  "implementation_commit": "6dc73f861ecd30240e8b6a8ff2344e61c6c23088",
+  "quality": {
+    "run": 47459247818,
+    "conclusion": "success"
+  },
+  "compose": {
+    "run": 47459247902,
+    "conclusion": "success",
+    "functional_tests": 331,
+    "browser_tests": 4
+  },
+  "replay_to_websocket": "passed",
+  "redis_worker_postgres_api_recovery": "passed",
+  "artifact": {
+    "id": 15906483879,
+    "name": "milestone-4-acceptance",
+    "size_bytes": 518477
+  },
+  "demo_source": "original synthetic recorded replay",
+  "release_latency_benchmark": "pending Milestone 5"
+}

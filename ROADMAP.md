@@ -2,7 +2,7 @@
 
 ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way arbitrage, modeling stake allocations, and replaying historical odds. The portfolio target is a reproducible **p95 scan time below 200 ms** on a defined workload covering **15 sportsbooks**, alongside a historical backtest that reports the opportunities actually observed.
 
-**Status as of December 4, 2026.** Milestones 0–3 are complete. Milestone 4 local acceptance is complete, with 331 functional tests and four browser checks passing. The Compose replay, cache/database/API recovery, durable cursor, expiry, and reconnect checks pass locally. Hosted Compose release acceptance is pending push. Demo data is synthetic, and live-provider HTTP remains mock-verified. Release latency and historical measurements are pending.
+**Status as of December 4, 2026.** Milestones 0–4 are complete. The release passes 331 functional tests, four desktop/tablet/mobile and recovery browser checks, and hosted Quality and Compose acceptance. Durable snapshots and paper checkpoints, Redis rebuild, sequenced WebSockets, the dark opportunity dashboard, and real service restart recovery are verified. Demo events/books are fictional and live-provider HTTP remains mock-verified. Release latency and historical measurements remain pending under Milestone 5.
 
 **Stack.** Python, FastAPI, pandas, NumPy, SciPy, PostgreSQL, Redis, WebSockets, Docker Compose, pytest, and GitHub Actions. Keep application code under `app/`. Use pandas for offline replay and analysis and NumPy for the scan path.
 
@@ -98,14 +98,11 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | 2026-12-04 | Completed Milestone 3 increment refinement and exact post-solver validation. | 289 functional tests and lint passed, including 24 exhaustive grid comparisons. A mixed-integer refinement preserves valid increments, exact checks reject constraint violations, and ranked selection falls back when leading combinations cannot produce positive profit. |
 | 2026-12-04 | Completed Milestone 3 binary execution-risk sizing, fixed-fraction comparison, and paper sessions. | 314 functional tests, lint, nine replay smoke cases, and both development benchmark checks passed. Ranked selection accepts one candidate per event per evaluation. Existing exposure is deducted from policy targets, and replay/concurrent reservations are idempotent. Execution assumptions are explicit, with zero new exposure when missing. |
 | 2026-12-04 | Verified hosted CI for Milestone 3 item commits ad084ad, f219319, and feb74c9. | All three Quality runs passed. Milestone 3 acceptance is complete and Milestone 4 is next. |
-
 | 2026-12-04 | Completed Milestone 4 durable snapshots, ingestion and paper checkpoints, revisions, and disposable Redis cache. | 321 functional tests pass with real PostgreSQL and Redis. Seven new persistence tests cover duplicate/concurrent writes, conflicts, cursor and tombstone recovery, paper exposure after restart, expiry revisions, cache loss, and late cache writers. |
-
 | 2026-12-04 | Completed Milestone 4 REST opportunity/history/health views and sequenced WebSocket delivery. | 327 functional tests and lint passed with PostgreSQL and Redis. Socket tests cover initial state, expiry removals, reconnect/missed-update resync, Redis loss, database failure/recovery, and independent clients. The dashboard will prioritize opportunity inspection with the user-selected darker monitor direction. |
-
 | 2026-12-04 | Completed Milestone 4 dark opportunity monitor with the user-confirmed inspection workflow. | 330 functional tests and four browser checks pass. Desktop/tablet/mobile captures, keyboard/filter/stake/history/reconnect checks, and outage-to-stale recovery are recorded under artifacts/milestone-4. Independent review scored both requested fixes resolved. |
-
 | 2026-12-04 | Completed Milestone 4 Compose stack and end-to-end acceptance workflow. | 331 functional tests pass inside the release container. Four browser checks pass against Compose. Replay-to-WebSocket and real Redis, worker, PostgreSQL, API, and cursor recovery checks pass. Shared images build once through the API service to support classic Docker builders. |
+| 2026-12-04 | Verified all Milestone 4 item commits, 9608a8b, 595c1f4, 84c2d97, and 6dc73f8. | Hosted Quality passed for each item. Release Compose passed with 331 container tests, four browser checks, replay-to-WebSocket, Redis/worker/PostgreSQL/API recovery, and uploaded artifact 15906483879. Milestone 4 acceptance is complete. |
 
 ## Evidence
 
@@ -126,7 +123,7 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 4 persistence | 321 functional tests and lint passed against real local PostgreSQL and Redis. Hosted [Quality run 47454998849](https://github.com/amovingman/ArbEdge/actions/runs/47454998849) passed for 9608a8b. |
 | Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted [Quality run 47455563633](https://github.com/amovingman/ArbEdge/actions/runs/47455563633) passed for 595c1f4. |
 | Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted [Quality run 47457959937](https://github.com/amovingman/ArbEdge/actions/runs/47457959937) passed for 84c2d97. |
-| Milestone 4 Compose acceptance | Local release-container tests, four browser checks, replay-to-WebSocket, and service-recovery checks pass. Machine-readable evidence is in artifacts/milestone-4. Hosted Quality and Compose runs pending push. |
+| Milestone 4 Compose acceptance | Local release-container tests, four browser checks, replay-to-WebSocket, and service-recovery checks pass. Machine-readable evidence is in artifacts/milestone-4. Hosted [Quality run 47459247818](https://github.com/amovingman/ArbEdge/actions/runs/47459247818) and [Compose run 47459247902](https://github.com/amovingman/ArbEdge/actions/runs/47459247902) passed for release implementation 6dc73f8. The [hosted evidence artifact](https://github.com/amovingman/ArbEdge/actions/runs/47459247902/artifacts/15906483879) contains screenshots and acceptance results. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
