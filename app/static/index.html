@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171719" />
+    <title>ArbEdge · Opportunity monitor</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/dashboard.css" />
+    <script src="/static/dashboard.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to opportunities</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="ArbEdge home"
+        ><span class="mark" aria-hidden="true"></span>ArbEdge</a
+      >
+      <span class="workspace">Pregame markets</span>
+      <div class="connection">
+        <span id="connection-dot" class="dot"></span
+        ><span id="connection" role="status">Connecting</span
+        ><button id="reconnect" type="button">Reconnect</button>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" id="opportunities-tab" aria-pressed="true">
+        Opportunities
+      </button>
+      <button class="tab" id="history-tab" aria-pressed="false">
+        Snapshot history
+      </button>
+      <span class="source-mode" id="source-mode">Recorded source</span>
+    </nav>
+    <main id="main">
+      <section class="page-heading">
+        <div>
+          <h1>Opportunity monitor</h1>
+          <p>
+            Pregame moneylines <span aria-hidden="true">·</span> Paper stake
+            previews
+          </p>
+        </div>
+        <div class="as-of">
+          <span>Latest snapshot</span><time id="as-of">Waiting for odds</time>
+        </div>
+      </section>
+      <div class="source-line">
+        <span class="source-label" id="source-label"
+          >Connecting to the opportunity stream</span
+        ><span id="freshness" class="numeric">—</span>
+      </div>
+      <section id="opportunities-view" aria-label="Current opportunities">
+        <dl class="metrics">
+          <div>
+            <dt>Opportunities</dt>
+            <dd id="opportunity-count">—</dd>
+          </div>
+          <div>
+            <dt>Sportsbooks</dt>
+            <dd id="book-count">—</dd>
+          </div>
+          <div>
+            <dt>Current quotes</dt>
+            <dd id="quote-count">—</dd>
+          </div>
+          <div>
+            <dt>Stream revision</dt>
+            <dd id="revision">—</dd>
+          </div>
+        </dl>
+        <div class="filters">
+          <label class="search-label"
+            >Find a market<input
+              id="search"
+              type="search"
+              placeholder="Event or sportsbook"
+              autocomplete="off"
+          /></label>
+          <label
+            >Market<select id="market-filter">
+              <option value="all">All markets</option>
+              <option value="2">Two-way</option>
+              <option value="3">Three-way</option>
+            </select></label
+          >
+          <label
+            >Minimum return
+            <span class="input-suffix"
+              ><input
+                id="min-return"
+                type="number"
+                min="0"
+                step="0.1"
+                value="0"
+                inputmode="decimal"
+              /><span>%</span></span
+            ></label
+          >
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
+        <div class="workspace-grid">
+          <section class="market-list" aria-labelledby="market-heading">
+            <div class="section-heading">
+              <h2 id="market-heading">Available arbitrage</h2>
+              <span id="visible-count"></span>
+            </div>
+            <table class="opportunity-table">
+              <caption class="sr-only">
+                Opportunities ranked by theoretical return. Inspect a market for
+                its paper stake breakdown.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Event / market</th>
+                  <th class="books-column" scope="col">Sportsbooks</th>
+                  <th class="numeric" scope="col">Return</th>
+                  <th class="age-column numeric" scope="col">Quote age</th>
+                  <th scope="col">
+                    <span class="sr-only">Stake details</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="market-rows"></tbody>
+            </table>
+            <div id="empty-state" class="empty-state" role="status">
+              <h3>Connecting to the stream</h3>
+              <p>Current opportunities will appear here.</p>
+            </div>
+            <p class="table-note">
+              Returns use quoted prices before costs. Inspect the paper preview
+              for profit after modeled fees and stake increments.
+            </p>
+          </section>
+          <aside
+            id="stake-panel"
+            class="stake-panel"
+            aria-label="Paper stake breakdown"
+          ></aside>
+        </div>
+      </section>
+      <section id="history-view" hidden aria-label="Snapshot history">
+        <div class="section-heading">
+          <h2>Snapshot history</h2>
+          <button id="refresh-history" type="button">Refresh history</button>
+        </div>
+        <p class="history-note">
+          Durable revisions include received odds and quote expirations.
+        </p>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Revision</th>
+              <th>Replay time</th>
+              <th class="numeric">Quotes</th>
+              <th class="numeric">Opportunities</th>
+            </tr>
+          </thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+        <p id="history-status" role="status"></p>
+        <button id="older-history" type="button" hidden>
+          Load older revisions
+        </button>
+      </section>
+      <footer>
+        <span>ArbEdge <span aria-hidden="true">/</span> Paper analysis</span
+        ><span id="footer-source">Waiting for a source</span>
+      </footer>
+    </main>
+  </body>
+</html>

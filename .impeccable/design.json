@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:54:20.914760+00:00",
+  "title": "Design System: ArbEdge",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Selection blue",
+        "tonalRamp": [
+          "oklch(15.00% 0.09946 253.70)",
+          "oklch(26.43% 0.09946 253.70)",
+          "oklch(37.86% 0.09946 253.70)",
+          "oklch(49.29% 0.09946 253.70)",
+          "oklch(60.71% 0.09946 253.70)",
+          "oklch(72.14% 0.09946 253.70)",
+          "oklch(83.57% 0.09946 253.70)",
+          "oklch(95.00% 0.09946 253.70)"
+        ]
+      },
+      "positive": {
+        "role": "secondary",
+        "displayName": "Profit green",
+        "tonalRamp": [
+          "oklch(15.00% 0.08031 171.71)",
+          "oklch(26.43% 0.08031 171.71)",
+          "oklch(37.86% 0.08031 171.71)",
+          "oklch(49.29% 0.08031 171.71)",
+          "oklch(60.71% 0.08031 171.71)",
+          "oklch(72.14% 0.08031 171.71)",
+          "oklch(83.57% 0.08031 171.71)",
+          "oklch(95.00% 0.08031 171.71)"
+        ]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "Caution amber",
+        "tonalRamp": [
+          "oklch(15.00% 0.11628 79.76)",
+          "oklch(26.43% 0.11628 79.76)",
+          "oklch(37.86% 0.11628 79.76)",
+          "oklch(49.29% 0.11628 79.76)",
+          "oklch(60.71% 0.11628 79.76)",
+          "oklch(72.14% 0.11628 79.76)",
+          "oklch(83.57% 0.11628 79.76)",
+          "oklch(95.00% 0.11628 79.76)"
+        ]
+      },
+      "negative": {
+        "role": "secondary",
+        "displayName": "Loss rose",
+        "tonalRamp": [
+          "oklch(15.00% 0.13014 11.15)",
+          "oklch(26.43% 0.13014 11.15)",
+          "oklch(37.86% 0.13014 11.15)",
+          "oklch(49.29% 0.13014 11.15)",
+          "oklch(60.71% 0.13014 11.15)",
+          "oklch(72.14% 0.13014 11.15)",
+          "oklch(83.57% 0.13014 11.15)",
+          "oklch(95.00% 0.13014 11.15)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Charcoal ground",
+        "tonalRamp": [
+          "oklch(15.00% 0.00392 286.05)",
+          "oklch(26.43% 0.00392 286.05)",
+          "oklch(37.86% 0.00392 286.05)",
+          "oklch(49.29% 0.00392 286.05)",
+          "oklch(60.71% 0.00392 286.05)",
+          "oklch(72.14% 0.00392 286.05)",
+          "oklch(83.57% 0.00392 286.05)",
+          "oklch(95.00% 0.00392 286.05)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Ink detail",
+        "tonalRamp": [
+          "oklch(15.00% 0.01018 294.56)",
+          "oklch(26.43% 0.01018 294.56)",
+          "oklch(37.86% 0.01018 294.56)",
+          "oklch(49.29% 0.01018 294.56)",
+          "oklch(60.71% 0.01018 294.56)",
+          "oklch(72.14% 0.01018 294.56)",
+          "oklch(83.57% 0.01018 294.56)",
+          "oklch(95.00% 0.01018 294.56)"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised charcoal",
+        "tonalRamp": [
+          "oklch(15.00% 0.00579 301.11)",
+          "oklch(26.43% 0.00579 301.11)",
+          "oklch(37.86% 0.00579 301.11)",
+          "oklch(49.29% 0.00579 301.11)",
+          "oklch(60.71% 0.00579 301.11)",
+          "oklch(72.14% 0.00579 301.11)",
+          "oklch(83.57% 0.00579 301.11)",
+          "oklch(95.00% 0.00579 301.11)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Reading white",
+        "tonalRamp": [
+          "oklch(15.00% 0.00265 286.35)",
+          "oklch(26.43% 0.00265 286.35)",
+          "oklch(37.86% 0.00265 286.35)",
+          "oklch(49.29% 0.00265 286.35)",
+          "oklch(60.71% 0.00265 286.35)",
+          "oklch(72.14% 0.00265 286.35)",
+          "oklch(83.57% 0.00265 286.35)",
+          "oklch(95.00% 0.00265 286.35)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Context grey",
+        "tonalRamp": [
+          "oklch(15.00% 0.01035 273.30)",
+          "oklch(26.43% 0.01035 273.30)",
+          "oklch(37.86% 0.01035 273.30)",
+          "oklch(49.29% 0.01035 273.30)",
+          "oklch(60.71% 0.01035 273.30)",
+          "oklch(72.14% 0.01035 273.30)",
+          "oklch(83.57% 0.01035 273.30)",
+          "oklch(95.00% 0.01035 273.30)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Structural grey",
+        "tonalRamp": [
+          "oklch(15.00% 0.00875 285.91)",
+          "oklch(26.43% 0.00875 285.91)",
+          "oklch(37.86% 0.00875 285.91)",
+          "oklch(49.29% 0.00875 285.91)",
+          "oklch(60.71% 0.00875 285.91)",
+          "oklch(72.14% 0.00875 285.91)",
+          "oklch(83.57% 0.00875 285.91)",
+          "oklch(95.00% 0.00875 285.91)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Quiet rule",
+        "tonalRamp": [
+          "oklch(15.00% 0.01094 293.34)",
+          "oklch(26.43% 0.01094 293.34)",
+          "oklch(37.86% 0.01094 293.34)",
+          "oklch(49.29% 0.01094 293.34)",
+          "oklch(60.71% 0.01094 293.34)",
+          "oklch(72.14% 0.01094 293.34)",
+          "oklch(83.57% 0.01094 293.34)",
+          "oklch(95.00% 0.01094 293.34)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Medium-weight interface heading; reduced on phones."
+      },
+      "measurement": {
+        "displayName": "Measurement",
+        "purpose": "Prices, quantities, stakes, and timestamps; tabular comparison."
+      },
+      "metric": {
+        "displayName": "Metric count",
+        "purpose": "Large mono counts in the monitor summary."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1250px"
+      },
+      {
+        "name": "inline-detail",
+        "value": "1119px"
+      },
+      {
+        "name": "phone",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outlined action",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Default action used for refreshing history.",
+      "html": "<button class=\"ds-action\">Refresh history</button>",
+      "css": ".ds-action{font-family:\"Public Sans\",sans-serif;font-size:14px;line-height:1.5;color:var(--text, #f3f3f5);background:transparent;border:1px solid var(--border, #343439);border-radius:var(--radius,6px);padding:8px 12px;min-height:var(--control-height,38px);cursor:pointer;}.ds-action:hover{background:var(--raised, #212023)}.ds-action:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}.ds-action:disabled{opacity:.45;cursor:default;}"
+    },
+    {
+      "name": "Inspect stakes",
+      "kind": "button",
+      "refersTo": "button-inspect",
+      "description": "Quiet row action; selected state uses selection blue.",
+      "html": "<button class=\"ds-inspect\" aria-expanded=\"false\">Stakes</button>",
+      "css": ".ds-inspect{font-family:\"Public Sans\",sans-serif;font-size:14px;line-height:1.5;color:var(--text, #f3f3f5);background:transparent;border:1px solid var(--border, #343439);border-radius:var(--radius,6px);padding:8px 12px;min-height:var(--control-height,38px);cursor:pointer;min-height:34px;padding:6px 9px;border-color:transparent;color:var(--muted, #a0a2a9);font-size:12px;}.ds-inspect:hover{background:var(--raised, #212023);color:var(--text, #f3f3f5);}.ds-inspect[aria-expanded=\"true\"]{color:var(--accent, #79a9e3);}.ds-inspect:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    },
+    {
+      "name": "Clear filters",
+      "kind": "button",
+      "refersTo": "button-clear",
+      "description": "Quiet filter-reset action.",
+      "html": "<button class=\"ds-clear\">Clear filters</button>",
+      "css": ".ds-clear{font-family:\"Public Sans\",sans-serif;font-size:14px;line-height:1.5;color:var(--text, #f3f3f5);background:transparent;border:1px solid var(--border, #343439);border-radius:var(--radius,6px);padding:8px 12px;min-height:var(--control-height,38px);cursor:pointer;color:var(--muted, #a0a2a9);border-color:transparent;font-size:12px;}.ds-clear:hover{background:var(--raised, #212023);}.ds-clear:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    },
+    {
+      "name": "Market search",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Inset labeled field used above the comparison table.",
+      "html": "<label class=\"ds-label\">Find a market<input class=\"ds-field\" type=\"search\" placeholder=\"Event or sportsbook\" /></label>",
+      "css": ".ds-label{display:grid;gap:7px;font-family:\"Public Sans\",sans-serif;font-size:12px;color:var(--muted, #a0a2a9);}.ds-field{font-family:\"Public Sans\",sans-serif;font-size:14px;background:var(--surface, #131217);color:var(--text, #f3f3f5);border:1px solid var(--border, #343439);border-radius:var(--radius,6px);height:var(--control-height,38px);padding:8px 12px;caret-color:var(--accent, #79a9e3);}.ds-field::placeholder{color:var(--muted, #a0a2a9);}.ds-field:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    },
+    {
+      "name": "Market selector",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Native select with the same inset field material.",
+      "html": "<label class=\"ds-select-label\">Market<select class=\"ds-select\"><option>All markets</option><option>Two-way</option><option>Three-way</option></select></label>",
+      "css": ".ds-select-label{display:grid;gap:7px;font-family:\"Public Sans\",sans-serif;font-size:12px;color:var(--muted, #a0a2a9);}.ds-select{font-family:\"Public Sans\",sans-serif;font-size:14px;min-width:135px;height:var(--control-height,38px);padding:8px 12px;background:var(--surface, #131217);color:var(--text, #f3f3f5);border:1px solid var(--border, #343439);border-radius:var(--radius,6px);}.ds-select:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    },
+    {
+      "name": "View navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Muted labels with a fine active underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Views\"><button class=\"ds-tab\" aria-pressed=\"true\">Opportunities</button><button class=\"ds-tab\" aria-pressed=\"false\">Snapshot history</button></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;height:48px;}.ds-tab{font-family:\"Public Sans\",sans-serif;font-size:13px;color:var(--muted, #a0a2a9);background:transparent;border:0;border-radius:0;padding:0;position:relative;cursor:pointer;}.ds-tab:hover,.ds-tab[aria-pressed=\"true\"]{color:var(--text, #f3f3f5);}.ds-tab[aria-pressed=\"true\"]::after{content:\"\";height:1px;background:var(--accent, #79a9e3);position:absolute;bottom:0;left:0;right:0;}.ds-tab:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    },
+    {
+      "name": "Paper stake container",
+      "kind": "card",
+      "refersTo": "stake-container",
+      "description": "Flat detail region; empty preview before market inspection.",
+      "html": "<aside class=\"ds-stake\"><h2>Paper stake preview</h2><p>Inspect a market to view its quote and stake breakdown.</p></aside>",
+      "css": ".ds-stake{font-family:\"Public Sans\",sans-serif;background:var(--surface, #131217);color:var(--text, #f3f3f5);border:1px solid var(--border, #343439);border-radius:var(--radius,6px);padding:22px;text-align:left;}.ds-stake h2{font-size:15px;font-weight:500;margin:0;}.ds-stake p{color:var(--muted, #a0a2a9);font-size:12px;line-height:1.7;margin:13px 0 0;}"
+    },
+    {
+      "name": "Connection status",
+      "kind": "custom",
+      "description": "Semantic dot accompanied by a readable connection state.",
+      "html": "<span class=\"ds-connection\" role=\"status\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>Connected</span>",
+      "css": ".ds-connection{display:inline-flex;align-items:center;gap:9px;font-family:\"Public Sans\",sans-serif;font-size:12px;color:var(--text, #f3f3f5);}.ds-dot{width:6px;height:6px;border-radius:50%;background:var(--positive, #75bda6);}"
+    },
+    {
+      "name": "Outcome quote and stake",
+      "kind": "custom",
+      "description": "Signature ladder leg, using placeholders rather than fabricated odds.",
+      "html": "<section class=\"ds-leg\"><div class=\"ds-leg-heading\"><span>Outcome</span><span class=\"ds-price\">\u2014</span></div><p class=\"ds-book\">Sportsbook \u00b7 quoted time</p><div class=\"ds-stake-line\"><span>Paper stake</span><strong>\u2014</strong></div><details class=\"ds-assumptions\"><summary>Limits, fees and settlement</summary><p>Assumptions appear from the selected replay result.</p></details></section>",
+      "css": ".ds-leg{font-family:\"Public Sans\",sans-serif;color:var(--text, #f3f3f5);background:var(--surface, #131217);padding:15px 0;border-top:1px solid var(--rule, #2a292f);text-align:left;}.ds-leg-heading,.ds-stake-line{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;font-weight:500;}.ds-price{font:18px/1.4 \"IBM Plex Mono\",monospace;}.ds-book{font-size:12px;color:var(--muted, #a0a2a9);margin:3px 0 9px;}.ds-stake-line{font-size:12px;font-weight:400;color:var(--muted, #a0a2a9);}.ds-stake-line strong{color:var(--text, #f3f3f5);font:400 12px \"IBM Plex Mono\",monospace;}.ds-assumptions{margin-top:20px;border-top:1px solid var(--rule, #2a292f);padding-top:13px;color:var(--muted, #a0a2a9);font-size:11px;}.ds-assumptions summary{cursor:pointer;color:var(--text, #f3f3f5);padding:4px 0;min-height:30px;}.ds-assumptions summary:focus-visible{outline:2px solid var(--accent, #79a9e3);outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Market Monitor",
+    "overview": "A quiet, data-led working surface: neutral charcoal grounds, flat tonal layers, precise measurements, and restrained blue selection. Public Sans carries the interface; IBM Plex Mono separates prices, stakes, counts, and timestamps from explanatory text.\n\nThe outcome-by-outcome quote and stake ladder is the reusable signature. Imagery is absent; this is a code-led interface with no visual comp. The confirmed darker market-monitor direction governs the material character; surface composition remains in the direction brief.",
+    "keyCharacteristics": [
+      "Dense comparison with explicit source and freshness context.",
+      "Flat surfaces, fine dividers, and restrained selection color.",
+      "Readable monospaced measurements and progressive disclosure."
+    ],
+    "rules": [
+      {
+        "name": "The Selection Line Rule",
+        "body": "Use blue for active selection, focus, and the input caret; preserve neutral returns and semantic profit colors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "Use IBM Plex Mono and tabular numerals for numerical comparison; right-align numeric table columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Separate regions with tonal surfaces and fine rules; the shipped system has no shadows or gradients.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep measurements aligned, source context legible, and state labels visible beside status color.",
+      "Do retain the quote-and-stake ladder and its expandable assumptions across screen sizes.",
+      "Do use the documented fonts and flat charcoal material for related working surfaces."
+    ],
+    "donts": [
+      "Don't use positive profit color for theoretical return before costs.",
+      "Don't make a status dot the only expression of connection state.",
+      "Don't introduce decorative imagery or elevated card styling into the confirmed monitor world."
+    ]
+  }
+}

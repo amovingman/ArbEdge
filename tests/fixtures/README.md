@@ -11,3 +11,9 @@ future-observed, and incompatible-rule cases also yield zero.
 
 The fixed replay clock is December 4, 2026 at 17:00 UTC. Quotes expire after 60
 seconds. The smoke command checks the fixture with a scalar reference oracle.
+
+The built-in dashboard replay in `app/demo.py` is also original synthetic data
+dedicated under CC0 1.0. Its event and sportsbook names are fictional. Prices
+and coverage vary deterministically with the persisted replay cursor, and each
+published snapshot receives a fresh observation time. The dashboard labels
+this mode as a recorded demo with fictional events and books.

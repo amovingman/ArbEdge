@@ -98,14 +98,14 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
                                 "upserts": [item for key, item in new.items() if old.get(key) != item],
                                 "removed": sorted(old.keys() - new.keys()),
                                 "source": current["source"], "server_time": current["server_time"],
-                                "quote_count": current["quote_count"],
+                                "quote_count": current["quote_count"], "book_count": current["book_count"],
                                 "paper_allocation": current["paper_allocation"],
                             })
                     else:
                         await websocket.send_json({
                             "type": "heartbeat", "sequence": current["sequence"],
                             "source": current["source"], "server_time": current["server_time"],
-                            "quote_count": current["quote_count"],
+                            "quote_count": current["quote_count"], "book_count": current["book_count"],
                         })
                     previous = current
                     force_snapshot = False
@@ -114,7 +114,7 @@ def create_app(service: OpportunityService | None = None) -> FastAPI:
                     force_snapshot = True
                 try:
                     message = await asyncio.wait_for(websocket.receive_json(), timeout=1)
-                    force_snapshot = message.get("type") == "resync"
+                    force_snapshot = isinstance(message, dict) and message.get("type") == "resync"
                 except TimeoutError:
                     pass
         except (WebSocketDisconnect, RuntimeError, OSError):

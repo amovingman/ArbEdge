@@ -25,10 +25,10 @@ def frame_metadata(frame: StoredFrame, now: datetime) -> dict:
 def build_view(frame: StoredFrame, now: datetime) -> dict:
     opportunities = []
     terms = frame.paper_config.books if frame.paper_config else {}
-    for candidate in scan(
+    for rank, candidate in enumerate(scan(
         frame.snapshot, at=frame.snapshot.captured_at,
         max_age=timedelta(seconds=frame.checkpoint.max_age_seconds),
-    ):
+    )):
         identity = candidate.market.model_dump_json() + repr(tuple(
             leg.sportsbook_id for leg in candidate.legs
         ))
@@ -36,13 +36,14 @@ def build_view(frame: StoredFrame, now: datetime) -> dict:
         details = preview.model_dump(mode="json", exclude={"candidate"})
         opportunities.append({
             **candidate.model_dump(mode="json"),
-            "id": hashlib.sha256(identity.encode()).hexdigest()[:24],
+            "id": hashlib.sha256(identity.encode()).hexdigest()[:24], "rank": rank,
             "theoretical_return": str(candidate.theoretical_return),
             "preview": details, "preview_budget": "100",
         })
     return {
-        "sequence": frame.sequence, "source": frame_metadata(frame, now),
+        "view_schema": 1, "sequence": frame.sequence, "source": frame_metadata(frame, now),
         "server_time": now.isoformat(), "quote_count": len(frame.snapshot.quotes),
+        "book_count": len({quote.sportsbook_id for quote in frame.snapshot.quotes}),
         "quotes": frame.snapshot.model_dump(mode="json"),
         "opportunities": opportunities,
         "paper_allocation": frame.paper_result.model_dump(mode="json") if frame.paper_result else None,
@@ -69,11 +70,11 @@ class OpportunityService:
                     "freshness": "waiting", "age_seconds": None, "cursor": None,
                     "last_received_at": None, "logical_time": None, "max_age_seconds": 60,
                 },
-                "server_time": now.isoformat(), "quote_count": 0, "quotes": None,
+                "server_time": now.isoformat(), "quote_count": 0, "book_count": 0, "quotes": None,
                 "opportunities": [], "paper_allocation": None,
             }
         view = self.cache.read(self.source, frame.sequence)
-        if view is None:
+        if view is None or view.get("view_schema") != 1:
             view = build_view(frame, now)
             self.cache.write(self.source, view)
         view["source"] = frame_metadata(frame, now)

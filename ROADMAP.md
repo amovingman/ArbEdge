@@ -42,7 +42,7 @@ ArbEdge is a sportsbook odds analysis engine for detecting two-way and three-way
 
 - [x] Store timestamped odds snapshots and replay checkpoints in PostgreSQL. Cache latest odds and opportunity state in Redis with freshness and expiry rules. Verify duplicate writes, restart recovery, and state rebuild.
 - [x] Add FastAPI endpoints for current opportunities, history, and service health. Send an initial snapshot and sequenced deltas over WebSockets, including expirations. Verify reconnection, a missed-update resync, and independent recovery when Redis or a client disconnects.
-- [ ] Design an opportunity table with filters, an expandable stake breakdown, data-source and freshness indicators, and distinct connected, stale, reconnecting, and empty states. Validate desktop and mobile layouts, keyboard use, and readable numerical displays against real replay output.
+- [x] Design an opportunity table with filters, an expandable stake breakdown, data-source and freshness indicators, and distinct connected, stale, reconnecting, and empty states. Validate desktop and mobile layouts, keyboard use, and readable numerical displays against real replay output.
 - [ ] Wire API, worker, PostgreSQL, and Redis through Docker Compose. Add pytest integration and Compose smoke jobs to GitHub Actions, including a replay-to-WebSocket test. Record the CI run for the release revision.
 
 **Acceptance.** One local Compose workflow brings up the stack and streams recorded opportunities into the dashboard. Reconnect and expiry behavior pass integration tests. Dashboard screenshots and hosted CI runs are captured for the release.
@@ -103,6 +103,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-04 | Completed Milestone 4 REST opportunity/history/health views and sequenced WebSocket delivery. | 327 functional tests and lint passed with PostgreSQL and Redis. Socket tests cover initial state, expiry removals, reconnect/missed-update resync, Redis loss, database failure/recovery, and independent clients. The dashboard will prioritize opportunity inspection with the user-selected darker monitor direction. |
 
+| 2026-12-04 | Completed Milestone 4 dark opportunity monitor with the user-confirmed inspection workflow. | 330 functional tests and four browser checks pass. Desktop/tablet/mobile captures, keyboard/filter/stake/history/reconnect checks, and outage-to-stale recovery are recorded under artifacts/milestone-4. Independent review scored both requested fixes resolved. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -120,7 +122,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 | Milestone 3 rounded allocation | 289 functional tests and lint passed locally, including rounding loss, shared-book limits, infeasible increments, fallback selection, and solver failure paths. Hosted [Quality run 47453082918](https://github.com/amovingman/ArbEdge/actions/runs/47453082918) passed for f219319. |
 | Milestone 3 acceptance | 314 functional tests and lint passed locally. Tests include 24 exhaustive stake grids, binary log-growth sizing, cap accounting, missing risk inputs, rounding rechecks, and replay/live CLI paper sessions. Hosted [Quality run 47453882186](https://github.com/amovingman/ArbEdge/actions/runs/47453882186) passed for feb74c9, including 314 functional tests, smoke, lint, and both development benchmarks. |
 | Milestone 4 persistence | 321 functional tests and lint passed against real local PostgreSQL and Redis. Hosted [Quality run 47454998849](https://github.com/amovingman/ArbEdge/actions/runs/47454998849) passed for 9608a8b. |
-| Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted CI pending push. |
+| Milestone 4 API and WebSockets | 327 functional tests and lint passed locally with real storage. Hosted [Quality run 47455563633](https://github.com/amovingman/ArbEdge/actions/runs/47455563633) passed for 595c1f4. |
+| Milestone 4 dashboard | 330 functional tests and four browser checks pass locally. Visual captures and review evidence are in artifacts/milestone-4. Hosted dashboard commit CI pending push. |
 | Scan latency on 15-book benchmark | Pending |
 | Historical data coverage and opportunity counts | Pending |
 | Dashboard acceptance and rendered video | Pending |
