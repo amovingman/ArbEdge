@@ -1,6 +1,7 @@
 # Repository privacy cleanup
 
-The repository is private. Personal commit email metadata and machine-specific
+The repository became public on December 7, 2026 with the owner’s explicit
+acceptance of known retained pre-rewrite metadata. Personal commit email metadata and machine-specific
 home-directory paths have been removed from its published branch/tag history at the
 owner's request. Commit authorship uses the account's GitHub no-reply identity.
 Future report provenance uses repository-relative source labels; external
@@ -44,6 +45,15 @@ Verification on the cleaned release:
 The cleanup does not claim control over other clones, downloads, local tool
 snapshots, protected offline backups or GitHub's retained server objects.
 
-The owner subsequently declined a server-side purge. No Support request has
-been sent, and none is authorized. The repository remains private because the
-condition for the requested later public release is not yet satisfied.
+The owner declined a server-side purge, initially keeping the repository
+private. On December 7, 2026 the owner revised that condition, accepted the known
+retained metadata, and requested public visibility after a fresh check for
+additional sensitive information. No Support request has been sent or authorized.
+
+Public-release recheck: Gitleaks 8.30.1 found no secrets in published history
+or the 167 tracked UTF-8/decompressed files, including four gzip files. The
+published-ref audit found zero personal-email identities and zero home-path
+findings. Current Actions metadata contains no personal email; .env is ignored
+and the local provider key is empty. GitHub visibility is public, confirmed by
+an unauthenticated HTTP 200 repository API response. This is not a claim that
+GitHub’s retained old commit copies were purged.

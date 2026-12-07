@@ -101,10 +101,10 @@ Optional future live activation needs a privately supplied provider key and sepa
 - [x] Sanitize existing provenance and future generators, preserve calculation bodies, update compressed-report digests and add no-reply/relative-path checks.
 - [x] Rewrite personal author/committer metadata and local paths across reachable history, publish the rewritten branch, and verify a fresh remote clone.
 - [x] Remove legacy Actions records that retain personal author email, then verify fresh full-history privacy and application CI.
-- [ ] GitHub still serves a pre-rewrite personal-data commit. The owner declined a server-side purge; do not contact Support or request deletion.
-- [ ] After server-side removal is verified, change `amovingman/ArbEdge` visibility to public. The owner explicitly authorized this conditional visibility change; keep the repository private until the condition is satisfied.
+- [x] Record the owner’s decision to decline a server-side purge and accept known cached pre-rewrite metadata. No purge was performed and no Support request was sent.
+- [x] Recheck for additional sensitive information and make `amovingman/ArbEdge` public under the owner’s revised authorization on December 7, 2026; verify public access without authentication.
 
-**Scope.** The repository is private. This cleanup is authorized by the owner and does not change any measured ROI. Old Actions links may stop resolving when email-bearing records are removed. The checked-in historical evidence remains, and fresh CI validates the cleaned release. Details: [privacy cleanup](docs/PRIVACY.md).
+**Scope.** The repository became public on December 7, 2026 after a fresh scan and the owner’s explicit acceptance of the known retained cache metadata. This cleanup is authorized by the owner and does not change any measured ROI. Old Actions links may stop resolving when email-bearing records are removed. The checked-in historical evidence remains, and fresh CI validates the cleaned release. Details: [privacy cleanup](docs/PRIVACY.md).
 
 ## Project skills
 
@@ -210,6 +210,8 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | 2026-12-05 | Rewrote and published repository privacy cleanup; verified clean remote history. | All 46 pre-cleanup commits were rewritten with GitHub no-reply metadata; home-directory paths were removed from text/gzip reports without changing calculation bodies. A fresh GitHub clone passes the published-ref audit. All 85 email-bearing legacy Actions records were deleted; zero remain. Fresh [Quality](https://github.com/amovingman/ArbEdge/actions/runs/47583078150) and [Performance/replay](https://github.com/amovingman/ArbEdge/actions/runs/47583077998) passed with 441 functional tests and preserved result acceptance. GitHub still serves an old cached commit; server-side removal requires Support. A sanitized request is ready, with authorization initially pending and subsequently declined by the owner. Local tool-owned snapshot refs remain outside published cleanup scope. |
 
+| 2026-12-07 | Rechecked privacy and made ArbEdge public under revised owner authorization. | Published branch/history audit: 407 text objects, zero personal commit-email identities and zero home-path findings. Gitleaks 8.30.1 found zero secrets in published history and 167 tracked UTF-8/decompressed files (four gzip files). The local provider key is empty and .env is ignored; no personal email appears in eight current Actions records. Known pre-rewrite cached metadata was explicitly accepted; no Support request or purge was performed. GitHub reports public and unauthenticated repository API access returns HTTP 200. Documentation/publication CI is being verified. |
+
 ## Evidence
 
 | Evidence | Current result |
@@ -244,4 +246,4 @@ The GitHub skills below are installed for ArbEdge under `.agents/skills`. The so
 
 | Milestone 9 positive retrospective replay | Complete on 06027cd. Original Kelly averages +1.117093% net turnover ROI across 105 fixed seeds, 25–27 positions/run and 473 usable games. There are 26 losing scenarios. Same original 204-game period: expanded +0.928063% versus original-window −0.194696% over identical 105 seeds; uncertainty remains wide. Retry +0.998344% fails to improve controlled ROI and remains opt-in. Frozen old result preserved; all source/scenario/control artifacts and acceptance evidence: [artifacts/milestone-9](artifacts/milestone-9/README.md). |
 
-**Next action.** Keep ArbEdge private. The owner declined a GitHub cached-copy purge; no Support request may be sent. The earlier conditional public-release authorization remains unmet while cached personal-data copies are accessible. Do not change visibility unless that condition is verified satisfied or the owner explicitly revises it.
+**Next action.** Keep the now-public repository’s no-reply and relative-path privacy safeguards in place. No server-side purge or Support request is authorized. Future project research needs independent games and execution evidence before broader ROI claims.
